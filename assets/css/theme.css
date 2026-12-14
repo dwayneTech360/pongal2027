@@ -478,15 +478,6 @@ main {
   font-weight: 500;
 }
 
-/* Sandbox / Sync Banner */
-.sandbox-banner {
-  background: #fff3cd;
-  color: #664d03;
-  border-bottom: 1px solid #ffecb5;
-  font-size: 0.85rem;
-  padding: 0.4rem 1rem;
-}
-
 /* Template Variations */
 html[data-template="temple-fest"] .pongal-hero {
   background: radial-gradient(circle at 50% 15%, rgba(244, 161, 0, 0.28) 0%, rgba(217, 95, 2, 0.12) 55%, transparent 80%),
@@ -583,8 +574,7 @@ html[data-template="modern-leaf"] .festival-card {
   .no-print,
   .pongal-navbar,
   .pongal-footer,
-  .pongal-top-strip,
-  .sandbox-banner {
+  .pongal-top-strip {
     display: none !important;
   }
 

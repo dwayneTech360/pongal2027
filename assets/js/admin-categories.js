@@ -123,25 +123,27 @@
       enabled: document.getElementById('catEnabled').checked
     };
 
-    const res = await saveWithFeedback(
-      'categories',
-      (latest) => {
-        const list = latest.categories || [];
-        if (editId) {
-          const idx = list.findIndex((c) => c.id === editId);
-          if (idx === -1) throw new Error('Category not found in latest data.');
-          list[idx] = payload;
-        } else {
-          list.push(payload);
-        }
-        return { categories: list };
-      },
-      { buttonEl: document.getElementById('saveCatBtn'), commitMessage: `${editId ? 'Update' : 'Add'} category ${payload.name.en}` }
-    );
+    try {
+      const res = await saveWithFeedback(
+        'categories',
+        (latest) => {
+          const list = latest.categories || [];
+          if (editId) {
+            const idx = list.findIndex((c) => c.id === editId);
+            if (idx === -1) throw new Error('Category not found in latest data.');
+            list[idx] = payload;
+          } else {
+            list.push(payload);
+          }
+          return { categories: list };
+        },
+        { buttonEl: document.getElementById('saveCatBtn'), commitMessage: `${editId ? 'Update' : 'Add'} category ${payload.name.en}` }
+      );
 
-    categories = res.data.categories || [];
-    modal.hide();
-    renderTable();
+      categories = res.data.categories || [];
+      modal.hide();
+      renderTable();
+    } catch (_) {}
   }
 
   async function handleDelete(id) {
@@ -152,15 +154,17 @@
     });
     if (!ok) return;
 
-    const res = await saveWithFeedback(
-      'categories',
-      (latest) => ({
-        categories: (latest.categories || []).filter((c) => c.id !== id)
-      }),
-      { commitMessage: `Delete category ${cat?.name?.en || id}` }
-    );
-    categories = res.data.categories || [];
-    renderTable();
+    try {
+      const res = await saveWithFeedback(
+        'categories',
+        (latest) => ({
+          categories: (latest.categories || []).filter((c) => c.id !== id)
+        }),
+        { commitMessage: `Delete category ${cat?.name?.en || id}` }
+      );
+      categories = res.data.categories || [];
+      renderTable();
+    } catch (_) {}
   }
 
   async function handleMove(id, direction) {
@@ -175,13 +179,15 @@
     sorted[swapIdx] = temp;
     const reordered = sorted.map((c, i) => ({ ...c, displayOrder: i + 1 }));
 
-    const res = await saveWithFeedback(
-      'categories',
-      () => ({ categories: reordered }),
-      { commitMessage: 'Reorder age categories' }
-    );
-    categories = res.data.categories || [];
-    renderTable();
+    try {
+      const res = await saveWithFeedback(
+        'categories',
+        () => ({ categories: reordered }),
+        { commitMessage: 'Reorder age categories' }
+      );
+      categories = res.data.categories || [];
+      renderTable();
+    } catch (_) {}
   }
 
   async function loadData() {

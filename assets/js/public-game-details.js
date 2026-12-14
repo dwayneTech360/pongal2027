@@ -22,7 +22,7 @@
   function renderWinnerEntry(winner, lookups) {
     if (winner.type === 'team') {
       const team = lookups.getTeam(winner.teamId);
-      const teamName = team ? `${pickBi(team.name)} (${team.name.ta || team.name.en || ''})` : pickBi(winner.name) || 'Team';
+      const primaryTeamName = team ? pickBi(team.name) : (pickBi(winner.name) || 'Team');
       const members = (team && Array.isArray(team.members)) ? team.members : (winner.members || []);
       const membersHtml = members
         .map((m) => {
@@ -36,7 +36,7 @@
         <div class="p-3 bg-white border rounded-3 mb-2">
           <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
             <div class="fw-bold fs-6 text-dark">
-              <i class="bi bi-people-fill text-success me-2"></i>${escapeHtml(team ? pickBi(team.name) : teamName)}
+              <i class="bi bi-people-fill text-success me-2"></i>${escapeHtml(primaryTeamName)}
               ${team && team.name && team.name.en && team.name.ta && team.name.en !== team.name.ta
                 ? `<span class="small text-muted fw-normal ms-1">(${escapeHtml(team.name.en)} / ${escapeHtml(team.name.ta)})</span>`
                 : ''}
@@ -146,8 +146,8 @@
             ${renderStatusBadge(effStatus)}
           </div>
 
-          <h1 class="font-display fw-bold mb-1">${escapeHtml((game.name && game.name.en) || '')}</h1>
-          ${game.name && game.name.ta ? `<p class="fs-4 text-success fw-semibold mb-3">${escapeHtml(game.name.ta)}</p>` : ''}
+          <h1 class="font-display fw-bold mb-1">${escapeHtml((game.name && (game.name.en || game.name.ta)) || '')}</h1>
+          ${game.name && game.name.en && game.name.ta ? `<p class="fs-4 text-success fw-semibold mb-3">${escapeHtml(game.name.ta)}</p>` : ''}
 
           <div class="row g-3 mb-4">
             ${game.description && game.description.en ? `<div class="col-md-6"><div class="p-3 bg-light rounded-3 h-100"><div class="small text-muted fw-semibold mb-1">English</div><div>${escapeHtml(game.description.en)}</div></div></div>` : ''}

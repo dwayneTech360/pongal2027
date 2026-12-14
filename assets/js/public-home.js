@@ -6,7 +6,7 @@
 
   const { escapeHtml, resolveUrl } = global.PongalPortal.config;
   const { t, pickBi } = global.PongalPortal.i18n;
-  const { loadAll, computeEffectiveGameStatus, computeStats, createLookupHelpers } = global.PongalPortal.store;
+  const { loadAll, hasPublishedWinner, computeEffectiveGameStatus, computeStats, createLookupHelpers } = global.PongalPortal.store;
   const { renderPublicNavbar, renderPublicFooter, renderStatusBadge, renderBiHtml, showToast } = global.PongalPortal.ui;
 
   let cachedData = null;
@@ -111,7 +111,7 @@
 
     // Latest Published Winners (up to 4 completed games)
     const publishedResults = data.results
-      .filter((r) => r.published && data.games.some((g) => g.id === r.gameId && g.enabled !== false))
+      .filter((r) => hasPublishedWinner(r) && data.games.some((g) => g.id === r.gameId && g.enabled !== false))
       .slice(0, 4);
     const winnersMount = document.getElementById('homeWinnersPreviewGrid');
     if (publishedResults.length === 0) {

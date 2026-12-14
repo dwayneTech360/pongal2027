@@ -220,24 +220,26 @@
       enabled: document.getElementById('teamEnabled').checked
     };
 
-    const res = await saveWithFeedback(
-      'teams',
-      (latest) => {
-        const list = latest.teams || [];
-        if (editId) {
-          const idx = list.findIndex((x) => x.id === editId);
-          if (idx === -1) throw new Error('Team not found in latest data.');
-          list[idx] = payload;
-        } else {
-          list.push(payload);
-        }
-        return { teams: list };
-      },
-      { buttonEl: document.getElementById('saveTeamBtn'), commitMessage: `${editId ? 'Update' : 'Add'} team ${payload.name.en}` }
-    );
-    stateData.teams = res.data.teams || [];
-    modal.hide();
-    renderTable();
+    try {
+      const res = await saveWithFeedback(
+        'teams',
+        (latest) => {
+          const list = latest.teams || [];
+          if (editId) {
+            const idx = list.findIndex((x) => x.id === editId);
+            if (idx === -1) throw new Error('Team not found in latest data.');
+            list[idx] = payload;
+          } else {
+            list.push(payload);
+          }
+          return { teams: list };
+        },
+        { buttonEl: document.getElementById('saveTeamBtn'), commitMessage: `${editId ? 'Update' : 'Add'} team ${payload.name.en}` }
+      );
+      stateData.teams = res.data.teams || [];
+      modal.hide();
+      renderTable();
+    } catch (_) {}
   }
 
   async function handleDelete(id) {
@@ -248,15 +250,17 @@
     });
     if (!ok) return;
 
-    const res = await saveWithFeedback(
-      'teams',
-      (latest) => ({
-        teams: (latest.teams || []).filter((x) => x.id !== id)
-      }),
-      { commitMessage: `Delete team ${team?.name?.en || id}` }
-    );
-    stateData.teams = res.data.teams || [];
-    renderTable();
+    try {
+      const res = await saveWithFeedback(
+        'teams',
+        (latest) => ({
+          teams: (latest.teams || []).filter((x) => x.id !== id)
+        }),
+        { commitMessage: `Delete team ${team?.name?.en || id}` }
+      );
+      stateData.teams = res.data.teams || [];
+      renderTable();
+    } catch (_) {}
   }
 
   async function loadData() {

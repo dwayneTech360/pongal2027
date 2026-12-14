@@ -81,23 +81,9 @@
     }
 
     if (topbarMount) {
-      let badgeCls = 'sync-badge-offline';
-      let badgeIcon = 'bi-wifi-off';
-      let badgeText = t('sync_mode_offline');
-
-      if (session.mode === 'serverless') {
-        badgeCls = 'sync-badge-github';
-        badgeIcon = 'bi-cloud-check-fill';
-        badgeText = t('sync_mode_serverless');
-      } else if (session.mode === 'pat') {
-        badgeCls = 'sync-badge-github';
-        badgeIcon = 'bi-github';
-        badgeText = `${t('sync_mode_pat')} (${session.owner}/${session.repo})`;
-      } else if (session.mode === 'sandbox') {
-        badgeCls = 'sync-badge-sandbox';
-        badgeIcon = 'bi-laptop';
-        badgeText = t('sync_mode_sandbox');
-      }
+      const badgeCls = session.mode === 'serverless' ? 'sync-badge-github' : 'sync-badge-offline';
+      const badgeIcon = session.mode === 'serverless' ? 'bi-cloud-check-fill' : 'bi-wifi-off';
+      const badgeText = session.mode === 'serverless' ? t('sync_mode_serverless') : t('sync_mode_offline');
 
       topbarMount.innerHTML = `
         <div class="d-flex align-items-center gap-2">
@@ -149,10 +135,7 @@
     }
     try {
       const result = await PongalPortal.githubApi.updateFile(key, mutatorFn, options);
-      PongalPortal.ui.showToast(
-        result.message,
-        result.mode === 'sandbox' ? 'warning' : 'success'
-      );
+      PongalPortal.ui.showToast(result.message, 'success');
       return result;
     } catch (err) {
       PongalPortal.ui.showToast(t('save_error_prefix') + err.message, 'danger');
@@ -166,7 +149,7 @@
   }
 
   /**
-   * Load fresh admin datasets directly from active source (GitHub/Serverless/Sandbox).
+   * Load fresh admin datasets directly from Serverless API.
    */
   async function loadAdminDataset(key) {
     const res = await PongalPortal.githubApi.readLatest(key);
@@ -177,33 +160,25 @@
   }
 
   async function loadAllAdminData() {
-    const session = PongalPortal.auth.getSession();
-    if (session && (session.mode === 'serverless' || session.mode === 'pat')) {
-      const [settings, categories, games, participants, teams, winners] = await Promise.all([
-        loadAdminDataset('settings'),
-        loadAdminDataset('categories'),
-        loadAdminDataset('games'),
-        loadAdminDataset('participants'),
-        loadAdminDataset('teams'),
-        loadAdminDataset('winners')
-      ]);
-      if (PongalPortal.ui && PongalPortal.ui.applyAppearance) {
-        PongalPortal.ui.applyAppearance(settings);
-      }
-      return {
-        settings,
-        categories: (categories.categories || []).slice().sort((a, b) => (a.displayOrder || 0) - (b.displayOrder || 0)),
-        games: (games.games || []).slice().sort((a, b) => (a.displayOrder || 0) - (b.displayOrder || 0)),
-        participants: participants.participants || [],
-        teams: teams.teams || [],
-        results: winners.results || []
-      };
-    }
-    const all = await PongalPortal.store.loadAll({ forceFresh: true });
+    const [settings, categories, games, participants, teams, winners] = await Promise.all([
+      loadAdminDataset('settings'),
+      loadAdminDataset('categories'),
+      loadAdminDataset('games'),
+      loadAdminDataset('participants'),
+      loadAdminDataset('teams'),
+      loadAdminDataset('winners')
+    ]);
     if (PongalPortal.ui && PongalPortal.ui.applyAppearance) {
-      PongalPortal.ui.applyAppearance(all.settings);
+      PongalPortal.ui.applyAppearance(settings);
     }
-    return all;
+    return {
+      settings,
+      categories: (categories.categories || []).slice().sort((a, b) => (a.displayOrder || 0) - (b.displayOrder || 0)),
+      games: (games.games || []).slice().sort((a, b) => (a.displayOrder || 0) - (b.displayOrder || 0)),
+      participants: participants.participants || [],
+      teams: teams.teams || [],
+      results: winners.results || []
+    };
   }
 
   PongalPortal.admin = {

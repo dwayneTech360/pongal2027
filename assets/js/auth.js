@@ -49,7 +49,6 @@
       throw new Error(json.error || `Login failed (HTTP ${resp.status})`);
     }
 
-    PongalPortal.store.setSandboxActive(false);
     const session = {
       mode: 'serverless',
       apiBaseUrl: base,
@@ -58,71 +57,6 @@
       role: json.user ? json.user.role : 'admin',
       displayName: json.user ? json.user.displayName : username.trim(),
       expiresAt: json.expiresAt || Date.now() + 8 * 60 * 60 * 1000
-    };
-    setSession(session);
-    return session;
-  }
-
-  async function loginWithGitHubPat({ owner, repo, branch, dataDir, token }) {
-    const cleanOwner = String(owner || '').trim();
-    const cleanRepo = String(repo || '').trim();
-    const cleanToken = String(token || '').trim();
-    if (!cleanOwner || !cleanRepo || !cleanToken) {
-      throw new Error('Repository owner, repository name, and Fine-Grained PAT are required.');
-    }
-
-    const repoResp = await fetch(
-      `https://api.github.com/repos/${encodeURIComponent(cleanOwner)}/${encodeURIComponent(cleanRepo)}`,
-      {
-        headers: {
-          Accept: 'application/vnd.github+json',
-          Authorization: `Bearer ${cleanToken}`
-        }
-      }
-    );
-
-    if (!repoResp.ok) {
-      throw new Error(`GitHub authentication failed (HTTP ${repoResp.status}). Check repository and token permissions.`);
-    }
-
-    const repoInfo = await repoResp.json();
-    if (repoInfo.permissions && !repoInfo.permissions.push) {
-      throw new Error('This token has read-only access. Contents write permission is required to save TXT files.');
-    }
-
-    const userResp = await fetch('https://api.github.com/user', {
-      headers: {
-        Accept: 'application/vnd.github+json',
-        Authorization: `Bearer ${cleanToken}`
-      }
-    });
-    const userInfo = userResp.ok ? await userResp.json() : { login: cleanOwner };
-
-    PongalPortal.store.setSandboxActive(false);
-    const session = {
-      mode: 'pat',
-      owner: cleanOwner,
-      repo: cleanRepo,
-      branch: String(branch || 'main').trim() || 'main',
-      dataDir: String(dataDir || 'data').trim() || 'data',
-      token: cleanToken,
-      username: userInfo.login || cleanOwner,
-      displayName: userInfo.name || userInfo.login || cleanOwner,
-      role: 'admin',
-      expiresAt: Date.now() + 8 * 60 * 60 * 1000
-    };
-    setSession(session);
-    return session;
-  }
-
-  function loginSandbox({ username } = {}) {
-    PongalPortal.store.setSandboxActive(true);
-    const session = {
-      mode: 'sandbox',
-      username: (username && username.trim()) || 'local-organizer',
-      displayName: 'Local Sandbox Organizer',
-      role: 'admin',
-      expiresAt: Date.now() + 12 * 60 * 60 * 1000
     };
     setSession(session);
     return session;
@@ -142,8 +76,6 @@
     setSession,
     logout,
     loginServerless,
-    loginWithGitHubPat,
-    loginSandbox,
     requireAuth
   };
 })(window);

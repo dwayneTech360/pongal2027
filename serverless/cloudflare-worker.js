@@ -169,6 +169,17 @@ async function readGitHubFile(env, filename) {
   const branch = env.GITHUB_BRANCH || 'main';
   const resp = await githubFetch(env, `/contents/${dir}/${filename}?ref=${encodeURIComponent(branch)}`);
   if (!resp.ok) {
+    // Public repo fallback when GITHUB_TOKEN is unset and Cloudflare egress IP hits GitHub's unauthenticated rate limit
+    if (!env.GITHUB_TOKEN && (resp.status === 403 || resp.status === 429)) {
+      const rawUrl = `https://raw.githubusercontent.com/${encodeURIComponent(env.GITHUB_OWNER)}/${encodeURIComponent(env.GITHUB_REPO)}/${encodeURIComponent(branch)}/${dir}/${filename}`;
+      const rawResp = await fetch(rawUrl);
+      if (rawResp.ok) {
+        return {
+          sha: '',
+          data: await rawResp.json()
+        };
+      }
+    }
     const txt = await resp.text();
     throw new Error(`GitHub read failed (${resp.status}): ${txt}`);
   }

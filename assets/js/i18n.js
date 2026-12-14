@@ -17,7 +17,6 @@
       nav_winners: 'Winners',
       nav_admin: 'Admin Panel',
       lang_toggle_label: 'தமிழ்',
-      lang_current: 'English',
 
       // Hero & Home
       hero_badge: 'Thai Pongal Harvest Celebration',
@@ -56,7 +55,6 @@
       game_details_no_results: 'Official results have not been published yet. Stay tuned!',
       game_details_draft_note: 'Results are currently being finalized by the organizers.',
       team_members_label: 'Team Members',
-      captain_label: 'Captain',
       members_count: 'members',
 
       // Winners Page
@@ -65,12 +63,10 @@
       search_winners_placeholder: 'Search winner, team, member, or game...',
       print_winners_btn: 'Print Winners List',
       no_winners_found: 'No published winners match your filter criteria.',
-      winner_individual_label: 'Individual Winner',
       winner_team_label: 'Winning Team',
 
       // Footer
       footer_note: 'Managed dynamically with GitHub-hosted TXT storage.',
-      footer_quick_links: 'Quick Links',
 
       // Admin Common
       admin_panel_title: 'Pongal Admin Portal',
@@ -84,39 +80,19 @@
       admin_view_public: 'View Public Site',
       admin_logout: 'Logout',
       sync_mode_serverless: 'GitHub Connected (Serverless API)',
-      sync_mode_pat: 'GitHub Connected (Operator Session)',
-      sync_mode_sandbox: 'Local Sandbox Mode (Not pushed to GitHub)',
       sync_mode_offline: 'Not Connected',
 
       // Admin Actions & Messages
-      btn_add: 'Add New',
-      btn_save: 'Save to GitHub',
-      btn_save_draft: 'Save Draft',
-      btn_publish: 'Publish Results',
-      btn_unpublish: 'Unpublish (Back to Draft)',
-      btn_edit: 'Edit',
-      btn_delete: 'Delete',
       btn_cancel: 'Cancel',
       btn_confirm_delete: 'Yes, Delete',
-      btn_move_up: 'Move Up',
-      btn_move_down: 'Move Down',
       btn_refresh: 'Refresh from GitHub',
       confirm_delete_title: 'Confirm Deletion',
       confirm_delete_body: 'Are you sure you want to delete this record? An automatic backup will be saved first.',
       save_success_github: 'Saved and committed to GitHub successfully!',
-      save_success_sandbox: 'Saved to local browser storage (Sandbox Mode — NOT pushed to GitHub).',
       save_error_prefix: 'Save failed: ',
       loading_data: 'Loading latest data...',
-      search_placeholder: 'Search...',
-      actions_col: 'Actions',
-      status_col: 'Status',
       enabled_label: 'Enabled',
       disabled_label: 'Disabled',
-      order_label: 'Display Order',
-      name_en_label: 'Name (English)',
-      name_ta_label: 'Name (Tamil / தமிழ்)',
-      desc_en_label: 'Description (English)',
-      desc_ta_label: 'Description (Tamil / தமிழ்)',
 
       // Admin Login
       login_back_public: 'Back to Public Site',
@@ -133,7 +109,6 @@
       nav_winners: 'வெற்றியாளர்கள்',
       nav_admin: 'நிர்வாகம்',
       lang_toggle_label: 'English',
-      lang_current: 'தமிழ்',
 
       hero_badge: 'தைப் பொங்கல் அறுவடைத் திருவிழா',
       hero_explore_games: 'விளையாட்டுகளைப் பார்க்க',
@@ -170,7 +145,6 @@
       game_details_no_results: 'முடிவுகள் இன்னும் வெளியிடப்படவில்லை. விரைவில் எதிர்பாருங்கள்!',
       game_details_draft_note: 'முடிவுகள் தற்போது ஏற்பாட்டாளர்களால் சரிபார்க்கப்படுகின்றன.',
       team_members_label: 'குழு உறுப்பினர்கள்',
-      captain_label: 'தலைவர்',
       members_count: 'உறுப்பினர்கள்',
 
       winners_page_title: 'ஒருங்கிணைந்த வெற்றியாளர்கள் பட்டியல்',
@@ -178,11 +152,9 @@
       search_winners_placeholder: 'வெற்றியாளர், குழு, உறுப்பினர் அல்லது விளையாட்டைத் தேடு...',
       print_winners_btn: 'வெற்றியாளர் பட்டியலை அச்சிடு',
       no_winners_found: 'தேர்ந்தெடுத்த வடிப்பானுக்குப் பொருந்தும் வெற்றியாளர்கள் இல்லை.',
-      winner_individual_label: 'தனிநபர் வெற்றியாளர்',
       winner_team_label: 'வெற்றி பெற்ற குழு',
 
       footer_note: 'GitHub TXT கோப்புகள் மூலம் நேரடியாக நிர்வகிக்கப்படுகிறது.',
-      footer_quick_links: 'விரைவு இணைப்புகள்',
 
       admin_panel_title: 'பொங்கல் நிர்வாகத் தளம்',
       admin_nav_dashboard: 'முகப்பு பலகை',
@@ -195,38 +167,18 @@
       admin_view_public: 'பொதுத் தளத்தைப் பார்க்க',
       admin_logout: 'வெளியேறு',
       sync_mode_serverless: 'GitHub இணைக்கப்பட்டது (Serverless API)',
-      sync_mode_pat: 'GitHub இணைக்கப்பட்டது (Operator Session)',
-      sync_mode_sandbox: 'உள்ளூர் சோதனை முறை (GitHub-க்கு சேமிக்கப்படாது)',
       sync_mode_offline: 'இணைக்கப்படவில்லை',
 
-      btn_add: 'புதிதாக சேர்',
-      btn_save: 'GitHub-ல் சேமி',
-      btn_save_draft: 'வரைவாகச் சேமி',
-      btn_publish: 'முடிவுகளை வெளியிடு',
-      btn_unpublish: 'வெளியீட்டை நிறுத்து (வரைவு)',
-      btn_edit: 'திருத்து',
-      btn_delete: 'நீக்கு',
       btn_cancel: 'ரத்து செய்',
       btn_confirm_delete: 'ஆம், நீக்கு',
-      btn_move_up: 'மேலே நகர்த்து',
-      btn_move_down: 'கீழே நகர்த்து',
       btn_refresh: 'GitHub-லிருந்து புதுப்பி',
       confirm_delete_title: 'நீக்குவதை உறுதிப்படுத்து',
       confirm_delete_body: 'இந்தப் பதிவை நிச்சயமாக நீக்க வேண்டுமா? முதலில் தானியங்கி காப்புப் பிரதி சேமிக்கப்படும்.',
       save_success_github: 'தரவு GitHub-ல் வெற்றிகரமாகச் சேமிக்கப்பட்டது!',
-      save_success_sandbox: 'உள்ளூர் உலாவியில் சேமிக்கப்பட்டது (சோதனை முறை — GitHub-ல் சேமிக்கப்படவில்லை).',
       save_error_prefix: 'சேமிப்பு தோல்வியடைந்தது: ',
       loading_data: 'சமீபத்திய தரவு ஏற்றப்படுகிறது...',
-      search_placeholder: 'தேடு...',
-      actions_col: 'செயல்கள்',
-      status_col: 'நிலை',
       enabled_label: 'செயலில்',
       disabled_label: 'முடக்கப்பட்டது',
-      order_label: 'வரிசை எண்',
-      name_en_label: 'பெயர் (English)',
-      name_ta_label: 'பெயர் (தமிழ்)',
-      desc_en_label: 'விளக்கம் (English)',
-      desc_ta_label: 'விளக்கம் (தமிழ்)',
 
       // Admin Login
       login_back_public: 'பொதுத் தளத்திற்குத் திரும்பு',

@@ -8,43 +8,8 @@
   const PongalPortal = global.PongalPortal || (global.PongalPortal = {});
   const { DATA_FILES, resolveUrl } = PongalPortal.config;
 
-  const SANDBOX_ACTIVE_KEY = 'pongal_sandbox_active';
-  const SANDBOX_PREFIX = 'pongal_sandbox_file_';
   const CACHE_BUST_KEY = 'pongal_data_version';
   const MEM_CACHE = {};
-
-  function isSandboxActive() {
-    return localStorage.getItem(SANDBOX_ACTIVE_KEY) === '1';
-  }
-
-  function setSandboxActive(active) {
-    if (active) {
-      localStorage.setItem(SANDBOX_ACTIVE_KEY, '1');
-    } else {
-      localStorage.removeItem(SANDBOX_ACTIVE_KEY);
-    }
-  }
-
-  function getSandboxFile(key) {
-    const raw = localStorage.getItem(SANDBOX_PREFIX + key);
-    if (!raw) return null;
-    try {
-      return JSON.parse(raw);
-    } catch (_) {
-      return null;
-    }
-  }
-
-  function setSandboxFile(key, data) {
-    localStorage.setItem(SANDBOX_PREFIX + key, JSON.stringify(data, null, 2));
-    bumpDataVersion();
-  }
-
-  function clearSandboxAll() {
-    Object.keys(DATA_FILES).forEach((k) => localStorage.removeItem(SANDBOX_PREFIX + k));
-    localStorage.removeItem(SANDBOX_ACTIVE_KEY);
-    clearMemoryCache();
-  }
 
   function bumpDataVersion() {
     localStorage.setItem(CACHE_BUST_KEY, String(Date.now()));
@@ -180,16 +145,7 @@
       return PongalPortal.config.deepClone(MEM_CACHE[key]);
     }
 
-    // 1. Check Sandbox override when sandbox mode is active
-    if (isSandboxActive()) {
-      const sandboxData = getSandboxFile(key);
-      if (sandboxData) {
-        MEM_CACHE[key] = sandboxData;
-        return PongalPortal.config.deepClone(sandboxData);
-      }
-    }
-
-    // 2. If GitHub API / Serverless live fetch requested for immediate post-save visibility
+    // If GitHub API / Serverless live fetch requested for immediate post-save visibility
     const version = localStorage.getItem(CACHE_BUST_KEY) || '';
     const url = resolveUrl(`data/${filename}`) + (version || forceFresh ? `?v=${version || Date.now()}` : '');
 
@@ -334,11 +290,6 @@
   }
 
   PongalPortal.store = {
-    isSandboxActive,
-    setSandboxActive,
-    getSandboxFile,
-    setSandboxFile,
-    clearSandboxAll,
     bumpDataVersion,
     clearMemoryCache,
     validateDataset,

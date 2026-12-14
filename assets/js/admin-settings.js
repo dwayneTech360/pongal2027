@@ -69,51 +69,53 @@
 
   async function handleSaveSettings(e) {
     e.preventDefault();
-    const res = await saveWithFeedback(
-      'settings',
-      (latest) => ({
-        ...latest,
-        festival: {
-          ...(latest.festival || {}),
-          name: {
-            en: document.getElementById('setFestNameEn').value.trim(),
-            ta: document.getElementById('setFestNameTa').value.trim()
+    try {
+      const res = await saveWithFeedback(
+        'settings',
+        (latest) => ({
+          ...latest,
+          festival: {
+            ...(latest.festival || {}),
+            name: {
+              en: document.getElementById('setFestNameEn').value.trim(),
+              ta: document.getElementById('setFestNameTa').value.trim()
+            },
+            subtitle: {
+              en: document.getElementById('setSubEn').value.trim(),
+              ta: document.getElementById('setSubTa').value.trim()
+            },
+            organizer: {
+              ...(latest.festival?.organizer || {}),
+              en: document.getElementById('setOrgEn').value.trim()
+            },
+            venue: {
+              ...(latest.festival?.venue || {}),
+              en: document.getElementById('setVenueEn').value.trim()
+            },
+            year: document.getElementById('setYear').value.trim()
           },
-          subtitle: {
-            en: document.getElementById('setSubEn').value.trim(),
-            ta: document.getElementById('setSubTa').value.trim()
+          language: {
+            ...(latest.language || {}),
+            defaultLanguage: document.getElementById('setDefaultLang').value,
+            showSecondaryLanguageTag: document.getElementById('setShowSecondaryTag').checked
           },
-          organizer: {
-            ...(latest.festival?.organizer || {}),
-            en: document.getElementById('setOrgEn').value.trim()
+          github: {
+            ...(latest.github || {}),
+            apiBaseUrl: document.getElementById('setApiBaseUrl').value.trim(),
+            owner: document.getElementById('setGhOwner').value.trim(),
+            repo: document.getElementById('setGhRepo').value.trim(),
+            branch: document.getElementById('setGhBranch').value.trim() || 'main'
           },
-          venue: {
-            ...(latest.festival?.venue || {}),
-            en: document.getElementById('setVenueEn').value.trim()
-          },
-          year: document.getElementById('setYear').value.trim()
-        },
-        language: {
-          ...(latest.language || {}),
-          defaultLanguage: document.getElementById('setDefaultLang').value,
-          showSecondaryLanguageTag: document.getElementById('setShowSecondaryTag').checked
-        },
-        github: {
-          ...(latest.github || {}),
-          apiBaseUrl: document.getElementById('setApiBaseUrl').value.trim(),
-          owner: document.getElementById('setGhOwner').value.trim(),
-          repo: document.getElementById('setGhRepo').value.trim(),
-          branch: document.getElementById('setGhBranch').value.trim() || 'main'
-        },
-        ui: {
-          ...(latest.ui || {}),
-          maxAutoBackups: Math.max(5, Math.min(50, Number(document.getElementById('setMaxBackups').value) || 20))
-        }
-      }),
-      { buttonEl: document.getElementById('saveSettingsBtn'), commitMessage: 'Update festival website settings' }
-    );
-    settingsData = res.data;
-    populateSettingsForm();
+          ui: {
+            ...(latest.ui || {}),
+            maxAutoBackups: Math.max(5, Math.min(50, Number(document.getElementById('setMaxBackups').value) || 20))
+          }
+        }),
+        { buttonEl: document.getElementById('saveSettingsBtn'), commitMessage: 'Update festival website settings' }
+      );
+      settingsData = res.data;
+      populateSettingsForm();
+    } catch (_) {}
   }
 
   function renderBackupsTable() {
@@ -160,11 +162,13 @@
         });
         if (!ok) return;
 
-        await saveWithFeedback(key, () => b.data, {
-          commitMessage: `Restore ${b.file} from backup ${b.id}`,
-          reason: 'restore_backup'
-        });
-        await loadBackups();
+        try {
+          await saveWithFeedback(key, () => b.data, {
+            commitMessage: `Restore ${b.file} from backup ${b.id}`,
+            reason: 'restore_backup'
+          });
+          await loadBackups();
+        } catch (_) {}
       });
     });
   }
@@ -243,16 +247,18 @@
     });
     if (!ok) return;
 
-    for (const k of keys) {
-      if (parsed.files[k]) {
-        await saveWithFeedback(k, () => parsed.files[k], {
-          commitMessage: `Restore ${k}.txt from imported backup`,
-          reason: 'import_bundle'
-        });
+    try {
+      for (const k of keys) {
+        if (parsed.files[k]) {
+          await saveWithFeedback(k, () => parsed.files[k], {
+            commitMessage: `Restore ${k}.txt from imported backup`,
+            reason: 'import_bundle'
+          });
+        }
       }
-    }
-    fileInput.value = '';
-    await loadAll();
+      fileInput.value = '';
+      await loadAll();
+    } catch (_) {}
   }
 
   async function renderAccountsPanel() {
@@ -400,16 +406,18 @@
 
   async function handleSaveAppearance(e) {
     e.preventDefault();
-    const res = await saveWithFeedback(
-      'settings',
-      (latest) => ({
-        ...latest,
-        appearance: { ...selectedAppearance }
-      }),
-      { buttonEl: document.getElementById('saveAppearanceBtn'), commitMessage: 'Update website template, theme, and typography' }
-    );
-    settingsData = res.data;
-    populateSettingsForm();
+    try {
+      const res = await saveWithFeedback(
+        'settings',
+        (latest) => ({
+          ...latest,
+          appearance: { ...selectedAppearance }
+        }),
+        { buttonEl: document.getElementById('saveAppearanceBtn'), commitMessage: 'Update website template, theme, and typography' }
+      );
+      settingsData = res.data;
+      populateSettingsForm();
+    } catch (_) {}
   }
 
   async function loadAll() {

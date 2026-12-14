@@ -235,25 +235,27 @@
       enabled: document.getElementById('gameEnabled').checked
     };
 
-    const res = await saveWithFeedback(
-      'games',
-      (latest) => {
-        const list = latest.games || [];
-        if (editId) {
-          const idx = list.findIndex((g) => g.id === editId);
-          if (idx === -1) throw new Error('Game not found in latest data.');
-          list[idx] = payload;
-        } else {
-          list.push(payload);
-        }
-        return { games: list };
-      },
-      { buttonEl: document.getElementById('saveGameBtn'), commitMessage: `${editId ? 'Update' : 'Add'} game ${payload.name.en}` }
-    );
+    try {
+      const res = await saveWithFeedback(
+        'games',
+        (latest) => {
+          const list = latest.games || [];
+          if (editId) {
+            const idx = list.findIndex((g) => g.id === editId);
+            if (idx === -1) throw new Error('Game not found in latest data.');
+            list[idx] = payload;
+          } else {
+            list.push(payload);
+          }
+          return { games: list };
+        },
+        { buttonEl: document.getElementById('saveGameBtn'), commitMessage: `${editId ? 'Update' : 'Add'} game ${payload.name.en}` }
+      );
 
-    stateData.games = res.data.games || [];
-    modal.hide();
-    renderTable();
+      stateData.games = res.data.games || [];
+      modal.hide();
+      renderTable();
+    } catch (_) {}
   }
 
   async function handleDelete(id) {
@@ -264,15 +266,17 @@
     });
     if (!ok) return;
 
-    const res = await saveWithFeedback(
-      'games',
-      (latest) => ({
-        games: (latest.games || []).filter((g) => g.id !== id)
-      }),
-      { commitMessage: `Delete game ${game?.name?.en || id}` }
-    );
-    stateData.games = res.data.games || [];
-    renderTable();
+    try {
+      const res = await saveWithFeedback(
+        'games',
+        (latest) => ({
+          games: (latest.games || []).filter((g) => g.id !== id)
+        }),
+        { commitMessage: `Delete game ${game?.name?.en || id}` }
+      );
+      stateData.games = res.data.games || [];
+      renderTable();
+    } catch (_) {}
   }
 
   async function handleMove(id, dir) {
@@ -284,9 +288,11 @@
     [sorted[idx], sorted[swapIdx]] = [sorted[swapIdx], sorted[idx]];
     const reordered = sorted.map((g, i) => ({ ...g, displayOrder: i + 1 }));
 
-    const res = await saveWithFeedback('games', () => ({ games: reordered }), { commitMessage: 'Reorder games' });
-    stateData.games = res.data.games || [];
-    renderTable();
+    try {
+      const res = await saveWithFeedback('games', () => ({ games: reordered }), { commitMessage: 'Reorder games' });
+      stateData.games = res.data.games || [];
+      renderTable();
+    } catch (_) {}
   }
 
   async function loadData() {

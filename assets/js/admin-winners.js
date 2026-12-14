@@ -82,6 +82,7 @@
     const game = stateData.games.find((g) => g.id === selectedGameId);
     if (!game || !workingResult) {
       banner.innerHTML = `<span class="text-muted">No games available. Create a game first.</span>`;
+      document.getElementById('unpublishBtn').style.display = 'none';
       return;
     }
     const cat = stateData.categories.find((c) => c.id === game.categoryId);
@@ -372,24 +373,28 @@
       updatedAt: new Date().toISOString()
     };
 
-    const res = await saveWithFeedback(
-      'winners',
-      (latest) => {
-        const list = latest.results || [];
-        const idx = list.findIndex((r) => r.gameId === game.id);
-        if (idx !== -1) list[idx] = updatedRecord;
-        else list.push(updatedRecord);
-        return { results: list };
-      },
-      {
-        buttonEl,
-        commitMessage: `${publishFlag ? 'Publish' : 'Save draft'} winners for ${game.name?.en || game.id}`
-      }
-    );
+    try {
+      const res = await saveWithFeedback(
+        'winners',
+        (latest) => {
+          const list = latest.results || [];
+          const idx = list.findIndex((r) => r.gameId === game.id);
+          if (idx !== -1) list[idx] = updatedRecord;
+          else list.push(updatedRecord);
+          return { results: list };
+        },
+        {
+          buttonEl,
+          commitMessage: `${publishFlag ? 'Publish' : 'Save draft'} winners for ${game.name?.en || game.id}`
+        }
+      );
 
-    stateData.results = res.data.results || [];
-    workingResult = deepClone(updatedRecord);
-    renderPrizesBuilder();
+      stateData.results = res.data.results || [];
+      workingResult = deepClone(updatedRecord);
+      renderPrizesBuilder();
+    } catch (_) {
+      // Error toast already displayed by saveWithFeedback
+    }
   }
 
   async function handleQuickParticipantSave(e) {
@@ -408,25 +413,29 @@
       enabled: true
     };
 
-    const res = await saveWithFeedback(
-      'participants',
-      (latest) => {
-        const list = latest.participants || [];
-        list.push(newPart);
-        return { participants: list };
-      },
-      { buttonEl: document.getElementById('saveQuickPartBtn'), commitMessage: `Quick add participant ${newPart.name.en}` }
-    );
+    try {
+      const res = await saveWithFeedback(
+        'participants',
+        (latest) => {
+          const list = latest.participants || [];
+          list.push(newPart);
+          return { participants: list };
+        },
+        { buttonEl: document.getElementById('saveQuickPartBtn'), commitMessage: `Quick add participant ${newPart.name.en}` }
+      );
 
-    stateData.participants = res.data.participants || [];
-    workingResult.prizes[pIdx].winners.push({
-      id: generateId('winner'),
-      type: 'individual',
-      participantId: newPart.id,
-      details: { en: '', ta: '' }
-    });
-    qpModal.hide();
-    renderPrizesBuilder();
+      stateData.participants = res.data.participants || [];
+      workingResult.prizes[pIdx].winners.push({
+        id: generateId('winner'),
+        type: 'individual',
+        participantId: newPart.id,
+        details: { en: '', ta: '' }
+      });
+      qpModal.hide();
+      renderPrizesBuilder();
+    } catch (_) {
+      // Error toast already displayed by saveWithFeedback
+    }
   }
 
   async function loadData() {

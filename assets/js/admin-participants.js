@@ -123,24 +123,26 @@
       enabled: document.getElementById('partEnabled').checked
     };
 
-    const res = await saveWithFeedback(
-      'participants',
-      (latest) => {
-        const list = latest.participants || [];
-        if (editId) {
-          const idx = list.findIndex((p) => p.id === editId);
-          if (idx === -1) throw new Error('Participant not found in latest data.');
-          list[idx] = payload;
-        } else {
-          list.push(payload);
-        }
-        return { participants: list };
-      },
-      { buttonEl: document.getElementById('savePartBtn'), commitMessage: `${editId ? 'Update' : 'Add'} participant ${payload.name.en}` }
-    );
-    stateData.participants = res.data.participants || [];
-    modal.hide();
-    renderTable();
+    try {
+      const res = await saveWithFeedback(
+        'participants',
+        (latest) => {
+          const list = latest.participants || [];
+          if (editId) {
+            const idx = list.findIndex((p) => p.id === editId);
+            if (idx === -1) throw new Error('Participant not found in latest data.');
+            list[idx] = payload;
+          } else {
+            list.push(payload);
+          }
+          return { participants: list };
+        },
+        { buttonEl: document.getElementById('savePartBtn'), commitMessage: `${editId ? 'Update' : 'Add'} participant ${payload.name.en}` }
+      );
+      stateData.participants = res.data.participants || [];
+      modal.hide();
+      renderTable();
+    } catch (_) {}
   }
 
   async function handleDelete(id) {
@@ -151,15 +153,17 @@
     });
     if (!ok) return;
 
-    const res = await saveWithFeedback(
-      'participants',
-      (latest) => ({
-        participants: (latest.participants || []).filter((x) => x.id !== id)
-      }),
-      { commitMessage: `Delete participant ${p?.name?.en || id}` }
-    );
-    stateData.participants = res.data.participants || [];
-    renderTable();
+    try {
+      const res = await saveWithFeedback(
+        'participants',
+        (latest) => ({
+          participants: (latest.participants || []).filter((x) => x.id !== id)
+        }),
+        { commitMessage: `Delete participant ${p?.name?.en || id}` }
+      );
+      stateData.participants = res.data.participants || [];
+      renderTable();
+    } catch (_) {}
   }
 
   async function loadData() {

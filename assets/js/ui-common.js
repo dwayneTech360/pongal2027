@@ -47,17 +47,9 @@
 
     const festivalName = settings && settings.festival ? pickBi(settings.festival.name) : t('brand_short');
     const year = (settings && settings.festival && settings.festival.year) || '';
-    const isSandbox = PongalPortal.store.isSandboxActive();
 
     mount.innerHTML = `
       <div class="pongal-top-strip"></div>
-      ${isSandbox ? `
-        <div class="sandbox-banner text-center">
-          <i class="bi bi-exclamation-triangle-fill me-1"></i>
-          <strong>Local Sandbox Preview Active:</strong> Showing locally modified browser data (not yet pushed to GitHub).
-          <button type="button" class="btn btn-sm btn-outline-dark ms-2 py-0" id="exitSandboxPublicBtn">Reset to Repo Data</button>
-        </div>
-      ` : ''}
       <nav class="navbar navbar-expand-lg pongal-navbar sticky-top">
         <div class="container">
           <a class="navbar-brand pongal-brand d-flex align-items-center gap-2" href="${resolveUrl('index.html')}">
@@ -106,14 +98,6 @@
         toggleLang();
       });
     });
-
-    const exitBtn = document.getElementById('exitSandboxPublicBtn');
-    if (exitBtn) {
-      exitBtn.addEventListener('click', () => {
-        PongalPortal.store.clearSandboxAll();
-        window.location.reload();
-      });
-    }
   }
 
   function renderPublicFooter(settings) {
@@ -132,7 +116,7 @@
                 <img src="${resolveUrl('assets/images/favicon.svg')}" alt="" width="28" height="28">
                 <strong class="fs-6">${escapeHtml(festivalName)}</strong>
               </div>
-              ${organizer || venue ? `<div class="small text-warning-emphasis text-light opacity-75">${escapeHtml([organizer, venue].filter(Boolean).join(' • '))}</div>` : ''}
+              ${organizer || venue ? `<div class="small text-light opacity-75">${escapeHtml([organizer, venue].filter(Boolean).join(' • '))}</div>` : ''}
               <div class="small opacity-75 mt-1" data-i18n="footer_note">${escapeHtml(t('footer_note'))}</div>
             </div>
             <div class="col-md-6 text-md-end">
