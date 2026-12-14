@@ -1,0 +1,101 @@
+name: Protected Festival Data Update
+
+on:
+  workflow_dispatch:
+    inputs:
+      file:
+        description: "Target TXT file inside data/ (e.g. games.txt)"
+        required: true
+        type: choice
+        options:
+          - categories.txt
+          - games.txt
+          - participants.txt
+          - teams.txt
+          - winners.txt
+          - settings.txt
+      payload_json:
+        description: "JSON string to write to the target TXT file"
+        required: true
+        type: string
+      commit_message:
+        description: "Commit message"
+        required: false
+        default: "chore(data): update festival data via workflow"
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  validate-and-commit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate JSON, create automatic backup, and write TXT file
+        env:
+          TARGET_FILE: ${{ inputs.file }}
+          PAYLOAD_JSON: ${{ inputs.payload_json }}
+        run: |
+          python3 - <<'PY'
+          import json, os, datetime
+
+          target = os.environ["TARGET_FILE"]
+          raw = os.environ["PAYLOAD_JSON"]
+          parsed = json.loads(raw)
+          if not isinstance(parsed, dict):
+              raise ValueError("Root JSON payload must be an object.")
+
+          expected_keys = {
+              "categories.txt": "categories",
+              "games.txt": "games",
+              "participants.txt": "participants",
+              "teams.txt": "teams",
+              "winners.txt": "results",
+              "settings.txt": "festival",
+          }
+          req_key = expected_keys[target]
+          if req_key not in parsed:
+              raise ValueError(f"{target} must contain top-level key '{req_key}'.")
+
+          target_path = os.path.join("data", target)
+          bak_path = os.path.join("data", "backups.txt")
+
+          # Create automatic pre-save backup
+          if os.path.exists(target_path):
+              with open(target_path, "r", encoding="utf-8") as f:
+                  prev_data = json.load(f)
+              bak_data = {"backups": []}
+              if os.path.exists(bak_path):
+                  with open(bak_path, "r", encoding="utf-8") as bf:
+                      bak_data = json.load(bf)
+              entry = {
+                  "id": f"bak_{int(datetime.datetime.utcnow().timestamp())}",
+                  "timestamp": datetime.datetime.utcnow().isoformat() + "Z",
+                  "file": target,
+                  "key": target.replace(".txt", ""),
+                  "reason": "auto_workflow_backup",
+                  "actor": "github-actions",
+                  "data": prev_data,
+              }
+              bak_data["backups"] = [entry] + bak_data.get("backups", [])[:19]
+              with open(bak_path, "w", encoding="utf-8") as bf:
+                  json.dump(bak_data, bf, indent=2, ensure_ascii=False)
+                  bf.write("\n")
+
+          with open(target_path, "w", encoding="utf-8") as out:
+              json.dump(parsed, out, indent=2, ensure_ascii=False)
+              out.write("\n")
+          print(f"Validated and updated {target_path}")
+          PY
+
+      - name: Commit & Push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          git diff --staged --quiet && echo "No changes to commit" && exit 0
+          git commit -m "${{ inputs.commit_message }}"
+          git push

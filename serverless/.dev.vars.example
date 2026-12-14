@@ -1,0 +1,5 @@
+# Copy to .dev.vars for local development (never commit .dev.vars!)
+BOOTSTRAP_ADMIN_USER=admin
+BOOTSTRAP_ADMIN_PASS=Pongal@2027
+SESSION_SECRET=change-this-to-a-random-32-char-secret
+GITHUB_TOKEN=
