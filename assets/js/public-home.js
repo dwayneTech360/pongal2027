@@ -23,9 +23,26 @@
 
     // Hero bilingual festival info
     const fest = (data.settings && data.settings.festival) || {};
-    document.getElementById('heroFestivalTitleEn').textContent = (fest.name && fest.name.en) || 'Thai Pongal Festival Games';
-    document.getElementById('heroFestivalTitleTa').textContent = (fest.name && fest.name.ta) || 'தைப் பொங்கல் திருவிழா விளையாட்டுப் போட்டிகள்';
+    document.getElementById('heroFestivalTitleEn').textContent = (fest.name && fest.name.en) || 'Grand Pongal Celebrations';
+    document.getElementById('heroFestivalTitleTa').textContent = (fest.name && fest.name.ta) || 'மாபெரும் பொங்கல் விழா';
     document.getElementById('heroFestivalSubtitle').textContent = pickBi(fest.subtitle);
+
+    const invCard = document.getElementById('heroInvitationCard');
+    const invTaEl = document.getElementById('heroInvitationTa');
+    const invEnEl = document.getElementById('heroInvitationEn');
+    if (invCard && invTaEl && invEnEl) {
+      const taText = (fest.invitation && fest.invitation.ta) || '';
+      const enText = (fest.invitation && fest.invitation.en) || '';
+      if (!taText && !enText) {
+        invCard.style.display = 'none';
+      } else {
+        invCard.style.display = '';
+        invTaEl.textContent = taText || enText;
+        const lang = global.PongalPortal.i18n.getLang();
+        invEnEl.textContent = (lang === 'en' && taText && enText) ? enText : '';
+        invEnEl.style.display = invEnEl.textContent ? '' : 'none';
+      }
+    }
 
     const metaParts = [];
     if (fest.organizer) metaParts.push(`<span class="me-3"><i class="bi bi-people-fill me-1 text-warning-emphasis"></i>${escapeHtml(pickBi(fest.organizer))}</span>`);

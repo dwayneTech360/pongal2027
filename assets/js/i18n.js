@@ -13,13 +13,19 @@
       // Navigation & Brand
       brand_short: 'Pongal Portal',
       nav_home: 'Home',
+      nav_pot_locations: 'Pongal Pot Locations',
+      nav_events: 'Events',
       nav_games: 'Games',
       nav_winners: 'Winners',
-      nav_admin: 'Admin Panel',
+      nav_admin: 'Admin',
+      pot_map_heading: 'Pongal Pot Location Map',
+      events_kicker: 'Pongal Vizha Schedule',
+      events_subtitle: 'Pongal Festival Program Schedule — Day & Time Details',
       lang_toggle_label: 'தமிழ்',
 
       // Hero & Home
       hero_badge: 'Thai Pongal Harvest Celebration',
+      hero_explore_events: 'Explore All Events',
       hero_explore_games: 'Explore All Games',
       hero_view_winners: 'View Winners List',
       stat_total_games: 'Total Games',
@@ -66,7 +72,7 @@
       winner_team_label: 'Winning Team',
 
       // Footer
-      footer_note: 'Managed dynamically with GitHub-hosted TXT storage.',
+      footer_note: 'Agastheeswaram Arulmigu Devi Mutharamman Thirukkovil • Pongal Festival Portal',
 
       // Admin Common
       admin_panel_title: 'Pongal Admin Portal',
@@ -79,16 +85,16 @@
       admin_nav_settings: 'Settings & Backups',
       admin_view_public: 'View Public Site',
       admin_logout: 'Logout',
-      sync_mode_serverless: 'GitHub Connected (Serverless API)',
+      sync_mode_serverless: 'Connected (Live Sync)',
       sync_mode_offline: 'Not Connected',
 
       // Admin Actions & Messages
       btn_cancel: 'Cancel',
       btn_confirm_delete: 'Yes, Delete',
-      btn_refresh: 'Refresh from GitHub',
+      btn_refresh: 'Refresh Data',
       confirm_delete_title: 'Confirm Deletion',
       confirm_delete_body: 'Are you sure you want to delete this record? An automatic backup will be saved first.',
-      save_success_github: 'Saved and committed to GitHub successfully!',
+      save_success_github: 'Changes saved successfully!',
       save_error_prefix: 'Save failed: ',
       loading_data: 'Loading latest data...',
       enabled_label: 'Enabled',
@@ -105,12 +111,18 @@
     ta: {
       brand_short: 'பொங்கல் தளம்',
       nav_home: 'முகப்பு',
+      nav_pot_locations: 'பொங்கல் பானை அமைவிடம்',
+      nav_events: 'நிகழ்ச்சிகள்',
       nav_games: 'விளையாட்டுகள்',
       nav_winners: 'வெற்றியாளர்கள்',
       nav_admin: 'நிர்வாகம்',
+      pot_map_heading: 'பொங்கல் பானை அமைவிடம் பானை Map',
+      events_kicker: 'பொங்கல் விழா',
+      events_subtitle: 'பொங்கல் திருவிழா நிகழ்ச்சி நிரல் — நாள் மற்றும் நேர வாரியான விவரங்கள்',
       lang_toggle_label: 'English',
 
-      hero_badge: 'தைப் பொங்கல் அறுவடைத் திருவிழா',
+      hero_badge: 'தைப் பொங்கல் தமிழர் திருநாள்',
+      hero_explore_events: 'நிகழ்ச்சிகளைப் பார்க்க',
       hero_explore_games: 'விளையாட்டுகளைப் பார்க்க',
       hero_view_winners: 'வெற்றியாளர் பட்டியல்',
       stat_total_games: 'மொத்த விளையாட்டுகள்',
@@ -154,7 +166,7 @@
       no_winners_found: 'தேர்ந்தெடுத்த வடிப்பானுக்குப் பொருந்தும் வெற்றியாளர்கள் இல்லை.',
       winner_team_label: 'வெற்றி பெற்ற குழு',
 
-      footer_note: 'GitHub TXT கோப்புகள் மூலம் நேரடியாக நிர்வகிக்கப்படுகிறது.',
+      footer_note: 'அகஸ்தீஸ்வரம் அருள்மிகு தேவி முத்தாரம்மன் திருக்கோயில் • பொங்கல் விழா தளம்',
 
       admin_panel_title: 'பொங்கல் நிர்வாகத் தளம்',
       admin_nav_dashboard: 'முகப்பு பலகை',
@@ -166,15 +178,15 @@
       admin_nav_settings: 'அமைப்புகள் & காப்பு',
       admin_view_public: 'பொதுத் தளத்தைப் பார்க்க',
       admin_logout: 'வெளியேறு',
-      sync_mode_serverless: 'GitHub இணைக்கப்பட்டது (Serverless API)',
+      sync_mode_serverless: 'நேரடி இணைப்பு (Live Sync)',
       sync_mode_offline: 'இணைக்கப்படவில்லை',
 
       btn_cancel: 'ரத்து செய்',
       btn_confirm_delete: 'ஆம், நீக்கு',
-      btn_refresh: 'GitHub-லிருந்து புதுப்பி',
+      btn_refresh: 'தரவைப் புதுப்பி',
       confirm_delete_title: 'நீக்குவதை உறுதிப்படுத்து',
       confirm_delete_body: 'இந்தப் பதிவை நிச்சயமாக நீக்க வேண்டுமா? முதலில் தானியங்கி காப்புப் பிரதி சேமிக்கப்படும்.',
-      save_success_github: 'தரவு GitHub-ல் வெற்றிகரமாகச் சேமிக்கப்பட்டது!',
+      save_success_github: 'மாற்றங்கள் வெற்றிகரமாகச் சேமிக்கப்பட்டன!',
       save_error_prefix: 'சேமிப்பு தோல்வியடைந்தது: ',
       loading_data: 'சமீபத்திய தரவு ஏற்றப்படுகிறது...',
       enabled_label: 'செயலில்',
@@ -192,7 +204,7 @@
 
   function getLang() {
     const saved = localStorage.getItem(LANG_STORAGE_KEY);
-    return saved === 'ta' ? 'ta' : 'en';
+    return saved === 'en' ? 'en' : 'ta';
   }
 
   function setLang(lang) {

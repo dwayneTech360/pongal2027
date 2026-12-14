@@ -8,7 +8,7 @@
   const { t, pickBi } = global.PongalPortal.i18n;
   const { computeEffectiveGameStatus } = global.PongalPortal.store;
   const { confirmDialog, renderStatusBadge, showToast } = global.PongalPortal.ui;
-  const { renderAdminShell, saveWithFeedback, loadAllAdminData } = global.PongalPortal.admin;
+  const { renderAdminShell, saveWithFeedback, loadAllAdminData, translateFieldPair, autoFillMissingPair, wireTranslateButtons, requireEitherLanguage } = global.PongalPortal.admin;
 
   let stateData = { categories: [], games: [], results: [] };
   let modal = null;
@@ -47,8 +47,9 @@
         (p, idx) => `
       <div class="member-row-card d-flex flex-wrap align-items-center gap-2">
         <span class="badge text-bg-light border">#${idx + 1}</span>
-        <input type="text" class="form-control form-control-sm flex-grow-1" style="min-width:140px;" data-prize-en="${idx}" value="${escapeHtml(p.position?.en || '')}" placeholder="Prize EN (e.g. Special Prize)" required>
+        <input type="text" class="form-control form-control-sm flex-grow-1" style="min-width:140px;" data-prize-en="${idx}" value="${escapeHtml(p.position?.en || '')}" placeholder="Prize EN (e.g. Special Prize)">
         <input type="text" class="form-control form-control-sm flex-grow-1" style="min-width:140px;" data-prize-ta="${idx}" value="${escapeHtml(p.position?.ta || '')}" placeholder="Prize TA (எ.கா. சிறப்புப் பரிசு)">
+        <button type="button" class="btn btn-sm btn-outline-secondary py-0 px-1" data-prize-tr="${idx}" title="Translate EN ⇄ தமிழ்"><i class="bi bi-translate"></i></button>
         <div class="form-check form-switch mb-0">
           <input class="form-check-input" type="checkbox" data-prize-enabled="${idx}" ${p.enabled !== false ? 'checked' : ''}>
         </div>
@@ -94,6 +95,16 @@
       btn.addEventListener('click', () => {
         draftPrizes.splice(Number(btn.getAttribute('data-prize-del')), 1);
         renderPrizesEditor();
+      });
+    });
+    mount.querySelectorAll('[data-prize-tr]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const i = btn.getAttribute('data-prize-tr');
+        translateFieldPair(
+          mount.querySelector(`[data-prize-en="${i}"]`),
+          mount.querySelector(`[data-prize-ta="${i}"]`),
+          btn
+        );
       });
     });
   }
@@ -207,6 +218,17 @@
 
   async function handleSave(e) {
     e.preventDefault();
+    const enEl = document.getElementById('gameNameEn');
+    const taEl = document.getElementById('gameNameTa');
+    const descEnEl = document.getElementById('gameDescEn');
+    const descTaEl = document.getElementById('gameDescTa');
+    if (!requireEitherLanguage(enEl, taEl, 'Game Name')) return;
+
+    await Promise.all([
+      autoFillMissingPair(enEl, taEl),
+      autoFillMissingPair(descEnEl, descTaEl)
+    ]);
+
     const editId = document.getElementById('gameEditId').value.trim();
     const normalizedPrizes = draftPrizes
       .filter((p) => (p.position?.en || '').trim() || (p.position?.ta || '').trim())
@@ -308,6 +330,7 @@
   document.addEventListener('DOMContentLoaded', () => {
     if (!renderAdminShell('games', t('admin_nav_games'))) return;
     modal = new global.bootstrap.Modal(document.getElementById('gameModal'));
+    wireTranslateButtons();
     loadData();
 
     document.getElementById('addGameBtn').addEventListener('click', openAddModal);

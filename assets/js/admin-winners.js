@@ -13,7 +13,7 @@
   const { t, pickBi } = global.PongalPortal.i18n;
   const { computeEffectiveGameStatus } = global.PongalPortal.store;
   const { confirmDialog, renderStatusBadge, showToast } = global.PongalPortal.ui;
-  const { renderAdminShell, saveWithFeedback, loadAllAdminData } = global.PongalPortal.admin;
+  const { renderAdminShell, saveWithFeedback, loadAllAdminData, translateFieldPair, autoFillMissingPair, wireTranslateButtons, requireEitherLanguage } = global.PongalPortal.admin;
 
   let stateData = { categories: [], games: [], participants: [], teams: [], results: [] };
   let selectedGameId = null;
@@ -208,6 +208,7 @@
                 </div>
               </div>
               <div class="col-auto d-flex gap-1">
+                <button type="button" class="btn btn-sm btn-outline-secondary py-0 px-2" data-p-tr="${pIdx}" title="Translate EN ⇄ தமிழ்"><i class="bi bi-translate"></i></button>
                 <button type="button" class="btn btn-sm btn-outline-secondary py-0 px-2" data-p-up="${pIdx}" title="Move Up"><i class="bi bi-arrow-up"></i></button>
                 <button type="button" class="btn btn-sm btn-outline-secondary py-0 px-2" data-p-down="${pIdx}" title="Move Down"><i class="bi bi-arrow-down"></i></button>
                 <button type="button" class="btn btn-sm btn-outline-danger py-0 px-2" data-p-del="${pIdx}" title="Delete Prize"><i class="bi bi-trash"></i></button>
@@ -274,6 +275,16 @@
         if (!ok) return;
         workingResult.prizes.splice(i, 1);
         renderPrizesBuilder();
+      });
+    });
+    mount.querySelectorAll('[data-p-tr]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const i = btn.getAttribute('data-p-tr');
+        translateFieldPair(
+          mount.querySelector(`[data-p-en="${i}"]`),
+          mount.querySelector(`[data-p-ta="${i}"]`),
+          btn
+        );
       });
     });
 
@@ -399,6 +410,11 @@
 
   async function handleQuickParticipantSave(e) {
     e.preventDefault();
+    const enEl = document.getElementById('qpNameEn');
+    const taEl = document.getElementById('qpNameTa');
+    if (!requireEitherLanguage(enEl, taEl, 'Participant Name')) return;
+    await autoFillMissingPair(enEl, taEl);
+
     const pIdx = Number(document.getElementById('qpPrizeIdx').value);
     const game = stateData.games.find((g) => g.id === selectedGameId);
     const newPart = {
@@ -452,6 +468,7 @@
   document.addEventListener('DOMContentLoaded', () => {
     if (!renderAdminShell('winners', t('admin_nav_winners'))) return;
     qpModal = new global.bootstrap.Modal(document.getElementById('quickParticipantModal'));
+    wireTranslateButtons();
 
     const params = new URLSearchParams(window.location.search);
     if (params.get('game')) selectedGameId = params.get('game');

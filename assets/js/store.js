@@ -1,6 +1,6 @@
 /**
  * Central Data Store, Schema Validator, Status Calculator & Caching Layer.
- * Reads JSON-formatted TXT files from data/ (or active sandbox / live GitHub source).
+ * Reads JSON-formatted TXT files from data/ (or live API endpoint).
  */
 (function (global) {
   'use strict';
@@ -125,6 +125,18 @@
       case 'backups': {
         if (!Array.isArray(data.backups)) {
           errors.push('backups.txt must contain a "backups" array.');
+        }
+        break;
+      }
+      case 'events': {
+        if (!Array.isArray(data.days)) {
+          errors.push('events.txt must contain a "days" array.');
+        }
+        break;
+      }
+      case 'potLocations': {
+        if (!data.title || typeof data.title !== 'object') {
+          errors.push('pot-locations.txt must contain a "title" object.');
         }
         break;
       }

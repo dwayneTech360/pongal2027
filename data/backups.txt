@@ -1,6 +1,384 @@
 {
   "backups": [
     {
+      "id": "bak_1797279526",
+      "timestamp": "2026-12-14T20:18:46.437392Z",
+      "file": "participants.txt",
+      "key": "participants",
+      "reason": "admin_update",
+      "actor": "Ratheesh",
+      "previousSha": "b068d98a902ffdc2ec373ab9f6e77f2f6559c6938e273b32351041aa2b7422d7",
+      "data": {
+        "participants": [
+          {
+            "id": "part001",
+            "name": {
+              "en": "Ravi",
+              "ta": "ரவி"
+            },
+            "categoryId": "cat_youngsters",
+            "villageOrWard": {
+              "en": "East Street",
+              "ta": "கிழக்கு தெரு"
+            },
+            "notes": {
+              "en": "Uriyadi champion",
+              "ta": "உறியடி வீரர்"
+            },
+            "enabled": true
+          },
+          {
+            "id": "part002",
+            "name": {
+              "en": "",
+              "ta": "குமார்"
+            },
+            "categoryId": "cat_youngsters",
+            "villageOrWard": {
+              "en": "North Mada Street",
+              "ta": "வடக்கு மாட வீதி"
+            },
+            "notes": {
+              "en": "",
+              "ta": ""
+            },
+            "enabled": true
+          },
+          {
+            "id": "part003",
+            "name": {
+              "en": "Suresh",
+              "ta": "சுரேஷ்"
+            },
+            "categoryId": "cat_youngsters",
+            "villageOrWard": {
+              "en": "Temple Road",
+              "ta": "கோவில் சாலை"
+            },
+            "notes": {
+              "en": "Audience choice",
+              "ta": "பார்வையாளர் விருப்பம்"
+            },
+            "enabled": true
+          },
+          {
+            "id": "part004",
+            "name": {
+              "en": "Ananya",
+              "ta": "அனன்யா"
+            },
+            "categoryId": "cat_juniors",
+            "villageOrWard": {
+              "en": "South Street",
+              "ta": "தெற்கு தெரு"
+            },
+            "notes": {
+              "en": "",
+              "ta": ""
+            },
+            "enabled": true
+          },
+          {
+            "id": "part005",
+            "name": {
+              "en": "Kavya",
+              "ta": "காவ்யா"
+            },
+            "categoryId": "cat_juniors",
+            "villageOrWard": {
+              "en": "West Street",
+              "ta": "மேற்கு தெரு"
+            },
+            "notes": {
+              "en": "",
+              "ta": ""
+            },
+            "enabled": true
+          },
+          {
+            "id": "part006",
+            "name": {
+              "en": "Arjun",
+              "ta": "அர்ஜுன்"
+            },
+            "categoryId": "cat_juniors",
+            "villageOrWard": {
+              "en": "Bazaar Street",
+              "ta": "கடைவீதி"
+            },
+            "notes": {
+              "en": "",
+              "ta": ""
+            },
+            "enabled": true
+          },
+          {
+            "id": "part007",
+            "name": {
+              "en": "Meenakshi",
+              "ta": "மீனாட்சி"
+            },
+            "categoryId": "cat_seniors",
+            "villageOrWard": {
+              "en": "Agraharam",
+              "ta": "அக்ரஹாரம்"
+            },
+            "notes": {
+              "en": "Kolam finalist",
+              "ta": "கோலப் போட்டி இறுதிப் போட்டியாளர்"
+            },
+            "enabled": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "bak_1797279518",
+      "timestamp": "2026-12-14T20:18:38.352771Z",
+      "file": "participants.txt",
+      "key": "participants",
+      "reason": "admin_update",
+      "actor": "Ratheesh",
+      "previousSha": "c7e283e3db69971b5cdb6fc79d10721267af4df8d8203eaab75ff93865cfdc99",
+      "data": {
+        "participants": [
+          {
+            "id": "part001",
+            "name": {
+              "en": "Ravi",
+              "ta": "ரவி"
+            },
+            "categoryId": "cat_youngsters",
+            "villageOrWard": {
+              "en": "East Street",
+              "ta": "கிழக்கு தெரு"
+            },
+            "notes": {
+              "en": "Uriyadi champion",
+              "ta": "உறியடி வீரர்"
+            },
+            "enabled": true
+          },
+          {
+            "id": "part002",
+            "name": {
+              "en": "Kumar",
+              "ta": "குமார்"
+            },
+            "categoryId": "cat_youngsters",
+            "villageOrWard": {
+              "en": "North Mada Street",
+              "ta": "வடக்கு மாட வீதி"
+            },
+            "notes": {
+              "en": "",
+              "ta": ""
+            },
+            "enabled": true
+          },
+          {
+            "id": "part003",
+            "name": {
+              "en": "Suresh",
+              "ta": "சுரேஷ்"
+            },
+            "categoryId": "cat_youngsters",
+            "villageOrWard": {
+              "en": "Temple Road",
+              "ta": "கோவில் சாலை"
+            },
+            "notes": {
+              "en": "Audience choice",
+              "ta": "பார்வையாளர் விருப்பம்"
+            },
+            "enabled": true
+          },
+          {
+            "id": "part004",
+            "name": {
+              "en": "Ananya",
+              "ta": "அனன்யா"
+            },
+            "categoryId": "cat_juniors",
+            "villageOrWard": {
+              "en": "South Street",
+              "ta": "தெற்கு தெரு"
+            },
+            "notes": {
+              "en": "",
+              "ta": ""
+            },
+            "enabled": true
+          },
+          {
+            "id": "part005",
+            "name": {
+              "en": "Kavya",
+              "ta": "காவ்யா"
+            },
+            "categoryId": "cat_juniors",
+            "villageOrWard": {
+              "en": "West Street",
+              "ta": "மேற்கு தெரு"
+            },
+            "notes": {
+              "en": "",
+              "ta": ""
+            },
+            "enabled": true
+          },
+          {
+            "id": "part006",
+            "name": {
+              "en": "Arjun",
+              "ta": "அர்ஜுன்"
+            },
+            "categoryId": "cat_juniors",
+            "villageOrWard": {
+              "en": "Bazaar Street",
+              "ta": "கடைவீதி"
+            },
+            "notes": {
+              "en": "",
+              "ta": ""
+            },
+            "enabled": true
+          },
+          {
+            "id": "part007",
+            "name": {
+              "en": "Meenakshi",
+              "ta": "மீனாட்சி"
+            },
+            "categoryId": "cat_seniors",
+            "villageOrWard": {
+              "en": "Agraharam",
+              "ta": "அக்ரஹாரம்"
+            },
+            "notes": {
+              "en": "Kolam finalist",
+              "ta": "கோலப் போட்டி இறுதிப் போட்டியாளர்"
+            },
+            "enabled": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "bak_1797279257",
+      "timestamp": "2026-12-14T20:14:17.680672Z",
+      "file": "settings.txt",
+      "key": "settings",
+      "reason": "admin_update",
+      "actor": "Ratheesh",
+      "previousSha": "552ba5f721d79c368404df38b7fad2bced3a0b787302fd0006e5cbd83ff755ff",
+      "data": {
+        "festival": {
+          "name": {
+            "en": "Grand Pongal Celebrations",
+            "ta": "மாபெரும் பொங்கல் விழா"
+          },
+          "subtitle": {
+            "en": "Tamil Traditional Festival, Harvest Celebration, Traditional Sports & Community Winners Portal",
+            "ta": "தமிழர் திருநாள், அறுவடைத் திருநாள், பாரம்பரிய விளையாட்டுகள் மற்றும் வெற்றியாளர்கள் தளம்"
+          },
+          "organizer": {
+            "en": "Agastheeswaram Hindu Nadar Community - Arulmigu Kulasekara Vinayagar Trust",
+            "ta": "அகஸ்தீஸ்வரம் இந்து நாடார் சமுதாய வகை அருள்மிகு குலசேகர விநாயகர் அறநிலையம்"
+          },
+          "venue": {
+            "en": "Arulmigu Devi Mutharamman Thirukkovil, Agastheeswaram",
+            "ta": "அருள்மிகு தேவி முத்தாரம்மன் திருக்கோயில், அகஸ்தீஸ்வரம்"
+          },
+          "invitation": {
+            "ta": "எல்லாம் வல்ல இறைவன் திருவருளால், நிகழும் மங்கலகரமான ஸ்ரீ பராபவ வருடம் தை 01, 02 மற்றும் 03 (15, 16, 17-01-2027) ஆகிய நாட்களில் அகஸ்தீஸ்வரம் இந்து நாடார் சமுதாய வகை அருள்மிகு குலசேகர விநாயகர் அறநிலையத்திற்கு உட்பட்ட, அருள்மிகு தேவி முத்தாரம்மன் திருக்கோயிலில் பொங்கல் விழா வெகுசிறப்பாக நடைபெற இருக்கிறது. . !",
+            "en": ""
+          },
+          "year": "2027"
+        },
+        "language": {
+          "defaultLanguage": "ta",
+          "enableLanguageSwitch": true,
+          "showSecondaryLanguageTag": true
+        },
+        "github": {
+          "owner": "dwaynetech360",
+          "repo": "pongal2027",
+          "branch": "main",
+          "dataDir": "data",
+          "writeMode": "serverless",
+          "apiBaseUrl": "https://pongal-festival-api.mailtodwaynejohnson.workers.dev"
+        },
+        "ui": {
+          "enablePrintWinners": true,
+          "maxAutoBackups": 20
+        },
+        "appearance": {
+          "template": "modern-leaf",
+          "theme": "harvest-orange",
+          "fontFamily": "clean-rounded",
+          "fontSize": "compact"
+        }
+      }
+    },
+    {
+      "id": "bak_1797278995",
+      "timestamp": "2026-12-14T20:09:55.445592Z",
+      "file": "settings.txt",
+      "key": "settings",
+      "reason": "admin_update",
+      "actor": "Ratheesh",
+      "previousSha": "552ba5f721d79c368404df38b7fad2bced3a0b787302fd0006e5cbd83ff755ff",
+      "data": {
+        "festival": {
+          "name": {
+            "en": "Grand Pongal Celebrations",
+            "ta": "மாபெரும் பொங்கல் விழா"
+          },
+          "subtitle": {
+            "en": "Tamil Traditional Festival, Harvest Celebration, Traditional Sports & Community Winners Portal",
+            "ta": "தமிழர் திருநாள், அறுவடைத் திருநாள், பாரம்பரிய விளையாட்டுகள் மற்றும் வெற்றியாளர்கள் தளம்"
+          },
+          "organizer": {
+            "en": "Agastheeswaram Hindu Nadar Community - Arulmigu Kulasekara Vinayagar Trust",
+            "ta": "அகஸ்தீஸ்வரம் இந்து நாடார் சமுதாய வகை அருள்மிகு குலசேகர விநாயகர் அறநிலையம்"
+          },
+          "venue": {
+            "en": "Arulmigu Devi Mutharamman Thirukkovil, Agastheeswaram",
+            "ta": "அருள்மிகு தேவி முத்தாரம்மன் திருக்கோயில், அகஸ்தீஸ்வரம்"
+          },
+          "invitation": {
+            "ta": "எல்லாம் வல்ல இறைவன் திருவருளால், நிகழும் மங்கலகரமான ஸ்ரீ பராபவ வருடம் தை 01, 02 மற்றும் 03 (15, 16, 17-01-2027) ஆகிய நாட்களில் அகஸ்தீஸ்வரம் இந்து நாடார் சமுதாய வகை அருள்மிகு குலசேகர விநாயகர் அறநிலையத்திற்கு உட்பட்ட, அருள்மிகு தேவி முத்தாரம்மன் திருக்கோயிலில் பொங்கல் விழா வெகுசிறப்பாக நடைபெற இருக்கிறது. . !",
+            "en": ""
+          },
+          "year": "2027"
+        },
+        "language": {
+          "defaultLanguage": "ta",
+          "enableLanguageSwitch": true,
+          "showSecondaryLanguageTag": true
+        },
+        "github": {
+          "owner": "dwaynetech360",
+          "repo": "pongal2027",
+          "branch": "main",
+          "dataDir": "data",
+          "writeMode": "serverless",
+          "apiBaseUrl": "https://pongal-festival-api.mailtodwaynejohnson.workers.dev"
+        },
+        "ui": {
+          "enablePrintWinners": true,
+          "maxAutoBackups": 20
+        },
+        "appearance": {
+          "template": "modern-leaf",
+          "theme": "harvest-orange",
+          "fontFamily": "clean-rounded",
+          "fontSize": "compact"
+        }
+      }
+    },
+    {
       "id": "bak_1797248763",
       "timestamp": "2026-12-14T11:46:03.676030Z",
       "file": "settings.txt",

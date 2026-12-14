@@ -7,7 +7,7 @@
   const { escapeHtml, generateId, deepClone } = global.PongalPortal.config;
   const { t, pickBi } = global.PongalPortal.i18n;
   const { confirmDialog, showToast } = global.PongalPortal.ui;
-  const { renderAdminShell, saveWithFeedback, loadAllAdminData } = global.PongalPortal.admin;
+  const { renderAdminShell, saveWithFeedback, loadAllAdminData, translateFieldPair, autoFillMissingPair, wireTranslateButtons, requireEitherLanguage } = global.PongalPortal.admin;
 
   let stateData = { categories: [], games: [], teams: [] };
   let modal = null;
@@ -47,10 +47,15 @@
         <div class="row g-2 align-items-center">
           <div class="col-auto"><span class="badge text-bg-light border">#${idx + 1}</span></div>
           <div class="col-sm">
-            <input type="text" class="form-control form-control-sm" data-mem-en="${idx}" value="${escapeHtml(m.name?.en || '')}" placeholder="Member Name (EN) *" required>
+            <input type="text" class="form-control form-control-sm" data-mem-en="${idx}" value="${escapeHtml(m.name?.en || '')}" placeholder="Member Name (EN)">
           </div>
           <div class="col-sm">
             <input type="text" class="form-control form-control-sm" data-mem-ta="${idx}" value="${escapeHtml(m.name?.ta || '')}" placeholder="Name (TA / தமிழ்)">
+          </div>
+          <div class="col-auto">
+            <button type="button" class="btn btn-sm btn-outline-secondary py-0 px-2" data-mem-tr="${idx}" title="Translate EN ⇄ தமிழ்">
+              <i class="bi bi-translate"></i>
+            </button>
           </div>
           <div class="col-sm-3">
             <input type="text" class="form-control form-control-sm" data-mem-role="${idx}" value="${escapeHtml(m.role?.en || '')}" placeholder="Role (optional)">
@@ -84,6 +89,16 @@
       btn.addEventListener('click', () => {
         draftMembers.splice(Number(btn.getAttribute('data-mem-del')), 1);
         renderMembersEditor();
+      });
+    });
+    mount.querySelectorAll('[data-mem-tr]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const i = btn.getAttribute('data-mem-tr');
+        translateFieldPair(
+          mount.querySelector(`[data-mem-en="${i}"]`),
+          mount.querySelector(`[data-mem-ta="${i}"]`),
+          btn
+        );
       });
     });
   }
@@ -195,6 +210,12 @@
 
   async function handleSave(e) {
     e.preventDefault();
+    const enEl = document.getElementById('teamNameEn');
+    const taEl = document.getElementById('teamNameTa');
+    if (!requireEitherLanguage(enEl, taEl, 'Team Name')) return;
+
+    await autoFillMissingPair(enEl, taEl);
+
     const editId = document.getElementById('teamEditId').value.trim();
     const cleanMembers = draftMembers
       .filter((m) => (m.name?.en || '').trim() || (m.name?.ta || '').trim())
@@ -276,6 +297,7 @@
   document.addEventListener('DOMContentLoaded', () => {
     if (!renderAdminShell('teams', t('admin_nav_teams'))) return;
     modal = new global.bootstrap.Modal(document.getElementById('teamModal'));
+    wireTranslateButtons();
     loadData();
 
     document.getElementById('addTeamBtn').addEventListener('click', openAddModal);

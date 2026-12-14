@@ -7,7 +7,7 @@
   const { escapeHtml, generateId } = global.PongalPortal.config;
   const { t } = global.PongalPortal.i18n;
   const { confirmDialog, showToast } = global.PongalPortal.ui;
-  const { renderAdminShell, saveWithFeedback, loadAdminDataset } = global.PongalPortal.admin;
+  const { renderAdminShell, saveWithFeedback, loadAdminDataset, autoFillMissingPair, wireTranslateButtons, requireEitherLanguage } = global.PongalPortal.admin;
 
   let categories = [];
   let modal = null;
@@ -108,16 +108,27 @@
 
   async function handleSave(e) {
     e.preventDefault();
+    const enEl = document.getElementById('catNameEn');
+    const taEl = document.getElementById('catNameTa');
+    const descEnEl = document.getElementById('catDescEn');
+    const descTaEl = document.getElementById('catDescTa');
+    if (!requireEitherLanguage(enEl, taEl, 'Category Name')) return;
+
+    await Promise.all([
+      autoFillMissingPair(enEl, taEl),
+      autoFillMissingPair(descEnEl, descTaEl)
+    ]);
+
     const editId = document.getElementById('catEditId').value.trim();
     const payload = {
       id: editId || generateId('cat'),
       name: {
-        en: document.getElementById('catNameEn').value.trim(),
-        ta: document.getElementById('catNameTa').value.trim()
+        en: enEl.value.trim(),
+        ta: taEl.value.trim()
       },
       description: {
-        en: document.getElementById('catDescEn').value.trim(),
-        ta: document.getElementById('catDescTa').value.trim()
+        en: descEnEl.value.trim(),
+        ta: descTaEl.value.trim()
       },
       displayOrder: Math.max(1, Number(document.getElementById('catOrder').value) || 1),
       enabled: document.getElementById('catEnabled').checked
@@ -203,6 +214,7 @@
   document.addEventListener('DOMContentLoaded', () => {
     if (!renderAdminShell('categories', t('admin_nav_categories'))) return;
     modal = new global.bootstrap.Modal(document.getElementById('categoryModal'));
+    wireTranslateButtons();
     loadData();
 
     document.getElementById('addCatBtn').addEventListener('click', openAddModal);

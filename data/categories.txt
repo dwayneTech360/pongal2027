@@ -1,69 +1,43 @@
 {
   "categories": [
     {
-      "id": "cat_kids",
+      "id": "cat_juniors",
       "name": {
-        "en": "Kids",
-        "ta": "குழந்தைகள்"
+        "en": "Juniors",
+        "ta": "சிறுவர் / சிறுமியர்"
       },
       "description": {
-        "en": "Ages 5 to 10 years",
-        "ta": "5 முதல் 10 வயது வரை"
+        "en": "",
+        "ta": ""
       },
       "enabled": true,
       "displayOrder": 1
     },
     {
-      "id": "cat_juniors",
+      "id": "cat_youngsters",
       "name": {
-        "en": "Juniors",
-        "ta": "சிறுவர்கள்"
+        "en": "Youngsters",
+        "ta": "இளைஞர்கள்"
       },
       "description": {
-        "en": "Ages 11 to 17 years",
-        "ta": "11 முதல் 17 வயது வரை"
+        "en": "",
+        "ta": ""
       },
       "enabled": true,
       "displayOrder": 2
     },
     {
-      "id": "cat_adults",
-      "name": {
-        "en": "Adults",
-        "ta": "பெரியவர்கள்"
-      },
-      "description": {
-        "en": "Ages 18 to 49 years",
-        "ta": "18 முதல் 49 வயது வரை"
-      },
-      "enabled": true,
-      "displayOrder": 3
-    },
-    {
       "id": "cat_seniors",
       "name": {
         "en": "Seniors",
-        "ta": "மூத்தவர்கள்"
+        "ta": "பெரியவர்கள்"
       },
       "description": {
-        "en": "Ages 50 years and above",
-        "ta": "50 வயது மற்றும் அதற்கு மேல்"
+        "en": "",
+        "ta": ""
       },
       "enabled": true,
-      "displayOrder": 4
-    },
-    {
-      "id": "cat_open",
-      "name": {
-        "en": "Open Category",
-        "ta": "பொதுப் பிரிவு"
-      },
-      "description": {
-        "en": "Open to all age groups",
-        "ta": "அனைத்து வயதினருக்கும் திறந்த பிரிவு"
-      },
-      "enabled": true,
-      "displayOrder": 5
+      "displayOrder": 3
     }
   ]
 }

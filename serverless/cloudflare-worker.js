@@ -23,13 +23,20 @@ const ALLOWED_FILES = new Set([
   'participants.txt',
   'teams.txt',
   'winners.txt',
+  'events.txt',
+  'pot-locations.txt',
   'settings.txt',
   'backups.txt'
 ]);
 
 function corsHeaders(env, request) {
-  const origin = request.headers.get('Origin') || '*';
-  const allowed = env.ALLOWED_ORIGIN && env.ALLOWED_ORIGIN !== '*' ? env.ALLOWED_ORIGIN : origin;
+  const origin = (request.headers.get('Origin') || '*').replace(/\/+$/, '');
+  const rawAllowed = String(env.ALLOWED_ORIGIN || '*').trim();
+  let allowed = origin;
+  if (rawAllowed && rawAllowed !== '*') {
+    const list = rawAllowed.split(',').map((s) => s.trim().replace(/\/+$/, '')).filter(Boolean);
+    allowed = list.includes(origin) ? origin : (list[0] || origin);
+  }
   return {
     'Access-Control-Allow-Origin': allowed,
     'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, OPTIONS',

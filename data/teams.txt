@@ -3,7 +3,7 @@
     {
       "id": "team001",
       "name": { "en": "Warriors", "ta": "வாரியர்ஸ்" },
-      "categoryId": "cat_adults",
+      "categoryId": "cat_youngsters",
       "gameId": "game001",
       "captain": { "en": "Ravi", "ta": "ரவி" },
       "members": [
@@ -17,7 +17,7 @@
     {
       "id": "team002",
       "name": { "en": "Champions", "ta": "சாம்பியன்ஸ்" },
-      "categoryId": "cat_adults",
+      "categoryId": "cat_youngsters",
       "gameId": "game001",
       "captain": { "en": "Mani", "ta": "மணி" },
       "members": [
@@ -31,7 +31,7 @@
     {
       "id": "team003",
       "name": { "en": "Kaveri Tigers", "ta": "காவிரி புலிகள்" },
-      "categoryId": "cat_adults",
+      "categoryId": "cat_youngsters",
       "gameId": "game005",
       "captain": { "en": "Senthil", "ta": "செந்தில்" },
       "members": [

@@ -102,7 +102,22 @@ body {
   display: flex;
   flex-direction: column;
   line-height: 1.6;
-  overflow-x: hidden;
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#publicNavbarMount {
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+}
+
+.btn,
+.pot-seat,
+.category-pill-btn,
+.lang-switch-btn,
+.pongal-nav-link {
+  touch-action: manipulation;
 }
 
 main {
@@ -131,17 +146,18 @@ main {
   color: var(--pongal-brown-dark) !important;
   font-weight: 700;
   letter-spacing: -0.01em;
-  max-width: min(360px, 60vw);
+  max-width: min(260px, 55vw);
   white-space: normal;
   line-height: 1.2;
-  font-size: 1rem;
+  font-size: 0.95rem;
 }
 
 .pongal-nav-link {
   color: var(--pongal-brown) !important;
   font-weight: 600;
   border-radius: 999px;
-  padding: 0.4rem 0.8rem !important;
+  padding: 0.38rem 0.65rem !important;
+  font-size: 0.92rem;
   white-space: nowrap;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
@@ -193,8 +209,165 @@ main {
   inset: 0;
   background-image: url('../images/kolam-pattern.svg');
   background-size: 130px 130px;
-  opacity: 0.32;
+  opacity: 0.18;
   pointer-events: none;
+  z-index: 1;
+}
+
+.hero-temple-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+  opacity: 0.24;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.temple-invitation-card {
+  background: rgba(255, 253, 247, 0.88);
+  backdrop-filter: blur(6px);
+  border: 1.5px solid var(--pongal-border);
+  border-left: 5px solid var(--pongal-orange);
+  border-radius: 14px;
+  padding: 0.95rem 1.15rem;
+  box-shadow: 0 6px 18px rgba(93, 58, 26, 0.08);
+}
+
+.temple-invitation-ta {
+  color: var(--pongal-brown-dark);
+  line-height: 1.75;
+  font-size: 0.96rem;
+}
+
+/* Events Schedule Timeline */
+.event-timeline-item {
+  border: 1px solid var(--pongal-border);
+  border-left: 4px solid var(--pongal-green);
+  border-radius: 12px;
+  padding: 0.95rem 1.1rem;
+  background: #fffefb;
+}
+
+.event-time-badge {
+  display: inline-flex;
+  align-items: center;
+  background: var(--pongal-cream-warm);
+  color: var(--pongal-orange-dark);
+  border: 1px solid var(--pongal-border);
+  font-weight: 700;
+  font-size: 0.88rem;
+  border-radius: 999px;
+  padding: 0.3rem 0.8rem;
+}
+
+/* Cinema-Style 251 Pongal Pot Seating Arrangement */
+.pot-cinema-wrapper {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(255, 253, 247, 0.88) 0%, rgba(255, 248, 231, 0.92) 100%);
+}
+
+.pot-map-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+  opacity: 0.22;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.pot-cinema-content {
+  position: relative;
+  z-index: 1;
+}
+
+.pot-stage-arc {
+  max-width: 520px;
+  margin: 0 auto 1.25rem;
+  padding: 0.55rem 1rem;
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: var(--pongal-brown-dark);
+  background: linear-gradient(180deg, rgba(244, 161, 0, 0.25), rgba(244, 161, 0, 0.05));
+  border-top: 4px solid var(--pongal-orange);
+  border-radius: 50% 50% 10px 10px / 18px 18px 10px 10px;
+  letter-spacing: 0.03em;
+}
+
+.pot-cinema-scroll {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 0.5rem 0.25rem 0.75rem;
+}
+
+.pot-cinema-grid {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: max-content;
+  margin: 0 auto;
+}
+
+.pot-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pot-row-label {
+  width: 28px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.8rem;
+  color: var(--pongal-brown);
+  flex-shrink: 0;
+}
+
+.pot-aisle-gap {
+  width: 22px;
+  flex-shrink: 0;
+}
+
+.pot-seat {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px 9px 13px 13px;
+  border: 1.5px solid #d9822b;
+  background: linear-gradient(180deg, #fffdf7 0%, #ffefc8 100%);
+  color: var(--pongal-brown-dark);
+  font-weight: 700;
+  font-size: 0.78rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.12s ease, background-color 0.12s ease, box-shadow 0.12s ease;
+  flex-shrink: 0;
+}
+
+.pot-seat:hover {
+  transform: translateY(-2px);
+  border-color: var(--pongal-orange);
+  background: #ffe0a3;
+  box-shadow: 0 4px 10px rgba(217, 95, 2, 0.2);
+}
+
+.pot-seat.active,
+.pot-seat.highlighted {
+  background: var(--pongal-orange);
+  border-color: var(--pongal-orange-dark);
+  color: #fff;
+  transform: scale(1.08);
+  box-shadow: 0 0 0 3px rgba(244, 161, 0, 0.45);
 }
 
 .hero-badge {
@@ -210,21 +383,13 @@ main {
   font-size: 0.85rem;
 }
 
-.hero-pot-img {
-  max-width: 280px;
+.hero-dashboard-img {
+  max-width: 460px;
   width: 100%;
   height: auto;
-  filter: drop-shadow(0 14px 22px rgba(93, 58, 26, 0.16));
-  animation: gentleFloat 5s ease-in-out infinite;
-}
-
-@keyframes gentleFloat {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-6px); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-pot-img { animation: none; }
+  border-radius: 18px;
+  border: 2px solid var(--pongal-border);
+  box-shadow: 0 14px 28px rgba(93, 58, 26, 0.16);
 }
 
 /* Stat Cards */
@@ -528,8 +693,8 @@ html[data-template="modern-leaf"] .festival-card {
     min-height: 42px;
   }
 
-  .hero-pot-img {
-    max-width: 185px;
+  .hero-dashboard-img {
+    max-width: 100%;
   }
 
   .stat-card {

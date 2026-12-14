@@ -53,7 +53,7 @@
       <nav class="navbar navbar-expand-lg pongal-navbar sticky-top">
         <div class="container">
           <a class="navbar-brand pongal-brand d-flex align-items-center gap-2" href="${resolveUrl('index.html')}">
-            <img src="${resolveUrl('assets/images/favicon.svg')}" alt="" width="34" height="34">
+            <img src="${resolveUrl('assets/images/PongalLogo.png')}" alt="Pongal Festival Logo" width="44" height="44" style="object-fit: contain;">
             <span>${escapeHtml(festivalName)} ${year ? `<small class="text-muted fw-normal">${escapeHtml(year)}</small>` : ''}</span>
           </a>
           <div class="d-flex align-items-center gap-2 d-lg-none">
@@ -69,6 +69,12 @@
             <ul class="navbar-nav ms-auto align-items-lg-center gap-1 my-2 my-lg-0">
               <li class="nav-item">
                 <a class="nav-link pongal-nav-link ${activePage === 'home' ? 'active' : ''}" href="${resolveUrl('index.html')}" data-i18n="nav_home">${escapeHtml(t('nav_home'))}</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link pongal-nav-link ${activePage === 'pot_locations' ? 'active' : ''}" href="${resolveUrl('pot-locations.html')}" data-i18n="nav_pot_locations">${escapeHtml(t('nav_pot_locations'))}</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link pongal-nav-link ${activePage === 'events' ? 'active' : ''}" href="${resolveUrl('events.html')}" data-i18n="nav_events">${escapeHtml(t('nav_events'))}</a>
               </li>
               <li class="nav-item">
                 <a class="nav-link pongal-nav-link ${activePage === 'games' ? 'active' : ''}" href="${resolveUrl('games.html')}" data-i18n="nav_games">${escapeHtml(t('nav_games'))}</a>
@@ -113,7 +119,7 @@
           <div class="row gy-3 align-items-center">
             <div class="col-md-6">
               <div class="d-flex align-items-center gap-2 mb-1">
-                <img src="${resolveUrl('assets/images/favicon.svg')}" alt="" width="28" height="28">
+                <img src="${resolveUrl('assets/images/PongalLogo.png')}" alt="Pongal Festival Logo" width="36" height="36" style="object-fit: contain;">
                 <strong class="fs-6">${escapeHtml(festivalName)}</strong>
               </div>
               ${organizer || venue ? `<div class="small text-light opacity-75">${escapeHtml([organizer, venue].filter(Boolean).join(' • '))}</div>` : ''}
@@ -122,6 +128,8 @@
             <div class="col-md-6 text-md-end">
               <div class="d-flex flex-wrap justify-content-md-end gap-3 small">
                 <a href="${resolveUrl('index.html')}" data-i18n="nav_home">${escapeHtml(t('nav_home'))}</a>
+                <a href="${resolveUrl('pot-locations.html')}" data-i18n="nav_pot_locations">${escapeHtml(t('nav_pot_locations'))}</a>
+                <a href="${resolveUrl('events.html')}" data-i18n="nav_events">${escapeHtml(t('nav_events'))}</a>
                 <a href="${resolveUrl('games.html')}" data-i18n="nav_games">${escapeHtml(t('nav_games'))}</a>
                 <a href="${resolveUrl('winners.html')}" data-i18n="nav_winners">${escapeHtml(t('nav_winners'))}</a>
                 <a href="${resolveUrl('admin/login.html')}" data-i18n="nav_admin">${escapeHtml(t('nav_admin'))}</a>

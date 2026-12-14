@@ -27,6 +27,8 @@
     participants: 'participants.txt',
     teams: 'teams.txt',
     winners: 'winners.txt',
+    events: 'events.txt',
+    potLocations: 'pot-locations.txt',
     settings: 'settings.txt',
     backups: 'backups.txt'
   };

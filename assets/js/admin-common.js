@@ -31,10 +31,10 @@
         <aside class="admin-sidebar" id="adminSidebar">
           <div class="brand-box d-flex align-items-center justify-content-between">
             <a href="${resolveUrl('admin/dashboard.html')}" class="text-decoration-none text-white d-flex align-items-center gap-2">
-              <img src="${resolveUrl('assets/images/favicon.svg')}" alt="" width="32" height="32">
+              <img src="${resolveUrl('assets/images/PongalLogo.png')}" alt="Pongal Festival Logo" width="38" height="38" style="object-fit: contain;">
               <div>
                 <div class="fw-bold lh-sm">${escapeHtml(t('admin_panel_title'))}</div>
-                <small class="text-warning opacity-75">TXT + GitHub Sync</small>
+                <small class="text-warning opacity-75">Live Portal Sync</small>
               </div>
             </a>
             <button class="btn btn-sm text-white d-lg-none" id="closeSidebarBtn" type="button" aria-label="Close">
@@ -81,7 +81,7 @@
     }
 
     if (topbarMount) {
-      const badgeCls = session.mode === 'serverless' ? 'sync-badge-github' : 'sync-badge-offline';
+      const badgeCls = session.mode === 'serverless' ? 'sync-badge-live' : 'sync-badge-offline';
       const badgeIcon = session.mode === 'serverless' ? 'bi-cloud-check-fill' : 'bi-wifi-off';
       const badgeText = session.mode === 'serverless' ? t('sync_mode_serverless') : t('sync_mode_offline');
 
@@ -181,10 +181,151 @@
     };
   }
 
+  async function translateText(text, sourceLang, targetLang) {
+    const clean = String(text || '').trim();
+    if (!clean) return '';
+
+    const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const timer = controller ? setTimeout(() => controller.abort(), 3000) : null;
+
+    try {
+      const gUrl = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${encodeURIComponent(sourceLang)}&tl=${encodeURIComponent(targetLang)}&dt=t&q=${encodeURIComponent(clean)}`;
+      const resp = await fetch(gUrl, controller ? { signal: controller.signal } : {});
+      if (resp.ok) {
+        const data = await resp.json();
+        if (Array.isArray(data) && Array.isArray(data[0])) {
+          const joined = data[0].map((seg) => (Array.isArray(seg) ? seg[0] : '')).join('').trim();
+          if (joined) return joined;
+        }
+      }
+    } catch (_) {
+      // Fallback to MyMemory below
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
+
+    const mController = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const mTimer = mController ? setTimeout(() => mController.abort(), 3000) : null;
+    try {
+      const mUrl = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(clean)}&langpair=${encodeURIComponent(sourceLang)}|${encodeURIComponent(targetLang)}`;
+      const mResp = await fetch(mUrl, mController ? { signal: mController.signal } : {});
+      if (mResp.ok) {
+        const mJson = await mResp.json();
+        const translated = mJson && mJson.responseData && mJson.responseData.translatedText;
+        if (translated && typeof translated === 'string') return translated.trim();
+      }
+    } catch (_) {
+      // Ignore offline errors
+    } finally {
+      if (mTimer) clearTimeout(mTimer);
+    }
+
+    return '';
+  }
+
+  async function autoFillMissingPair(enEl, taEl) {
+    if (!enEl || !taEl) return;
+    const enVal = enEl.value.trim();
+    const taVal = taEl.value.trim();
+    if (enVal && !taVal) {
+      const translated = await translateText(enVal, 'en', 'ta');
+      if (translated) {
+        taEl.value = translated;
+        taEl.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+    } else if (taVal && !enVal) {
+      const translated = await translateText(taVal, 'ta', 'en');
+      if (translated) {
+        enEl.value = translated;
+        enEl.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+    }
+  }
+
+  async function translateFieldPair(enEl, taEl, btnEl) {
+    if (!enEl || !taEl) return;
+    const enVal = enEl.value.trim();
+    const taVal = taEl.value.trim();
+    if (!enVal && !taVal) {
+      PongalPortal.ui.showToast('Enter English or Tamil text first to translate.', 'warning');
+      return;
+    }
+
+    const origHtml = btnEl ? btnEl.innerHTML : null;
+    if (btnEl) {
+      btnEl.disabled = true;
+      btnEl.innerHTML = `<span class="spinner-border spinner-border-sm"></span>`;
+    }
+    try {
+      let src = 'en';
+      let dst = 'ta';
+      let targetEl = taEl;
+      let text = enVal;
+
+      if (taVal && !enVal) {
+        src = 'ta';
+        dst = 'en';
+        targetEl = enEl;
+        text = taVal;
+      } else if (enVal && !taVal) {
+        src = 'en';
+        dst = 'ta';
+        targetEl = taEl;
+        text = enVal;
+      } else if (PongalPortal.i18n.getLang() === 'ta') {
+        src = 'ta';
+        dst = 'en';
+        targetEl = enEl;
+        text = taVal;
+      }
+
+      const translated = await translateText(text, src, dst);
+      if (translated) {
+        targetEl.value = translated;
+        targetEl.dispatchEvent(new Event('input', { bubbles: true }));
+        PongalPortal.ui.showToast('Translated automatically!', 'success');
+      } else {
+        PongalPortal.ui.showToast('Auto-translate unavailable right now; you can still save with one language.', 'warning');
+      }
+    } finally {
+      if (btnEl && origHtml !== null) {
+        btnEl.disabled = false;
+        btnEl.innerHTML = origHtml;
+      }
+    }
+  }
+
+  function wireTranslateButtons(root = document) {
+    root.querySelectorAll('[data-translate-pair]').forEach((btn) => {
+      if (btn.dataset.translateBound === '1') return;
+      btn.dataset.translateBound = '1';
+      btn.addEventListener('click', () => {
+        const [enId, taId] = btn.getAttribute('data-translate-pair').split(',').map((s) => s.trim());
+        translateFieldPair(document.getElementById(enId), document.getElementById(taId), btn);
+      });
+    });
+  }
+
+  function requireEitherLanguage(enEl, taEl, label = 'Name') {
+    const enVal = enEl ? enEl.value.trim() : '';
+    const taVal = taEl ? taEl.value.trim() : '';
+    if (!enVal && !taVal) {
+      PongalPortal.ui.showToast(`Please enter ${label} in either English or Tamil.`, 'warning');
+      if (taEl) taEl.focus();
+      return false;
+    }
+    return true;
+  }
+
   PongalPortal.admin = {
     renderAdminShell,
     saveWithFeedback,
     loadAdminDataset,
-    loadAllAdminData
+    loadAllAdminData,
+    translateText,
+    translateFieldPair,
+    autoFillMissingPair,
+    wireTranslateButtons,
+    requireEitherLanguage
   };
 })(window);

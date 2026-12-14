@@ -8,7 +8,7 @@
   const { t, getLang } = global.PongalPortal.i18n;
   const { validateDataset } = global.PongalPortal.store;
   const { confirmDialog, showToast } = global.PongalPortal.ui;
-  const { renderAdminShell, saveWithFeedback, loadAdminDataset, loadAllAdminData } = global.PongalPortal.admin;
+  const { renderAdminShell, saveWithFeedback, loadAdminDataset, loadAllAdminData, autoFillMissingPair, wireTranslateButtons, requireEitherLanguage } = global.PongalPortal.admin;
 
   let settingsData = null;
   let backupsList = [];
@@ -56,6 +56,8 @@
     document.getElementById('setOrgEn').value = f.organizer?.en || '';
     document.getElementById('setVenueEn').value = f.venue?.en || '';
     document.getElementById('setYear').value = f.year || '';
+    document.getElementById('setInvTa').value = f.invitation?.ta || '';
+    document.getElementById('setInvEn').value = f.invitation?.en || '';
 
     document.getElementById('setDefaultLang').value = l.defaultLanguage || 'en';
     document.getElementById('setShowSecondaryTag').checked = l.showSecondaryLanguageTag !== false;
@@ -69,6 +71,16 @@
 
   async function handleSaveSettings(e) {
     e.preventDefault();
+    const festEn = document.getElementById('setFestNameEn');
+    const festTa = document.getElementById('setFestNameTa');
+    if (!requireEitherLanguage(festEn, festTa, 'Festival Name')) return;
+
+    await Promise.all([
+      autoFillMissingPair(festEn, festTa),
+      autoFillMissingPair(document.getElementById('setSubEn'), document.getElementById('setSubTa')),
+      autoFillMissingPair(document.getElementById('setInvEn'), document.getElementById('setInvTa'))
+    ]);
+
     try {
       const res = await saveWithFeedback(
         'settings',
@@ -91,6 +103,10 @@
             venue: {
               ...(latest.festival?.venue || {}),
               en: document.getElementById('setVenueEn').value.trim()
+            },
+            invitation: {
+              ta: document.getElementById('setInvTa').value.trim(),
+              en: document.getElementById('setInvEn').value.trim()
             },
             year: document.getElementById('setYear').value.trim()
           },
@@ -242,7 +258,7 @@
 
     const ok = await confirmDialog({
       title: 'Confirm Full Import',
-      message: 'This will validate and overwrite the selected festival TXT files on GitHub (after saving automatic backups). Continue?',
+      message: 'This will validate and overwrite the selected festival data files (after saving automatic backups). Continue?',
       confirmLabel: 'Import & Save'
     });
     if (!ok) return;
@@ -269,7 +285,7 @@
       mount.innerHTML = `
         <h5 class="fw-bold mb-2"><i class="bi bi-shield-lock me-2 text-warning-emphasis"></i>Admin Account Management</h5>
         <div class="alert alert-info mb-3">
-          <strong>Protected Credential Storage:</strong> Admin usernames, salted password hashes, and GitHub tokens are never stored in public TXT files.
+          <strong>Protected Credential Storage:</strong> Admin usernames, salted password hashes, and access tokens are never stored in public data files.
           Account creation and password rotation are managed through the <strong>Protected Serverless API</strong> (<code>serverless/cloudflare-worker.js</code>).
         </div>
         <p class="small text-muted mb-0">
@@ -439,6 +455,7 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     if (!renderAdminShell('settings', t('admin_nav_settings'))) return;
+    wireTranslateButtons();
     loadAll();
 
     document.getElementById('settingsForm').addEventListener('submit', handleSaveSettings);

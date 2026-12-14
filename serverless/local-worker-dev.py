@@ -26,6 +26,8 @@ ALLOWED_FILES = {
     "participants.txt",
     "teams.txt",
     "winners.txt",
+    "events.txt",
+    "pot-locations.txt",
     "settings.txt",
     "backups.txt",
 }

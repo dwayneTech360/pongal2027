@@ -1,0 +1,29 @@
+{
+  "title": {
+    "en": "Pongal Pot Location Map",
+    "ta": "பொங்கல் பானை அமைவிடம் பானை Map"
+  },
+  "subtitle": {
+    "en": "251-Pot Grand Pongal Ceremony — Arulmigu Devi Mutharamman Thirukkovil, Agastheeswaram",
+    "ta": "251 பானைகளில் மாபெரும் பொங்கலிடும் நிகழ்ச்சி — அருள்மிகு தேவி முத்தாரம்மன் திருக்கோயில், அகஸ்தீஸ்வரம்"
+  },
+  "venue": {
+    "en": "Arulmigu Devi Mutharamman Thirukkovil Grounds, Agastheeswaram",
+    "ta": "அருள்மிகு தேவி முத்தாரம்மன் திருக்கோயில் மைதானம், அகஸ்தீஸ்வரம்"
+  },
+  "eventDate": {
+    "en": "Thai 01 (15-01-2027) • 05:00 AM",
+    "ta": "தை 01 (15-01-2027) • காலை 05.00 மணி"
+  },
+  "layout": {
+    "totalPots": 251,
+    "potsPerRow": 16,
+    "aisleAfter": 8,
+    "stageLabel": {
+      "en": "east direction & Stage Venue",
+      "ta": "கிழக்கு திசை & மேடை அமைவிடம்"
+    }
+  },
+  "mapEmbedUrl": "",
+  "zones": []
+}

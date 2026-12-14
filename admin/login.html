@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ta">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Admin Login - Pongal Festival Portal</title>
-  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <link rel="icon" type="image/png" href="../assets/images/PongalLogo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;600;700&family=Playfair+Display:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -31,7 +31,7 @@
           <div class="festival-card-top-accent"></div>
           <div class="p-4 p-md-5">
             <div class="text-center mb-4">
-              <img src="../assets/images/favicon.svg" alt="" width="56" height="56" class="mb-2">
+              <img src="../assets/images/PongalLogo.png" alt="Pongal Festival Logo" width="84" height="84" class="mb-2" style="object-fit: contain;">
               <h2 class="font-display fw-bold mb-1" data-i18n="login_title">Pongal Admin Portal</h2>
               <p class="text-muted small mb-0" data-i18n="login_subtitle">Sign in with your administrator username and password</p>
             </div>
@@ -119,6 +119,13 @@
         const btn = document.getElementById('loginSubmitBtn');
         btn.disabled = true;
         try {
+          const isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+          if (isLocal) {
+            try {
+              const probe = await fetch('http://127.0.0.1:8787/api/public/file?file=settings.txt', { cache: 'no-store' });
+              if (probe.ok) configuredApiBaseUrl = 'http://127.0.0.1:8787';
+            } catch (_) {}
+          }
           if (!configuredApiBaseUrl) {
             const latestSettings = await fetchTxtFile('settings', { forceFresh: true }).catch(() => null);
             configuredApiBaseUrl = (latestSettings && latestSettings.github && latestSettings.github.apiBaseUrl)
@@ -126,11 +133,10 @@
               : '';
           }
           if (!configuredApiBaseUrl) {
-            const isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
             if (isLocal) {
               configuredApiBaseUrl = 'http://127.0.0.1:8787';
             } else {
-              throw new Error('Authentication API endpoint (github.apiBaseUrl) is not configured in data/settings.txt.');
+              throw new Error('Authentication API endpoint is not configured in settings.');
             }
           }
           try {

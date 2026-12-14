@@ -2,58 +2,121 @@
   "participants": [
     {
       "id": "part001",
-      "name": { "en": "Ravi", "ta": "ரவி" },
-      "categoryId": "cat_juniors",
-      "villageOrWard": { "en": "East Street", "ta": "கிழக்கு தெரு" },
-      "notes": { "en": "Uriyadi champion", "ta": "உறியடி வீரர்" },
+      "name": {
+        "en": "Ravi",
+        "ta": "ரவி"
+      },
+      "categoryId": "cat_youngsters",
+      "villageOrWard": {
+        "en": "East Street",
+        "ta": "கிழக்கு தெரு"
+      },
+      "notes": {
+        "en": "Uriyadi champion",
+        "ta": "உறியடி வீரர்"
+      },
       "enabled": true
     },
     {
       "id": "part002",
-      "name": { "en": "Kumar", "ta": "குமார்" },
-      "categoryId": "cat_juniors",
-      "villageOrWard": { "en": "North Mada Street", "ta": "வடக்கு மாட வீதி" },
-      "notes": { "en": "", "ta": "" },
+      "name": {
+        "en": "Kumar",
+        "ta": "குமார்"
+      },
+      "categoryId": "cat_youngsters",
+      "villageOrWard": {
+        "en": "North Mada Street",
+        "ta": "வடக்கு மாட வீதி"
+      },
+      "notes": {
+        "en": "",
+        "ta": ""
+      },
       "enabled": true
     },
     {
       "id": "part003",
-      "name": { "en": "Suresh", "ta": "சுரேஷ்" },
-      "categoryId": "cat_juniors",
-      "villageOrWard": { "en": "Temple Road", "ta": "கோவில் சாலை" },
-      "notes": { "en": "Audience choice", "ta": "பார்வையாளர் விருப்பம்" },
+      "name": {
+        "en": "Suresh",
+        "ta": "சுரேஷ்"
+      },
+      "categoryId": "cat_youngsters",
+      "villageOrWard": {
+        "en": "Temple Road",
+        "ta": "கோவில் சாலை"
+      },
+      "notes": {
+        "en": "Audience choice",
+        "ta": "பார்வையாளர் விருப்பம்"
+      },
       "enabled": true
     },
     {
       "id": "part004",
-      "name": { "en": "Ananya", "ta": "அனன்யா" },
-      "categoryId": "cat_kids",
-      "villageOrWard": { "en": "South Street", "ta": "தெற்கு தெரு" },
-      "notes": { "en": "", "ta": "" },
+      "name": {
+        "en": "Ananya",
+        "ta": "அனன்யா"
+      },
+      "categoryId": "cat_juniors",
+      "villageOrWard": {
+        "en": "South Street",
+        "ta": "தெற்கு தெரு"
+      },
+      "notes": {
+        "en": "",
+        "ta": ""
+      },
       "enabled": true
     },
     {
       "id": "part005",
-      "name": { "en": "Kavya", "ta": "காவ்யா" },
-      "categoryId": "cat_kids",
-      "villageOrWard": { "en": "West Street", "ta": "மேற்கு தெரு" },
-      "notes": { "en": "", "ta": "" },
+      "name": {
+        "en": "Kavya",
+        "ta": "காவ்யா"
+      },
+      "categoryId": "cat_juniors",
+      "villageOrWard": {
+        "en": "West Street",
+        "ta": "மேற்கு தெரு"
+      },
+      "notes": {
+        "en": "",
+        "ta": ""
+      },
       "enabled": true
     },
     {
       "id": "part006",
-      "name": { "en": "Arjun", "ta": "அர்ஜுன்" },
-      "categoryId": "cat_kids",
-      "villageOrWard": { "en": "Bazaar Street", "ta": "கடைவீதி" },
-      "notes": { "en": "", "ta": "" },
+      "name": {
+        "en": "Arjun",
+        "ta": "அர்ஜுன்"
+      },
+      "categoryId": "cat_juniors",
+      "villageOrWard": {
+        "en": "Bazaar Street",
+        "ta": "கடைவீதி"
+      },
+      "notes": {
+        "en": "",
+        "ta": ""
+      },
       "enabled": true
     },
     {
       "id": "part007",
-      "name": { "en": "Meenakshi", "ta": "மீனாட்சி" },
-      "categoryId": "cat_open",
-      "villageOrWard": { "en": "Agraharam", "ta": "அக்ரஹாரம்" },
-      "notes": { "en": "Kolam finalist", "ta": "கோலப் போட்டி இறுதிப் போட்டியாளர்" },
+      "name": {
+        "en": "Meenakshi",
+        "ta": "மீனாட்சி"
+      },
+      "categoryId": "cat_seniors",
+      "villageOrWard": {
+        "en": "Agraharam",
+        "ta": "அக்ரஹாரம்"
+      },
+      "notes": {
+        "en": "Kolam finalist",
+        "ta": "கோலப் போட்டி இறுதிப் போட்டியாளர்"
+      },
       "enabled": true
     }
   ]

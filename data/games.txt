@@ -10,7 +10,7 @@
         "en": "Traditional village strength contest where teams pull across the center line.",
         "ta": "நடுக் கோட்டைக் கடந்து இழுக்கும் பாரம்பரிய குழு பலப் போட்டி."
       },
-      "categoryId": "cat_adults",
+      "categoryId": "cat_youngsters",
       "gameType": "team",
       "status": "completed",
       "displayOrder": 1,
@@ -40,7 +40,7 @@
         "en": "Blindfolded traditional game of locating and striking the suspended clay pot.",
         "ta": "கண்களைக் கட்டி தொங்கும் மண் பானையைக் கண்டுபிடித்து உடைக்கும் பாரம்பரிய விளையாட்டு."
       },
-      "categoryId": "cat_juniors",
+      "categoryId": "cat_youngsters",
       "gameType": "individual",
       "status": "completed",
       "displayOrder": 2,
@@ -76,7 +76,7 @@
         "en": "Balance a fresh lemon on a spoon while racing to the finish line.",
         "ta": "கரண்டியில் எலுமிச்சையைச் சமநிலைப்படுத்தி ஓடும் போட்டி."
       },
-      "categoryId": "cat_kids",
+      "categoryId": "cat_juniors",
       "gameType": "individual",
       "status": "completed",
       "displayOrder": 3,
@@ -112,7 +112,7 @@
         "en": "Creative traditional rice-flour Pongal Kolam artistry competition.",
         "ta": "பாரம்பரிய அரிசி மாவு பொங்கல் கோலம் வரையும் படைப்பாற்றல் போட்டி."
       },
-      "categoryId": "cat_open",
+      "categoryId": "cat_seniors",
       "gameType": "individual",
       "status": "in_progress",
       "displayOrder": 4,
@@ -148,7 +148,7 @@
         "en": "Tamil Nadu traditional contact team sport celebrating agility and breath control.",
         "ta": "தமிழ்நாட்டின் பாரம்பரிய வேகமும் வலிமையும் நிறைந்த கபடி குழுப் போட்டி."
       },
-      "categoryId": "cat_adults",
+      "categoryId": "cat_youngsters",
       "gameType": "team",
       "status": "upcoming",
       "displayOrder": 5,

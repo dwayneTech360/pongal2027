@@ -27,7 +27,7 @@ jobs:
       - name: Stage public static files only (exclude serverless & private configs)
         run: |
           mkdir -p _site
-          cp index.html games.html game-details.html winners.html _site/
+          cp index.html pot-locations.html events.html games.html game-details.html winners.html _site/
           cp -r admin assets data _site/
 
       - name: Setup Pages

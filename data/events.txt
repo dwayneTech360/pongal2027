@@ -1,0 +1,115 @@
+{
+  "days": [
+    {
+      "id": "day1",
+      "title": {
+        "ta": "முதல் நாள் விழா",
+        "en": "Day 1 Festival"
+      },
+      "dateLabel": {
+        "ta": "தை 01 (15-01-2027) வெள்ளிக் கிழமை",
+        "en": "Thai 01 (15-01-2027) Friday"
+      },
+      "items": [
+        {
+          "id": "ev_d1_1",
+          "time": { "ta": "அதிகாலை 04.30 மணி", "en": "04:30 AM" },
+          "title": { "ta": "திருப்பள்ளியெழுச்சி", "en": "Thiruppalliyezhuchi" }
+        },
+        {
+          "id": "ev_d1_2",
+          "time": { "ta": "காலை 05.00 மணி", "en": "05:00 AM" },
+          "title": { "ta": "251 பானைகளில் மாபெரும் பொங்கலிடும் நிகழ்ச்சி", "en": "Grand 251-Pot Pongal Cooking Ceremony" }
+        },
+        {
+          "id": "ev_d1_3",
+          "time": { "ta": "காலை 06.00 மணி", "en": "06:00 AM" },
+          "title": { "ta": "சூரிய நமஸ்காரம்", "en": "Surya Namaskaram" }
+        },
+        {
+          "id": "ev_d1_4",
+          "time": { "ta": "காலை 06.30 மணி", "en": "06:30 AM" },
+          "title": { "ta": "தேவிக்கு சிறப்பு தீபாராதனை", "en": "Special Deeparadhana to Devi" }
+        },
+        {
+          "id": "ev_d1_5",
+          "time": { "ta": "காலை 07.00 மணி", "en": "07:00 AM" },
+          "title": { "ta": "பொங்கல் வாழ்த்து மற்றும் பரிசு வழங்குதல்", "en": "Pongal Greetings & Prize Distribution" },
+          "subHeading": { "ta": "வழங்கப்படும் பரிசுகள்", "en": "Prizes Presented" },
+          "highlights": [
+            {
+              "ta": "பொங்கலிடுபவர்களில் குலுக்கல் முறையில் தேர்ந்தெடுக்கப்படும் இரு நபர்களுக்கு சிறப்பு பரிசு",
+              "en": "Special prize for two Pongal cooking participants selected by lucky draw"
+            },
+            {
+              "ta": "மார்கழி மாதத் திருப்பாவை, திருவெம்பாவை விளக்கவுரை வாசித்தவர்களுக்கு ஊக்கப் பரிசுகள்",
+              "en": "Encouragement prizes for Margazhi Thiruppavai & Thiruvempavai commentary reciters"
+            },
+            {
+              "ta": "அகஸ்தீஸ்வரம் அரசு மேல்நிலைப் பள்ளியில் 2025-2026 ஆம் கல்வியாண்டில் +2 மற்றும் SSLC தேர்வில் முதல் மதிப்பெண் பெற்ற மாணவர்களுக்கு வழங்கப்படும் நினைவு பரிசுகள்",
+              "en": "Memento prizes for +2 and SSLC top-scoring students (2025-2026) at Agastheeswaram Govt. Higher Secondary School"
+            }
+          ]
+        },
+        {
+          "id": "ev_d1_6",
+          "time": { "ta": "நண்பகல் 12.00 மணி", "en": "12:00 PM" },
+          "title": { "ta": "தீபாராதனை", "en": "Noon Deeparadhana" }
+        },
+        {
+          "id": "ev_d1_7",
+          "time": { "ta": "மாலை 04.00 மணி", "en": "04:00 PM" },
+          "title": { "ta": "சிறுவர்களுக்கான கபடிப் போட்டி", "en": "Juniors Kabaddi Tournament" }
+        },
+        {
+          "id": "ev_d1_8",
+          "time": { "ta": "இரவு 07.30 மணி", "en": "07:30 PM" },
+          "title": { "ta": "பஜனை", "en": "Devotional Bhajan" }
+        },
+        {
+          "id": "ev_d1_9",
+          "time": { "ta": "இரவு 08.00 மணி", "en": "08:00 PM" },
+          "title": { "ta": "சிறப்பு தீபாராதனை", "en": "Evening Special Deeparadhana" }
+        },
+        {
+          "id": "ev_d1_10",
+          "time": { "ta": "இரவு 08.45 மணி", "en": "08:45 PM" },
+          "title": { "ta": "மாணவ மாணவியரின் கலை நிகழ்ச்சிகள் மற்றும் மாறுவேடப் போட்டி", "en": "Students' Cultural Programs & Fancy Dress Competition" }
+        }
+      ]
+    },
+    {
+      "id": "day2",
+      "title": {
+        "ta": "இரண்டாம் நாள் விழா",
+        "en": "Day 2 Festival"
+      },
+      "dateLabel": {
+        "ta": "தை 02 (16-01-2027) சனிக்கிழமை",
+        "en": "Thai 02 (16-01-2027) Saturday"
+      },
+      "items": [
+        {
+          "id": "ev_d2_1",
+          "time": { "ta": "காலை 06.00 மணி", "en": "06:00 AM" },
+          "title": { "ta": "மாபெரும் கோலப்போட்டி", "en": "Grand Kolam Competition" }
+        },
+        {
+          "id": "ev_d2_2",
+          "time": { "ta": "காலை 08.00 மணி", "en": "08:00 AM" },
+          "title": { "ta": "சிறுவர், சிறுமியர்களுக்கான விளையாட்டு போட்டிகள்", "en": "Sports & Games for Boys and Girls" }
+        },
+        {
+          "id": "ev_d2_3",
+          "time": { "ta": "முற்பகல் 11.30 மணி", "en": "11:30 AM" },
+          "title": { "ta": "சறுக்கு மரம் ஏறும் போட்டி", "en": "Greasy Pole Climbing (Vazhukku Maram)" }
+        },
+        {
+          "id": "ev_d2_4",
+          "time": { "ta": "பிற்பகல் 02.00 மணி", "en": "02:00 PM" },
+          "title": { "ta": "ஒப்புவித்தல் போட்டிகள்", "en": "Recitation Competitions" }
+        }
+      ]
+    }
+  ]
+}

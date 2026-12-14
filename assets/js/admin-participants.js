@@ -7,7 +7,7 @@
   const { escapeHtml, generateId } = global.PongalPortal.config;
   const { t, pickBi } = global.PongalPortal.i18n;
   const { confirmDialog, showToast } = global.PongalPortal.ui;
-  const { renderAdminShell, saveWithFeedback, loadAllAdminData } = global.PongalPortal.admin;
+  const { renderAdminShell, saveWithFeedback, loadAllAdminData, autoFillMissingPair, wireTranslateButtons, requireEitherLanguage } = global.PongalPortal.admin;
 
   let stateData = { categories: [], participants: [] };
   let modal = null;
@@ -104,6 +104,17 @@
 
   async function handleSave(e) {
     e.preventDefault();
+    const enEl = document.getElementById('partNameEn');
+    const taEl = document.getElementById('partNameTa');
+    const wardEnEl = document.getElementById('partWardEn');
+    const wardTaEl = document.getElementById('partWardTa');
+    if (!requireEitherLanguage(enEl, taEl, 'Participant Name')) return;
+
+    await Promise.all([
+      autoFillMissingPair(enEl, taEl),
+      autoFillMissingPair(wardEnEl, wardTaEl)
+    ]);
+
     const editId = document.getElementById('partEditId').value.trim();
     const payload = {
       id: editId || generateId('part'),
@@ -179,6 +190,7 @@
   document.addEventListener('DOMContentLoaded', () => {
     if (!renderAdminShell('participants', t('admin_nav_participants'))) return;
     modal = new global.bootstrap.Modal(document.getElementById('participantModal'));
+    wireTranslateButtons();
     loadData();
 
     document.getElementById('addPartBtn').addEventListener('click', openAddModal);
