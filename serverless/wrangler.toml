@@ -1,0 +1,21 @@
+name = "pongal-festival-api"
+main = "cloudflare-worker.js"
+compatibility_date = "2026-01-01"
+
+[vars]
+GITHUB_OWNER = "dwaynetech360"
+GITHUB_REPO = "pongal2027"
+GITHUB_BRANCH = "main"
+GITHUB_DATA_DIR = "data"
+ALLOWED_ORIGIN = "https://dwaynetech360.github.io"
+
+# Optional KV namespace for multi-admin account management:
+# [[kv_namespaces]]
+# binding = "PONGAL_AUTH"
+# id = "your-kv-namespace-id"
+
+# Configure secrets via Wrangler CLI (never commit real secrets here!):
+# wrangler secret put GITHUB_TOKEN
+# wrangler secret put SESSION_SECRET
+# wrangler secret put BOOTSTRAP_ADMIN_USER
+# wrangler secret put BOOTSTRAP_ADMIN_PASS

@@ -1,0 +1,613 @@
+/* ==========================================================================
+   Pongal Festival Portal - Traditional Harvest Theme
+   Palette: Orange (#D95F02), Harvest Yellow (#F4A100), Leaf Green (#2E7D32),
+            Cream (#FFFDF7), Earthy Brown (#5D3A1A)
+   ========================================================================== */
+
+:root {
+  --pongal-orange: #d95f02;
+  --pongal-orange-dark: #b44c00;
+  --pongal-gold: #f4a100;
+  --pongal-gold-light: #fff3cd;
+  --pongal-green: #2e7d32;
+  --pongal-green-dark: #1b5e20;
+  --pongal-cream: #fffdf7;
+  --pongal-cream-warm: #fff6e3;
+  --pongal-brown: #5d3a1a;
+  --pongal-brown-dark: #3e2723;
+  --pongal-border: #edd8b7;
+  --pongal-shadow: 0 10px 28px rgba(93, 58, 26, 0.08);
+  --pongal-radius: 16px;
+  --pongal-font-body: 'Plus Jakarta Sans', 'Noto Sans Tamil', system-ui, -apple-system, sans-serif;
+  --pongal-font-display: 'Playfair Display', 'Noto Sans Tamil', Georgia, serif;
+}
+
+/* Color Themes */
+html[data-theme="banana-leaf"] {
+  --pongal-orange: #1b5e20;
+  --pongal-orange-dark: #144718;
+  --pongal-gold: #eab308;
+  --pongal-gold-light: #fef9c3;
+  --pongal-green: #2e7d32;
+  --pongal-green-dark: #14532d;
+  --pongal-cream: #f8fcf7;
+  --pongal-cream-warm: #edf7eb;
+  --pongal-brown: #2f4f2f;
+  --pongal-brown-dark: #1a2e1a;
+  --pongal-border: #cde3c8;
+  --pongal-shadow: 0 10px 28px rgba(27, 94, 32, 0.08);
+}
+
+html[data-theme="turmeric-gold"] {
+  --pongal-orange: #b91c1c;
+  --pongal-orange-dark: #991b1b;
+  --pongal-gold: #d97706;
+  --pongal-gold-light: #fef3c7;
+  --pongal-green: #b45309;
+  --pongal-green-dark: #78350f;
+  --pongal-cream: #fffdf5;
+  --pongal-cream-warm: #fef3c7;
+  --pongal-brown: #6b2b1a;
+  --pongal-brown-dark: #451a03;
+  --pongal-border: #f3d6a4;
+  --pongal-shadow: 0 10px 28px rgba(185, 28, 28, 0.08);
+}
+
+html[data-theme="royal-marigold"] {
+  --pongal-orange: #ea580c;
+  --pongal-orange-dark: #c2410c;
+  --pongal-gold: #f59e0b;
+  --pongal-gold-light: #fef3c7;
+  --pongal-green: #1e3a8a;
+  --pongal-green-dark: #172554;
+  --pongal-cream: #fefdf8;
+  --pongal-cream-warm: #fef7e0;
+  --pongal-brown: #334155;
+  --pongal-brown-dark: #0f172a;
+  --pongal-border: #e5d5b5;
+  --pongal-shadow: 0 10px 28px rgba(30, 58, 138, 0.08);
+}
+
+/* Font Families */
+html[data-font="modern-tamil"] {
+  --pongal-font-body: 'Plus Jakarta Sans', 'Noto Sans Tamil', system-ui, -apple-system, sans-serif;
+  --pongal-font-display: 'Playfair Display', 'Noto Sans Tamil', Georgia, serif;
+}
+
+html[data-font="classic-serif"] {
+  --pongal-font-body: 'Noto Serif Tamil', 'Playfair Display', Georgia, serif;
+  --pongal-font-display: 'Playfair Display', 'Noto Serif Tamil', Georgia, serif;
+}
+
+html[data-font="clean-rounded"] {
+  --pongal-font-body: 'Nunito', 'Mukta Malar', 'Noto Sans Tamil', system-ui, sans-serif;
+  --pongal-font-display: 'Nunito', 'Mukta Malar', 'Noto Sans Tamil', system-ui, sans-serif;
+}
+
+/* Base Font Sizes */
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+html[data-font-size="compact"] { font-size: 15px; }
+html[data-font-size="medium"]  { font-size: 16px; }
+html[data-font-size="large"]   { font-size: 18px; }
+
+body {
+  font-family: var(--pongal-font-body);
+  background-color: var(--pongal-cream);
+  color: var(--pongal-brown-dark);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+.font-display {
+  font-family: var(--pongal-font-display);
+}
+
+/* Top Kolam Accent Strip */
+.pongal-top-strip {
+  height: 6px;
+  background: linear-gradient(90deg, var(--pongal-green) 0%, var(--pongal-gold) 35%, var(--pongal-orange) 70%, var(--pongal-green) 100%);
+}
+
+/* Navbar */
+.pongal-navbar {
+  background-color: rgba(255, 253, 247, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--pongal-border);
+  box-shadow: 0 4px 16px rgba(93, 58, 26, 0.05);
+}
+
+.pongal-brand {
+  color: var(--pongal-brown-dark) !important;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  max-width: min(360px, 60vw);
+  white-space: normal;
+  line-height: 1.2;
+  font-size: 1rem;
+}
+
+.pongal-nav-link {
+  color: var(--pongal-brown) !important;
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 0.4rem 0.8rem !important;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.form-select {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+}
+
+.pongal-nav-link:hover,
+.pongal-nav-link.active {
+  background-color: var(--pongal-cream-warm);
+  color: var(--pongal-orange-dark) !important;
+}
+
+/* Language Toggle Pill */
+.lang-switch-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border: 1.5px solid var(--pongal-orange);
+  background: #fff;
+  color: var(--pongal-orange-dark);
+  font-weight: 600;
+  font-size: 0.875rem;
+  border-radius: 999px;
+  padding: 0.35rem 0.85rem;
+  transition: all 0.2s ease;
+}
+
+.lang-switch-btn:hover {
+  background: var(--pongal-orange);
+  color: #fff;
+}
+
+/* Hero Banner */
+.pongal-hero {
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(circle at 82% 20%, rgba(244, 161, 0, 0.22) 0%, rgba(217, 95, 2, 0.08) 45%, transparent 72%),
+              linear-gradient(135deg, #fff8e7 0%, #ffefc8 55%, #fff5dc 100%);
+  border-bottom: 2px solid var(--pongal-border);
+}
+
+.pongal-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url('../images/kolam-pattern.svg');
+  background-size: 130px 130px;
+  opacity: 0.32;
+  pointer-events: none;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(46, 125, 50, 0.12);
+  color: var(--pongal-green-dark);
+  border: 1px solid rgba(46, 125, 50, 0.28);
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.hero-pot-img {
+  max-width: 280px;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 14px 22px rgba(93, 58, 26, 0.16));
+  animation: gentleFloat 5s ease-in-out infinite;
+}
+
+@keyframes gentleFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-pot-img { animation: none; }
+}
+
+/* Stat Cards */
+.stat-card {
+  background: #ffffff;
+  border: 1px solid var(--pongal-border);
+  border-radius: var(--pongal-radius);
+  box-shadow: var(--pongal-shadow);
+  padding: 1.25rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  height: 100%;
+}
+
+.stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 32px rgba(93, 58, 26, 0.12);
+}
+
+.stat-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+}
+
+.stat-icon-orange { background: rgba(217, 95, 2, 0.12); color: var(--pongal-orange); }
+.stat-icon-green  { background: rgba(46, 125, 50, 0.12); color: var(--pongal-green); }
+.stat-icon-gold   { background: rgba(244, 161, 0, 0.18); color: #b77500; }
+.stat-icon-brown  { background: rgba(93, 58, 26, 0.12); color: var(--pongal-brown); }
+
+/* Cards & Badges */
+.festival-card {
+  background: #ffffff;
+  border: 1px solid var(--pongal-border);
+  border-radius: var(--pongal-radius);
+  box-shadow: var(--pongal-shadow);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  overflow: hidden;
+}
+
+.festival-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 34px rgba(93, 58, 26, 0.12);
+}
+
+.festival-card-top-accent {
+  height: 4px;
+  background: linear-gradient(90deg, var(--pongal-orange), var(--pongal-gold), var(--pongal-green));
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+}
+
+.status-completed {
+  background: rgba(46, 125, 50, 0.14);
+  color: var(--pongal-green-dark);
+  border: 1px solid rgba(46, 125, 50, 0.25);
+}
+
+.status-in_progress {
+  background: rgba(244, 161, 0, 0.2);
+  color: #8a5300;
+  border: 1px solid rgba(244, 161, 0, 0.45);
+}
+
+.status-upcoming {
+  background: rgba(93, 58, 26, 0.08);
+  color: var(--pongal-brown);
+  border: 1px solid rgba(93, 58, 26, 0.2);
+}
+
+.type-badge {
+  background: var(--pongal-cream-warm);
+  color: var(--pongal-brown);
+  border: 1px solid var(--pongal-border);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+}
+
+/* Prize & Winner Cards */
+.prize-block {
+  border: 1px solid var(--pongal-border);
+  border-left: 5px solid var(--pongal-gold);
+  background: #fffefb;
+  border-radius: 12px;
+  padding: 1rem 1.15rem;
+}
+
+.prize-block.prize-first {
+  border-left-color: #f4a100;
+  background: linear-gradient(90deg, rgba(244, 161, 0, 0.08), #fffefb 35%);
+}
+
+.prize-block.prize-second {
+  border-left-color: #78909c;
+  background: linear-gradient(90deg, rgba(120, 144, 156, 0.08), #fffefb 35%);
+}
+
+.prize-block.prize-third {
+  border-left-color: #cd7f32;
+  background: linear-gradient(90deg, rgba(205, 127, 50, 0.08), #fffefb 35%);
+}
+
+.winner-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: #fff;
+  border: 1px solid var(--pongal-border);
+  border-radius: 10px;
+  padding: 0.4rem 0.75rem;
+  font-weight: 600;
+  color: var(--pongal-brown-dark);
+}
+
+.member-pill {
+  display: inline-block;
+  background: var(--pongal-cream-warm);
+  border: 1px solid var(--pongal-border);
+  color: var(--pongal-brown-dark);
+  border-radius: 8px;
+  padding: 0.22rem 0.6rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+/* Buttons */
+.btn-pongal {
+  background: linear-gradient(135deg, var(--pongal-orange) 0%, #e06d06 100%);
+  color: #fff;
+  border: none;
+  font-weight: 600;
+  border-radius: 10px;
+  padding: 0.55rem 1.15rem;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn-pongal:hover,
+.btn-pongal:focus {
+  background: linear-gradient(135deg, var(--pongal-orange-dark) 0%, var(--pongal-orange) 100%);
+  color: #fff;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(217, 95, 2, 0.28);
+}
+
+.btn-pongal-outline {
+  background: #fff;
+  color: var(--pongal-brown-dark);
+  border: 1.5px solid var(--pongal-border);
+  font-weight: 600;
+  border-radius: 10px;
+  padding: 0.5rem 1.1rem;
+}
+
+.btn-pongal-outline:hover {
+  background: var(--pongal-cream-warm);
+  border-color: var(--pongal-orange);
+  color: var(--pongal-orange-dark);
+}
+
+.btn-harvest-green {
+  background: var(--pongal-green);
+  color: #fff;
+  border: none;
+  font-weight: 600;
+  border-radius: 10px;
+}
+
+.btn-harvest-green:hover {
+  background: var(--pongal-green-dark);
+  color: #fff;
+}
+
+/* Section Heading */
+.section-kicker {
+  color: var(--pongal-orange-dark);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.78rem;
+}
+
+.kolam-divider {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 2rem 0;
+  color: var(--pongal-orange);
+}
+
+.kolam-divider::before,
+.kolam-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--pongal-border), transparent);
+}
+
+/* Category Tabs */
+.category-pill-btn {
+  border: 1px solid var(--pongal-border);
+  background: #fff;
+  color: var(--pongal-brown);
+  border-radius: 999px;
+  padding: 0.45rem 1rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all 0.15s ease;
+}
+
+.category-pill-btn.active,
+.category-pill-btn:hover {
+  background: var(--pongal-orange);
+  border-color: var(--pongal-orange);
+  color: #fff;
+}
+
+/* Footer */
+.pongal-footer {
+  background: var(--pongal-brown-dark);
+  color: #f7ead7;
+  border-top: 4px solid var(--pongal-gold);
+}
+
+.pongal-footer a {
+  color: #ffd57e;
+  text-decoration: none;
+}
+
+.pongal-footer a:hover {
+  text-decoration: underline;
+}
+
+/* Secondary Language Subtitle */
+.bilingual-sub {
+  display: block;
+  font-size: 0.85em;
+  color: #7c5836;
+  font-weight: 500;
+}
+
+/* Sandbox / Sync Banner */
+.sandbox-banner {
+  background: #fff3cd;
+  color: #664d03;
+  border-bottom: 1px solid #ffecb5;
+  font-size: 0.85rem;
+  padding: 0.4rem 1rem;
+}
+
+/* Template Variations */
+html[data-template="temple-fest"] .pongal-hero {
+  background: radial-gradient(circle at 50% 15%, rgba(244, 161, 0, 0.28) 0%, rgba(217, 95, 2, 0.12) 55%, transparent 80%),
+              linear-gradient(180deg, var(--pongal-cream-warm) 0%, var(--pongal-cream) 100%);
+  border-bottom: 4px double var(--pongal-orange);
+}
+
+html[data-template="temple-fest"] .festival-card {
+  border: 2px solid var(--pongal-border);
+  border-radius: 12px;
+}
+
+html[data-template="modern-leaf"] .pongal-hero {
+  background: linear-gradient(135deg, var(--pongal-cream) 0%, var(--pongal-cream-warm) 100%);
+}
+
+html[data-template="modern-leaf"] .pongal-hero::before {
+  opacity: 0.12;
+}
+
+html[data-template="modern-leaf"] .festival-card {
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+}
+
+/* Mobile-First Refinements */
+@media (max-width: 767.98px) {
+  /* Prevent iOS Safari zoom on input focus */
+  input.form-control,
+  select.form-select,
+  textarea.form-control,
+  .form-control-sm,
+  .form-select-sm {
+    font-size: 1rem !important;
+    min-height: 44px;
+  }
+
+  .pongal-brand {
+    max-width: calc(100vw - 170px);
+    font-size: 0.9rem;
+  }
+
+  .lang-switch-btn,
+  .category-pill-btn,
+  .btn-pongal,
+  .btn-pongal-outline,
+  .btn-harvest-green {
+    min-height: 42px;
+  }
+
+  .hero-pot-img {
+    max-width: 185px;
+  }
+
+  .stat-card {
+    padding: 0.85rem;
+  }
+
+  .stat-card .d-flex > div {
+    min-width: 0;
+  }
+
+  .stat-icon {
+    width: 34px;
+    height: 34px;
+    font-size: 0.95rem;
+    flex-shrink: 0;
+  }
+
+  .nav-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .nav-tabs .nav-link {
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .pongal-hero .display-5 {
+    font-size: 1.7rem;
+  }
+
+  .pongal-hero .fs-4 {
+    font-size: 1.15rem !important;
+  }
+}
+
+/* Print Styles for Winners List */
+@media print {
+  .no-print,
+  .pongal-navbar,
+  .pongal-footer,
+  .pongal-top-strip,
+  .sandbox-banner {
+    display: none !important;
+  }
+
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  .festival-card,
+  .prize-block {
+    box-shadow: none !important;
+    border-color: #bbb !important;
+    break-inside: avoid;
+  }
+
+  .print-header {
+    display: block !important;
+    border-bottom: 2px solid #333;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+  }
+}
+
+.print-header {
+  display: none;
+}

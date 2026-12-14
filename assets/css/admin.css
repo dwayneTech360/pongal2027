@@ -1,0 +1,217 @@
+/* ==========================================================================
+   Pongal Festival Portal - Admin Dashboard Styles
+   ========================================================================== */
+
+.admin-shell {
+  display: flex;
+  align-items: stretch;
+  min-height: calc(100vh - 6px);
+}
+
+.admin-sidebar {
+  width: 268px;
+  flex-shrink: 0;
+  min-height: calc(100vh - 6px);
+  background: linear-gradient(180deg, #3e2723 0%, #2d1b18 100%);
+  color: #f8ebd8;
+  display: flex;
+  flex-direction: column;
+  border-right: 3px solid var(--pongal-gold);
+}
+
+.admin-sidebar .brand-box {
+  padding: 1.25rem 1.25rem 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.admin-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: #ead7be;
+  text-decoration: none;
+  padding: 0.7rem 1.15rem;
+  margin: 0.15rem 0.65rem;
+  border-radius: 10px;
+  font-weight: 500;
+  font-size: 0.94rem;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.admin-nav-link:hover {
+  background: rgba(244, 161, 0, 0.15);
+  color: #fff;
+}
+
+.admin-nav-link.active {
+  background: linear-gradient(90deg, var(--pongal-orange) 0%, #e06d06 100%);
+  color: #fff;
+  font-weight: 600;
+}
+
+.admin-main {
+  flex: 1;
+  min-width: 0;
+  max-width: 100%;
+  background: #fdf9f1;
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-topbar {
+  background: #fff;
+  border-bottom: 1px solid var(--pongal-border);
+  padding: 0.85rem 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.admin-content {
+  padding: 1.5rem;
+  flex: 1;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.sync-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.32rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.sync-badge-github {
+  background: rgba(46, 125, 50, 0.14);
+  color: var(--pongal-green-dark);
+  border: 1px solid rgba(46, 125, 50, 0.25);
+}
+
+.sync-badge-sandbox {
+  background: #fff3cd;
+  color: #7c5800;
+  border: 1px solid #ffe08a;
+}
+
+.sync-badge-offline {
+  background: #fde8e8;
+  color: #9b1c1c;
+  border: 1px solid #f8b4b4;
+}
+
+.admin-table-card {
+  background: #fff;
+  border: 1px solid var(--pongal-border);
+  border-radius: 14px;
+  box-shadow: 0 6px 20px rgba(93, 58, 26, 0.05);
+  overflow: hidden;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.admin-table-card .table {
+  margin-bottom: 0;
+}
+
+.admin-table-card thead th {
+  background: #fff7e6;
+  color: var(--pongal-brown-dark);
+  font-weight: 700;
+  font-size: 0.84rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  border-bottom: 1px solid var(--pongal-border);
+}
+
+.member-row-card {
+  background: #fffaf0;
+  border: 1px solid var(--pongal-border);
+  border-radius: 10px;
+  padding: 0.65rem;
+}
+
+.prize-editor-card {
+  background: #fff;
+  border: 1px solid var(--pongal-border);
+  border-left: 4px solid var(--pongal-orange);
+  border-radius: 12px;
+  padding: 1rem;
+}
+
+@media (max-width: 991.98px) {
+  .admin-sidebar {
+    position: fixed;
+    left: -280px;
+    top: 0;
+    bottom: 0;
+    z-index: 1045;
+    transition: left 0.25s ease;
+  }
+
+  .admin-sidebar.open {
+    left: 0;
+  }
+
+  .admin-sidebar-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 1040;
+  }
+
+  .admin-sidebar-backdrop.show {
+    display: block;
+  }
+}
+
+/* Template / Swatch Selection Cards */
+.template-option-card {
+  cursor: pointer;
+  border: 2px solid var(--pongal-border);
+  border-radius: 12px;
+  padding: 0.9rem;
+  background: #fff;
+  overflow-wrap: break-word;
+  word-break: break-word;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.template-option-card.active {
+  border-color: var(--pongal-orange);
+  box-shadow: 0 0 0 3px rgba(217, 95, 2, 0.15);
+  background: var(--pongal-cream-warm);
+}
+
+.theme-swatch-dot {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: inline-block;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+}
+
+@media (max-width: 767.98px) {
+  .admin-topbar {
+    padding: 0.75rem 1rem;
+  }
+
+  .admin-content {
+    padding: 1rem;
+  }
+
+  .admin-content input[type="search"],
+  .admin-content select.form-select-sm {
+    width: 100% !important;
+  }
+
+  .sync-badge {
+    font-size: 0.72rem;
+    padding: 0.25rem 0.6rem;
+  }
+}

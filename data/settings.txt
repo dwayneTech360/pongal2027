@@ -1,0 +1,44 @@
+{
+  "festival": {
+    "name": {
+      "en": "Thai Pongal Festival Games",
+      "ta": "தைப் பொங்கல் திருவிழா விளையாட்டுப் போட்டிகள்"
+    },
+    "subtitle": {
+      "en": "Harvest Celebration, Traditional Sports & Community Winners Portal",
+      "ta": "அறுவடைத் திருநாள், பாரம்பரிய விளையாட்டுகள் மற்றும் வெற்றியாளர்கள் தளம்"
+    },
+    "organizer": {
+      "en": "Pongal Vizha Organizing Committee",
+      "ta": "பொங்கல் விழா ஏற்பாட்டுக் குழு"
+    },
+    "venue": {
+      "en": "Village Festival Grounds",
+      "ta": "கிராமத் திருவிழா மைதானம்"
+    },
+    "year": "2027"
+  },
+  "language": {
+    "defaultLanguage": "en",
+    "enableLanguageSwitch": true,
+    "showSecondaryLanguageTag": true
+  },
+  "github": {
+    "owner": "dwaynetech360",
+    "repo": "pongal2027",
+    "branch": "main",
+    "dataDir": "data",
+    "writeMode": "serverless",
+    "apiBaseUrl": ""
+  },
+  "ui": {
+    "enablePrintWinners": true,
+    "maxAutoBackups": 20
+  },
+  "appearance": {
+    "template": "modern-leaf",
+    "theme": "harvest-orange",
+    "fontFamily": "clean-rounded",
+    "fontSize": "compact"
+  }
+}

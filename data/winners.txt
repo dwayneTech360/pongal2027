@@ -1,0 +1,154 @@
+{
+  "results": [
+    {
+      "id": "result001",
+      "gameId": "game001",
+      "prizes": [
+        {
+          "id": "prize001",
+          "position": { "en": "1st Prize", "ta": "முதல் பரிசு" },
+          "displayOrder": 1,
+          "enabled": true,
+          "winners": [
+            {
+              "id": "winner001",
+              "type": "team",
+              "teamId": "team001",
+              "details": { "en": "Won 2-0 in finals", "ta": "இறுதிப் போட்டியில் 2-0 வெற்றி" }
+            }
+          ]
+        },
+        {
+          "id": "prize002",
+          "position": { "en": "2nd Prize", "ta": "இரண்டாம் பரிசு" },
+          "displayOrder": 2,
+          "enabled": true,
+          "winners": [
+            {
+              "id": "winner002",
+              "type": "team",
+              "teamId": "team002",
+              "details": { "en": "Runner-up", "ta": "இரண்டாம் இடம்" }
+            }
+          ]
+        }
+      ],
+      "published": true,
+      "updatedAt": "2026-01-14T15:30:00.000Z"
+    },
+    {
+      "id": "result002",
+      "gameId": "game002",
+      "prizes": [
+        {
+          "id": "prize003",
+          "position": { "en": "1st Prize", "ta": "முதல் பரிசு" },
+          "displayOrder": 1,
+          "enabled": true,
+          "winners": [
+            {
+              "id": "winner003",
+              "type": "individual",
+              "participantId": "part001",
+              "details": { "en": "Hit pot in 18 seconds", "ta": "18 வினாடிகளில் பானையை உடைத்தார்" }
+            }
+          ]
+        },
+        {
+          "id": "prize004",
+          "position": { "en": "2nd Prize", "ta": "இரண்டாம் பரிசு" },
+          "displayOrder": 2,
+          "enabled": true,
+          "winners": [
+            {
+              "id": "winner004",
+              "type": "individual",
+              "participantId": "part002",
+              "details": { "en": "Hit pot in 24 seconds", "ta": "24 வினாடிகளில் பானையை உடைத்தார்" }
+            }
+          ]
+        },
+        {
+          "id": "prize005",
+          "position": { "en": "Special Prize", "ta": "சிறப்புப் பரிசு" },
+          "displayOrder": 3,
+          "enabled": true,
+          "winners": [
+            {
+              "id": "winner005",
+              "type": "individual",
+              "participantId": "part003",
+              "details": { "en": "Best sportsman spirit", "ta": "சிறந்த விளையாட்டு உணர்வு" }
+            }
+          ]
+        }
+      ],
+      "published": true,
+      "updatedAt": "2026-01-14T16:45:00.000Z"
+    },
+    {
+      "id": "result003",
+      "gameId": "game003",
+      "prizes": [
+        {
+          "id": "prize006",
+          "position": { "en": "1st Prize", "ta": "முதல் பரிசு" },
+          "displayOrder": 1,
+          "enabled": true,
+          "winners": [
+            {
+              "id": "winner006",
+              "type": "individual",
+              "participantId": "part004",
+              "details": { "en": "Joint 1st place", "ta": "இணை முதல் இடம்" }
+            },
+            {
+              "id": "winner007",
+              "type": "individual",
+              "participantId": "part005",
+              "details": { "en": "Joint 1st place", "ta": "இணை முதல் இடம்" }
+            }
+          ]
+        },
+        {
+          "id": "prize007",
+          "position": { "en": "2nd Prize", "ta": "இரண்டாம் பரிசு" },
+          "displayOrder": 2,
+          "enabled": true,
+          "winners": [
+            {
+              "id": "winner008",
+              "type": "individual",
+              "participantId": "part006",
+              "details": { "en": "Finished clean", "ta": "சிறப்பான நிறைவு" }
+            }
+          ]
+        }
+      ],
+      "published": true,
+      "updatedAt": "2026-01-14T17:15:00.000Z"
+    },
+    {
+      "id": "result004",
+      "gameId": "game004",
+      "prizes": [
+        {
+          "id": "prize008",
+          "position": { "en": "1st Prize", "ta": "முதல் பரிசு" },
+          "displayOrder": 1,
+          "enabled": true,
+          "winners": [
+            {
+              "id": "winner009",
+              "type": "individual",
+              "participantId": "part007",
+              "details": { "en": "Draft judge score: 95/100", "ta": "வரைவு மதிப்பெண்: 95/100" }
+            }
+          ]
+        }
+      ],
+      "published": false,
+      "updatedAt": "2026-01-14T18:00:00.000Z"
+    }
+  ]
+}

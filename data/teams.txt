@@ -1,0 +1,47 @@
+{
+  "teams": [
+    {
+      "id": "team001",
+      "name": { "en": "Warriors", "ta": "வாரியர்ஸ்" },
+      "categoryId": "cat_adults",
+      "gameId": "game001",
+      "captain": { "en": "Ravi", "ta": "ரவி" },
+      "members": [
+        { "id": "mem001", "name": { "en": "Ravi", "ta": "ரவி" }, "role": { "en": "Captain", "ta": "தலைவர்" } },
+        { "id": "mem002", "name": { "en": "Kumar", "ta": "குமார்" }, "role": { "en": "Anchor", "ta": "நங்கூரம்" } },
+        { "id": "mem003", "name": { "en": "Suresh", "ta": "சுரேஷ்" }, "role": { "en": "Member", "ta": "உறுப்பினர்" } },
+        { "id": "mem004", "name": { "en": "Arun", "ta": "அருண்" }, "role": { "en": "Member", "ta": "உறுப்பினர்" } }
+      ],
+      "enabled": true
+    },
+    {
+      "id": "team002",
+      "name": { "en": "Champions", "ta": "சாம்பியன்ஸ்" },
+      "categoryId": "cat_adults",
+      "gameId": "game001",
+      "captain": { "en": "Mani", "ta": "மணி" },
+      "members": [
+        { "id": "mem005", "name": { "en": "Mani", "ta": "மணி" }, "role": { "en": "Captain", "ta": "தலைவர்" } },
+        { "id": "mem006", "name": { "en": "Prakash", "ta": "பிரகாஷ்" }, "role": { "en": "Member", "ta": "உறுப்பினர்" } },
+        { "id": "mem007", "name": { "en": "Vijay", "ta": "விஜய்" }, "role": { "en": "Member", "ta": "உறுப்பினர்" } },
+        { "id": "mem008", "name": { "en": "Karthik", "ta": "கார்த்திக்" }, "role": { "en": "Member", "ta": "உறுப்பினர்" } }
+      ],
+      "enabled": true
+    },
+    {
+      "id": "team003",
+      "name": { "en": "Kaveri Tigers", "ta": "காவிரி புலிகள்" },
+      "categoryId": "cat_adults",
+      "gameId": "game005",
+      "captain": { "en": "Senthil", "ta": "செந்தில்" },
+      "members": [
+        { "id": "mem009", "name": { "en": "Senthil", "ta": "செந்தில்" }, "role": { "en": "Captain", "ta": "தலைவர்" } },
+        { "id": "mem010", "name": { "en": "Bala", "ta": "பாலா" }, "role": { "en": "Raider", "ta": "ரைடர்" } },
+        { "id": "mem011", "name": { "en": "Murugan", "ta": "முருகன்" }, "role": { "en": "Defender", "ta": "பாதுகாவலர்" } },
+        { "id": "mem012", "name": { "en": "Dinesh", "ta": "தினேஷ்" }, "role": { "en": "Defender", "ta": "பாதுகாவலர்" } },
+        { "id": "mem013", "name": { "en": "Saravanan", "ta": "சரவணன்" }, "role": { "en": "All-Rounder", "ta": "ஆல்-ரவுண்டர்" } }
+      ],
+      "enabled": true
+    }
+  ]
+}

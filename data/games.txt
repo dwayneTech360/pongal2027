@@ -1,0 +1,214 @@
+{
+  "games": [
+    {
+      "id": "game001",
+      "name": {
+        "en": "Tug of War",
+        "ta": "கயிறு இழுத்தல்"
+      },
+      "description": {
+        "en": "Traditional village strength contest where teams pull across the center line.",
+        "ta": "நடுக் கோட்டைக் கடந்து இழுக்கும் பாரம்பரிய குழு பலப் போட்டி."
+      },
+      "categoryId": "cat_adults",
+      "gameType": "team",
+      "status": "completed",
+      "displayOrder": 1,
+      "defaultPrizes": [
+        {
+          "id": "dp_1",
+          "position": { "en": "1st Prize", "ta": "முதல் பரிசு" },
+          "enabled": true,
+          "displayOrder": 1
+        },
+        {
+          "id": "dp_2",
+          "position": { "en": "2nd Prize", "ta": "இரண்டாம் பரிசு" },
+          "enabled": true,
+          "displayOrder": 2
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "id": "game002",
+      "name": {
+        "en": "Uriyadi (Pot Breaking)",
+        "ta": "உறியடி"
+      },
+      "description": {
+        "en": "Blindfolded traditional game of locating and striking the suspended clay pot.",
+        "ta": "கண்களைக் கட்டி தொங்கும் மண் பானையைக் கண்டுபிடித்து உடைக்கும் பாரம்பரிய விளையாட்டு."
+      },
+      "categoryId": "cat_juniors",
+      "gameType": "individual",
+      "status": "completed",
+      "displayOrder": 2,
+      "defaultPrizes": [
+        {
+          "id": "dp_1",
+          "position": { "en": "1st Prize", "ta": "முதல் பரிசு" },
+          "enabled": true,
+          "displayOrder": 1
+        },
+        {
+          "id": "dp_2",
+          "position": { "en": "2nd Prize", "ta": "இரண்டாம் பரிசு" },
+          "enabled": true,
+          "displayOrder": 2
+        },
+        {
+          "id": "dp_3",
+          "position": { "en": "Special Prize", "ta": "சிறப்புப் பரிசு" },
+          "enabled": true,
+          "displayOrder": 3
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "id": "game003",
+      "name": {
+        "en": "Lemon & Spoon Race",
+        "ta": "எலுமிச்சை மற்றும் கரண்டி ஓட்டம்"
+      },
+      "description": {
+        "en": "Balance a fresh lemon on a spoon while racing to the finish line.",
+        "ta": "கரண்டியில் எலுமிச்சையைச் சமநிலைப்படுத்தி ஓடும் போட்டி."
+      },
+      "categoryId": "cat_kids",
+      "gameType": "individual",
+      "status": "completed",
+      "displayOrder": 3,
+      "defaultPrizes": [
+        {
+          "id": "dp_1",
+          "position": { "en": "1st Prize", "ta": "முதல் பரிசு" },
+          "enabled": true,
+          "displayOrder": 1
+        },
+        {
+          "id": "dp_2",
+          "position": { "en": "2nd Prize", "ta": "இரண்டாம் பரிசு" },
+          "enabled": true,
+          "displayOrder": 2
+        },
+        {
+          "id": "dp_3",
+          "position": { "en": "3rd Prize", "ta": "மூன்றாம் பரிசு" },
+          "enabled": true,
+          "displayOrder": 3
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "id": "game004",
+      "name": {
+        "en": "Kolam Rangoli Competition",
+        "ta": "கோலப் போட்டி"
+      },
+      "description": {
+        "en": "Creative traditional rice-flour Pongal Kolam artistry competition.",
+        "ta": "பாரம்பரிய அரிசி மாவு பொங்கல் கோலம் வரையும் படைப்பாற்றல் போட்டி."
+      },
+      "categoryId": "cat_open",
+      "gameType": "individual",
+      "status": "in_progress",
+      "displayOrder": 4,
+      "defaultPrizes": [
+        {
+          "id": "dp_1",
+          "position": { "en": "1st Prize", "ta": "முதல் பரிசு" },
+          "enabled": true,
+          "displayOrder": 1
+        },
+        {
+          "id": "dp_2",
+          "position": { "en": "2nd Prize", "ta": "இரண்டாம் பரிசு" },
+          "enabled": true,
+          "displayOrder": 2
+        },
+        {
+          "id": "dp_3",
+          "position": { "en": "3rd Prize", "ta": "மூன்றாம் பரிசு" },
+          "enabled": true,
+          "displayOrder": 3
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "id": "game005",
+      "name": {
+        "en": "Kabaddi",
+        "ta": "கபடி"
+      },
+      "description": {
+        "en": "Tamil Nadu traditional contact team sport celebrating agility and breath control.",
+        "ta": "தமிழ்நாட்டின் பாரம்பரிய வேகமும் வலிமையும் நிறைந்த கபடி குழுப் போட்டி."
+      },
+      "categoryId": "cat_adults",
+      "gameType": "team",
+      "status": "upcoming",
+      "displayOrder": 5,
+      "defaultPrizes": [
+        {
+          "id": "dp_1",
+          "position": { "en": "1st Prize", "ta": "முதல் பரிசு" },
+          "enabled": true,
+          "displayOrder": 1
+        },
+        {
+          "id": "dp_2",
+          "position": { "en": "2nd Prize", "ta": "இரண்டாம் பரிசு" },
+          "enabled": true,
+          "displayOrder": 2
+        },
+        {
+          "id": "dp_3",
+          "position": { "en": "3rd Prize", "ta": "மூன்றாம் பரிசு" },
+          "enabled": true,
+          "displayOrder": 3
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "id": "game006",
+      "name": {
+        "en": "Slow Cycle Race",
+        "ta": "மெதுவான சைக்கிள் போட்டி"
+      },
+      "description": {
+        "en": "Finish last without touching feet to the ground or crossing lane boundaries.",
+        "ta": "கால் தரையில் படாமல் கடைசியாக எல்லைக் கோட்டை அடையும் சமநிலைப் போட்டி."
+      },
+      "categoryId": "cat_seniors",
+      "gameType": "individual",
+      "status": "upcoming",
+      "displayOrder": 6,
+      "defaultPrizes": [
+        {
+          "id": "dp_1",
+          "position": { "en": "1st Prize", "ta": "முதல் பரிசு" },
+          "enabled": true,
+          "displayOrder": 1
+        },
+        {
+          "id": "dp_2",
+          "position": { "en": "2nd Prize", "ta": "இரண்டாம் பரிசு" },
+          "enabled": true,
+          "displayOrder": 2
+        },
+        {
+          "id": "dp_3",
+          "position": { "en": "3rd Prize", "ta": "மூன்றாம் பரிசு" },
+          "enabled": true,
+          "displayOrder": 3
+        }
+      ],
+      "enabled": true
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+# PRIVATE AUTHENTICATION REFERENCE (NEVER PLACE IN PUBLIC data/ FOLDER!)
+#
+# Admin credentials are stored exclusively in Cloudflare Worker Secrets / KV
+# (see serverless/cloudflare-worker.js), NOT in publicly served repository files.
+#
+# Example schema used inside Worker KV (`PONGAL_AUTH` -> key `accounts`):
+{
+  "accounts": {
+    "admin": {
+      "username": "admin",
+      "role": "admin",
+      "passwordHash": "<16-byte-salt-hex>:<pbkdf2-sha256-100k-iterations-hex>"
+    }
+  }
+}

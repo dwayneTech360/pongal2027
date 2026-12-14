@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 180" width="120" height="180" role="img" aria-label="Traditional green Pongal sugarcane illustration">
+  <g transform="rotate(-10 50 160)">
+    <rect x="44" y="24" width="14" height="150" rx="6" fill="#2E7D32"/>
+    <line x1="44" y1="54" x2="58" y2="54" stroke="#C8E6C9" stroke-width="2.5"/>
+    <line x1="44" y1="88" x2="58" y2="88" stroke="#C8E6C9" stroke-width="2.5"/>
+    <line x1="44" y1="122" x2="58" y2="122" stroke="#C8E6C9" stroke-width="2.5"/>
+    <line x1="44" y1="154" x2="58" y2="154" stroke="#C8E6C9" stroke-width="2.5"/>
+    <path d="M50 28 Q16 10 8 28 Q32 36 50 32 Z" fill="#43A047"/>
+    <path d="M52 26 Q78 2 96 18 Q74 32 52 30 Z" fill="#1B5E20"/>
+  </g>
+  <g transform="rotate(10 74 160)">
+    <rect x="66" y="34" width="14" height="140" rx="6" fill="#388E3C"/>
+    <line x1="66" y1="64" x2="80" y2="64" stroke="#C8E6C9" stroke-width="2.5"/>
+    <line x1="66" y1="98" x2="80" y2="98" stroke="#C8E6C9" stroke-width="2.5"/>
+    <line x1="66" y1="132" x2="80" y2="132" stroke="#C8E6C9" stroke-width="2.5"/>
+    <path d="M72 36 Q48 12 34 26 Q54 38 72 40 Z" fill="#66BB6A"/>
+    <path d="M74 36 Q104 18 114 34 Q94 42 74 40 Z" fill="#2E7D32"/>
+  </g>
+</svg>
