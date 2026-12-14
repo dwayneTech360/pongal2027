@@ -29,7 +29,7 @@
     "branch": "main",
     "dataDir": "data",
     "writeMode": "serverless",
-    "apiBaseUrl": ""
+    "apiBaseUrl": "https://pongal-festival-api.mailtodwaynejohnson.workers.dev"
   },
   "ui": {
     "enablePrintWinners": true,
