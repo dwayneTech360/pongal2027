@@ -341,34 +341,47 @@
           const uname = btn.getAttribute('data-del-acct');
           const ok = await confirmDialog({ title: 'Delete Admin Account', message: `Remove admin "${uname}"?` });
           if (!ok) return;
-          await global.PongalPortal.githubApi.serverlessRequest(
-            session.apiBaseUrl,
-            `/api/auth/accounts?username=${encodeURIComponent(uname)}`,
-            session.token,
-            { method: 'DELETE' }
-          );
-          showToast(`Account "${uname}" removed.`, 'success');
-          renderAccountsPanel();
+          try {
+            await global.PongalPortal.githubApi.serverlessRequest(
+              session.apiBaseUrl,
+              `/api/auth/accounts?username=${encodeURIComponent(uname)}`,
+              session.token,
+              { method: 'DELETE' }
+            );
+            showToast(`Account "${uname}" removed.`, 'success');
+            renderAccountsPanel();
+          } catch (err) {
+            showToast(err.message, 'danger');
+          }
         });
       });
 
       document.getElementById('adminAccountForm').addEventListener('submit', async (e) => {
         e.preventDefault();
-        await global.PongalPortal.githubApi.serverlessRequest(
-          session.apiBaseUrl,
-          '/api/auth/accounts',
-          session.token,
-          {
-            method: 'POST',
-            body: JSON.stringify({
-              username: document.getElementById('acctUsername').value.trim(),
-              password: document.getElementById('acctPassword').value,
-              role: document.getElementById('acctRole').value
-            })
-          }
-        );
-        showToast('Admin account saved securely on server.', 'success');
-        renderAccountsPanel();
+        const form = e.currentTarget;
+        const submitBtn = form.querySelector('button[type="submit"]');
+        if (submitBtn) submitBtn.disabled = true;
+        try {
+          await global.PongalPortal.githubApi.serverlessRequest(
+            session.apiBaseUrl,
+            '/api/auth/accounts',
+            session.token,
+            {
+              method: 'POST',
+              body: JSON.stringify({
+                username: document.getElementById('acctUsername').value.trim(),
+                password: document.getElementById('acctPassword').value,
+                role: document.getElementById('acctRole').value
+              })
+            }
+          );
+          showToast('Admin account saved securely on server.', 'success');
+          renderAccountsPanel();
+        } catch (err) {
+          showToast(err.message, 'danger');
+        } finally {
+          if (submitBtn) submitBtn.disabled = false;
+        }
       });
     } catch (err) {
       mount.innerHTML = `<div class="alert alert-warning">${escapeHtml(err.message)}</div>`;
@@ -400,14 +413,20 @@
   }
 
   async function loadAll() {
-    try {
-      settingsData = await loadAdminDataset('settings');
-      populateSettingsForm();
-      await loadBackups();
-      await renderAccountsPanel();
-    } catch (err) {
-      showToast(err.message, 'danger');
-    }
+    const tasks = [
+      (async () => {
+        settingsData = await loadAdminDataset('settings');
+        populateSettingsForm();
+      })(),
+      loadBackups(),
+      renderAccountsPanel()
+    ];
+    const results = await Promise.allSettled(tasks);
+    results.forEach((r) => {
+      if (r.status === 'rejected' && r.reason) {
+        showToast(r.reason.message || String(r.reason), 'danger');
+      }
+    });
   }
 
   document.addEventListener('DOMContentLoaded', () => {

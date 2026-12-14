@@ -149,15 +149,18 @@ async function authenticateRequest(request, env) {
 
 async function githubFetch(env, path, options = {}) {
   const url = `https://api.github.com/repos/${encodeURIComponent(env.GITHUB_OWNER)}/${encodeURIComponent(env.GITHUB_REPO)}${path}`;
+  const headers = {
+    Accept: 'application/vnd.github+json',
+    'User-Agent': 'Pongal-Festival-Worker',
+    'X-GitHub-Api-Version': '2022-11-28',
+    ...(options.headers || {})
+  };
+  if (env.GITHUB_TOKEN) {
+    headers.Authorization = `Bearer ${env.GITHUB_TOKEN}`;
+  }
   return fetch(url, {
     ...options,
-    headers: {
-      Accept: 'application/vnd.github+json',
-      Authorization: `Bearer ${env.GITHUB_TOKEN}`,
-      'User-Agent': 'Pongal-Festival-Worker',
-      'X-GitHub-Api-Version': '2022-11-28',
-      ...(options.headers || {})
-    }
+    headers
   });
 }
 
@@ -177,6 +180,11 @@ async function readGitHubFile(env, filename) {
 }
 
 async function writeGitHubFile(env, filename, jsonObj, sha, message) {
+  if (!env.GITHUB_TOKEN) {
+    const err = new Error('GITHUB_TOKEN secret is not configured on the Cloudflare Worker.');
+    err.status = 500;
+    throw err;
+  }
   const dir = (env.GITHUB_DATA_DIR || 'data').replace(/^\/+|\/+$/g, '');
   const branch = env.GITHUB_BRANCH || 'main';
   const formatted = JSON.stringify(jsonObj, null, 2) + '\n';
