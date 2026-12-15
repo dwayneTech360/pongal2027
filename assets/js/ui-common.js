@@ -50,23 +50,20 @@
 
     mount.innerHTML = `
       <div class="pongal-top-strip"></div>
-      <nav class="navbar navbar-expand-lg pongal-navbar sticky-top">
-        <div class="container">
-          <a class="navbar-brand pongal-brand d-flex align-items-center gap-2" href="${resolveUrl('index.html')}">
-            <img src="${resolveUrl('assets/images/PongalLogo.png')}" alt="Pongal Festival Logo" width="44" height="44" style="object-fit: contain;">
-            <span>${escapeHtml(festivalName)} ${year ? `<small class="text-muted fw-normal">${escapeHtml(year)}</small>` : ''}</span>
-          </a>
-          <div class="d-flex align-items-center gap-2 d-lg-none">
-            <button class="lang-switch-btn" type="button" data-action="toggle-lang" aria-label="Switch Language">
+      <nav class="navbar pongal-navbar">
+        <div class="container flex-wrap flex-lg-nowrap gap-2">
+          <div class="d-flex align-items-center justify-content-between pongal-nav-brand-row">
+            <a class="navbar-brand pongal-brand d-flex align-items-center gap-2 me-2" href="${resolveUrl('index.html')}">
+              <img src="${resolveUrl('assets/images/PongalLogo.png')}" alt="Pongal Festival Logo" width="40" height="40" style="object-fit: contain;">
+              <span>${escapeHtml(festivalName)} ${year ? `<small class="text-muted fw-normal">${escapeHtml(year)}</small>` : ''}</span>
+            </a>
+            <button class="lang-switch-btn d-lg-none flex-shrink-0" type="button" data-action="toggle-lang" aria-label="Switch Language">
               <i class="bi bi-translate"></i>
               <span>${escapeHtml(t('lang_toggle_label'))}</span>
             </button>
-            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#publicNavbarCollapse" aria-controls="publicNavbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
-              <span class="navbar-toggler-icon"></span>
-            </button>
           </div>
-          <div class="collapse navbar-collapse" id="publicNavbarCollapse">
-            <ul class="navbar-nav ms-auto align-items-lg-center gap-1 my-2 my-lg-0">
+          <div class="pongal-nav-links-wrap ms-lg-auto">
+            <ul class="navbar-nav pongal-nav-list flex-row flex-wrap flex-lg-nowrap justify-content-start justify-content-lg-end align-items-center gap-1">
               <li class="nav-item">
                 <a class="nav-link pongal-nav-link ${activePage === 'home' ? 'active' : ''}" href="${resolveUrl('index.html')}" data-i18n="nav_home">${escapeHtml(t('nav_home'))}</a>
               </li>
