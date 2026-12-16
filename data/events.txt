@@ -108,6 +108,59 @@
           "id": "ev_d2_4",
           "time": { "ta": "பிற்பகல் 02.00 மணி", "en": "02:00 PM" },
           "title": { "ta": "ஒப்புவித்தல் போட்டிகள்", "en": "Recitation Competitions" }
+        },
+        {
+          "id": "ev_d2_5",
+          "time": { "ta": "பிற்பகல் 04.00 மணி", "en": "04:00 PM" },
+          "title": { "ta": "இளைஞர்களுக்கான கபடிப் போட்டி", "en": "Youngsters Kabaddi Tournament" }
+        },
+        {
+          "id": "ev_d2_6",
+          "time": { "ta": "இரவு 07.00 மணி", "en": "07:00 PM" },
+          "title": { "ta": "பேச்சுப் போட்டி மற்றும் பாட்டுப் போட்டி", "en": "Elocution & Singing Competitions" }
+        }
+      ]
+    },
+    {
+      "id": "day3",
+      "title": {
+        "ta": "மூன்றாம் நாள் விழா",
+        "en": "Day 3 Festival"
+      },
+      "dateLabel": {
+        "ta": "தை 03 (17-01-2027) ஞாயிற்றுக்கிழமை",
+        "en": "Thai 03 (17-01-2027) Sunday"
+      },
+      "items": [
+        {
+          "id": "ev_d3_1",
+          "time": { "ta": "காலை 08.00 மணி", "en": "08:00 AM" },
+          "title": { "ta": "இளைஞர்களுக்கான விளையாட்டு போட்டிகள்", "en": "Sports & Games for Youngsters" }
+        },
+        {
+          "id": "ev_d3_2",
+          "time": { "ta": "முற்பகல் 11.30 மணி", "en": "11:30 AM" },
+          "title": { "ta": "கட்டுரை போட்டி, ஓவியப் போட்டி, நினைவாற்றல் போட்டி", "en": "Essay, Drawing & Memory Competitions" }
+        },
+        {
+          "id": "ev_d3_3",
+          "time": { "ta": "பிற்பகல் 02.00 மணி", "en": "02:00 PM" },
+          "title": { "ta": "பெண்களுக்கான போட்டிகள்", "en": "Competitions for Women" }
+        },
+        {
+          "id": "ev_d3_4",
+          "time": { "ta": "மாலை 04.00 மணி", "en": "04:00 PM" },
+          "title": { "ta": "திருமணம் ஆன, திருமணம் ஆகாத ஆண்கள் மற்றும் பெண்களுக்கான வடம் இழுத்தல் போட்டி", "en": "Tug of War for Married & Unmarried Men and Women" }
+        },
+        {
+          "id": "ev_d3_5",
+          "time": { "ta": "மாலை 05.00 மணி", "en": "05:00 PM" },
+          "title": { "ta": "மாபெரும் உறியடிப் போட்டி", "en": "Grand Uriyadi (Pot Breaking) Competition" }
+        },
+        {
+          "id": "ev_d3_6",
+          "time": { "ta": "இரவு 07.30 மணி", "en": "07:30 PM" },
+          "title": { "ta": "பரிசு வழங்குதல்", "en": "Prize Distribution Ceremony" }
         }
       ]
     }

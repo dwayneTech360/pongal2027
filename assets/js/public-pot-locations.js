@@ -1,6 +1,6 @@
 /**
  * Public Pongal Pot Locations Page Controller
- * Renders 1..251 Pongal Pots in a cinema-style seating arrangement with search & row info.
+ * Renders the 1..237 architectural seating arrangement matching the temple layout diagram.
  */
 (function (global) {
   'use strict';
@@ -13,26 +13,22 @@
   let settingsData = null;
   let potData = null;
   let selectedPotNum = null;
+  let potLookup = new Map();
 
-  function buildRows(totalPots, potsPerRow) {
-    const rows = [];
-    let current = 1;
-    let rowIdx = 0;
-    while (current <= totalPots) {
-      const label = String.fromCharCode(65 + rowIdx); // A, B, C...
-      const end = Math.min(totalPots, current + potsPerRow - 1);
-      const nums = [];
-      for (let n = current; n <= end; n += 1) {
-        nums.push(n);
-      }
-      rows.push({ label, rowNumber: rowIdx + 1, nums });
-      current = end + 1;
-      rowIdx += 1;
-    }
-    return rows;
+  function buildPotLookup(rows) {
+    const map = new Map();
+    (rows || []).forEach((r) => {
+      (r.left || []).forEach((num, idx) => {
+        map.set(num, { row: r.row, wing: 'left', indexInWing: idx + 1 });
+      });
+      (r.right || []).forEach((num, idx) => {
+        map.set(num, { row: r.row, wing: 'right', indexInWing: idx + 1 });
+      });
+    });
+    return map;
   }
 
-  function updateSelectedPotInfo(num, potsPerRow, aisleAfter) {
+  function updateSelectedPotInfo(num) {
     const infoMount = document.getElementById('selectedPotInfoMount');
     if (!infoMount) return;
     if (!num) {
@@ -40,20 +36,19 @@
       return;
     }
     const lang = getLang();
-    const rowIdx = Math.floor((num - 1) / potsPerRow);
-    const posInRow = ((num - 1) % potsPerRow) + 1;
-    const rowLabel = String.fromCharCode(65 + rowIdx);
-    const wing = posInRow <= aisleAfter
-      ? (lang === 'ta' ? 'இடது பகுதி' : 'Left Wing')
-      : (lang === 'ta' ? 'வலது பகுதி' : 'Right Wing');
+    const meta = potLookup.get(num);
+    const rowLabel = meta ? meta.row : '-';
+    const wingLabel = meta
+      ? (meta.wing === 'left'
+          ? (lang === 'ta' ? 'இடது பகுதி' : 'Left Section')
+          : (lang === 'ta' ? 'வலது பகுதி' : 'Right Section'))
+      : '';
 
     infoMount.innerHTML = `
       <div class="alert alert-warning bg-opacity-25 border-warning-subtle d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
         <div>
           <strong class="fs-6"><i class="bi bi-geo-alt-fill text-danger me-1"></i>${lang === 'ta' ? `பானை எண் #${num}` : `Pongal Pot #${num}`}</strong>
-          <span class="ms-2 text-muted small">
-            ${lang === 'ta' ? `வரிசை ${rowLabel} • இருக்கை ${posInRow} (${wing})` : `Row ${rowLabel} • Spot ${posInRow} (${wing})`}
-          </span>
+          ${meta ? `<span class="ms-2 text-muted small">${lang === 'ta' ? `வரிசை ${rowLabel} (${wingLabel})` : `Row ${rowLabel} (${wingLabel})`}</span>` : ''}
         </div>
         <button type="button" class="btn btn-sm btn-outline-secondary py-0" id="clearPotSelectionBtn">${lang === 'ta' ? 'அழி' : 'Clear'}</button>
       </div>
@@ -70,34 +65,59 @@
     if (!potData) return;
     const lang = getLang();
     const layout = potData.layout || {};
-    const totalPots = Number(layout.totalPots) || 251;
-    const potsPerRow = Number(layout.potsPerRow) || 16;
-    const aisleAfter = Number(layout.aisleAfter) || 8;
-    const rows = buildRows(totalPots, potsPerRow);
+    const leftCols = Number(layout.leftCols) || 10;
+    const rows = layout.rows || [];
+    const stageText = pickBi(layout.stageLabel) || (lang === 'ta' ? 'கலையரங்கம்' : 'Kalaiyarangam (Stage)');
+    const templeText = pickBi(layout.templeLabel) || (lang === 'ta' ? 'முத்தாரம்மன் திருக்கோயில்' : 'Mutharamman Thirukkovil');
+    const templeSpan = layout.templeSpan || { startRow: 8, endRow: 11, startColAfterRight: 3 };
 
-    const rowsHtml = rows
-      .map((row) => {
-        const seatsHtml = row.nums
-          .map((num, idx) => {
-            const aisleHtml = idx === aisleAfter ? `<span class="pot-aisle-gap" aria-hidden="true"></span>` : '';
-            const isSel = selectedPotNum === num ? 'active highlighted' : '';
-            return `${aisleHtml}<button type="button" class="pot-seat ${isSel}" data-pot-num="${num}" title="Pot #${num} (Row ${row.label})">${num}</button>`;
-          })
-          .join('');
+    const cellsHtml = [];
 
-        return `
-          <div class="pot-row">
-            <span class="pot-row-label">${escapeHtml(row.label)}</span>
-            ${seatsHtml}
-            <span class="pot-row-label">${escapeHtml(row.label)}</span>
-          </div>
-        `;
-      })
-      .join('');
+    // Row 1 of CSS grid: Stage ("கலையரங்கம்") centered over the aisle
+    cellsHtml.push(`
+      <div class="pot-stage-box" style="grid-row: 1; grid-column: 8 / 16;">
+        <i class="bi bi-stars text-warning-emphasis me-1"></i>${escapeHtml(stageText)}
+      </div>
+    `);
+
+    // Rows 2..17 of CSS grid: Pots 1..237
+    rows.forEach((r) => {
+      const gridRow = r.row + 1;
+      const leftArr = r.left || [];
+      const leftStartCol = leftCols - leftArr.length + 1;
+      leftArr.forEach((num, idx) => {
+        const col = leftStartCol + idx;
+        const isSel = selectedPotNum === num ? 'active highlighted' : '';
+        cellsHtml.push(
+          `<button type="button" class="pot-seat ${isSel}" style="grid-row: ${gridRow}; grid-column: ${col};" data-pot-num="${num}" title="Pot #${num} (Row ${r.row})">${num}</button>`
+        );
+      });
+
+      const rightArr = r.right || [];
+      const rightStartCol = leftCols + 2; // col 11 is aisle
+      rightArr.forEach((num, idx) => {
+        const col = rightStartCol + idx;
+        const isSel = selectedPotNum === num ? 'active highlighted' : '';
+        cellsHtml.push(
+          `<button type="button" class="pot-seat ${isSel}" style="grid-row: ${gridRow}; grid-column: ${col};" data-pot-num="${num}" title="Pot #${num} (Row ${r.row})">${num}</button>`
+        );
+      });
+    });
+
+    // Temple merged block ("முத்தாரம்மன் திருக்கோயில்") spanning rows 8..11 on right wing
+    const tRowStart = (templeSpan.startRow || 8) + 1;
+    const tRowEnd = (templeSpan.endRow || 11) + 2;
+    const tColStart = leftCols + 2 + (templeSpan.startColAfterRight || 3);
+    cellsHtml.push(`
+      <div class="pot-temple-box" style="grid-row: ${tRowStart} / ${tRowEnd}; grid-column: ${tColStart} / -1;">
+        <img src="${resolveUrl('assets/images/agm_front1.png')}" alt="Mutharamman Thirukkovil" class="pot-temple-box-bg">
+        <span class="pot-temple-box-label">${escapeHtml(templeText)}</span>
+      </div>
+    `);
 
     const gridMount = document.getElementById('potCinemaGridMount');
     if (gridMount) {
-      gridMount.innerHTML = `<div class="pot-cinema-grid">${rowsHtml}</div>`;
+      gridMount.innerHTML = `<div class="pot-arch-grid">${cellsHtml.join('')}</div>`;
       gridMount.querySelectorAll('[data-pot-num]').forEach((btn) => {
         btn.addEventListener('click', () => {
           selectedPotNum = Number(btn.getAttribute('data-pot-num'));
@@ -108,7 +128,7 @@
       });
     }
 
-    updateSelectedPotInfo(selectedPotNum, potsPerRow, aisleAfter);
+    updateSelectedPotInfo(selectedPotNum);
     if (selectedPotNum && gridMount) {
       const targetBtn = gridMount.querySelector(`[data-pot-num="${selectedPotNum}"]`);
       if (targetBtn) {
@@ -135,8 +155,7 @@
     }
 
     const layout = potData.layout || {};
-    const totalPots = Number(layout.totalPots) || 251;
-    const stageText = pickBi(layout.stageLabel) || (lang === 'ta' ? 'கிழக்கு திசை & மேடை அமைவிடம்' : 'east direction & Stage Venue');
+    const totalPots = Number(layout.totalPots) || 237;
 
     const mount = document.getElementById('potLocationsMount');
     mount.innerHTML = `
@@ -165,16 +184,13 @@
           <div class="p-3 rounded-3 border pot-cinema-wrapper">
             <img src="${resolveUrl('assets/images/agm_side.png')}" alt="Arulmigu Devi Mutharamman Thirukkovil Side View" class="pot-map-bg">
             <div class="pot-cinema-content">
-              <div class="pot-stage-arc">
-                <i class="bi bi-sun-fill text-warning me-1"></i>${escapeHtml(stageText)}
-              </div>
-              <div class="d-md-none text-center small text-muted mb-2">
-                <i class="bi bi-arrows-expand-horizontal me-1"></i>${lang === 'ta' ? 'முழு வரிசையைப் பார்க்க இடது/வலது நகர்த்தவும்' : 'Swipe left/right to view full row'}
+              <div class="d-lg-none text-center small text-muted mb-2">
+                <i class="bi bi-arrows-expand-horizontal me-1"></i>${lang === 'ta' ? 'முழு அமைப்பைப் பார்க்க இடது/வலது நகர்த்தவும்' : 'Swipe left/right to view full map'}
               </div>
               <div class="pot-cinema-scroll text-center" id="potCinemaGridMount"></div>
               <div class="d-flex flex-wrap justify-content-center gap-3 mt-3 pt-2 border-top small text-muted">
-                <span><span class="pot-seat d-inline-flex align-middle me-1" style="width:22px;height:22px;font-size:0.65rem;">1</span> ${lang === 'ta' ? `மொத்த பானைகள்: 1 – ${totalPots}` : `Total Pots: 1 – ${totalPots}`}</span>
-                <span><span class="pot-seat active d-inline-flex align-middle me-1" style="width:22px;height:22px;font-size:0.65rem;">✓</span> ${lang === 'ta' ? 'தேர்ந்தெடுக்கப்பட்ட பானை' : 'Selected Pot'}</span>
+                <span><span class="pot-seat d-inline-flex align-middle me-1" style="width:24px;height:22px;font-size:0.65rem;">1</span> ${lang === 'ta' ? `மொத்த பானைகள்: 1 – ${totalPots}` : `Total Pots: 1 – ${totalPots}`}</span>
+                <span><span class="pot-seat active d-inline-flex align-middle me-1" style="width:24px;height:22px;font-size:0.65rem;">✓</span> ${lang === 'ta' ? 'தேர்ந்தெடுக்கப்பட்ட பானை' : 'Selected Pot'}</span>
               </div>
             </div>
           </div>
@@ -205,6 +221,7 @@
       ]);
       settingsData = settings;
       potData = pots;
+      potLookup = buildPotLookup((pots.layout && pots.layout.rows) || []);
       renderPotLocations();
       window.addEventListener('pongal:langchange', renderPotLocations);
     } catch (err) {
