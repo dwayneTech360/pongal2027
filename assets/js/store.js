@@ -217,6 +217,23 @@
     };
   }
 
+  function getGameCategoryIds(game) {
+    if (!game) return [];
+    if (Array.isArray(game.categoryIds) && game.categoryIds.length > 0) {
+      return game.categoryIds;
+    }
+    return game.categoryId ? [game.categoryId] : [];
+  }
+
+  function getGameGender(game, catMap) {
+    if (game && game.gender) return game.gender;
+    const ids = getGameCategoryIds(game);
+    if (ids.length && catMap && catMap.get(ids[0])) {
+      return catMap.get(ids[0]).group || '';
+    }
+    return '';
+  }
+
   function hasPublishedWinner(resultRecord) {
     if (!resultRecord || !resultRecord.published || !Array.isArray(resultRecord.prizes)) {
       return false;
@@ -227,13 +244,24 @@
   }
 
   /**
-   * Automatic Game Status Determination (Requirement 8):
+   * Automatic Game Status Determination:
+   * - Accepts either a single resultRecord (for a specific stage) or an array of stage results for the game.
    * - Completed ONLY when published === true (never for drafts).
-   * - In Progress when game.status === 'in_progress' and not published.
-   * - Coming Soon ('upcoming') otherwise.
    */
-  function computeEffectiveGameStatus(game, resultRecord) {
-    if (resultRecord && resultRecord.published === true && hasPublishedWinner(resultRecord)) {
+  function computeEffectiveGameStatus(game, resultOrList) {
+    if (Array.isArray(resultOrList)) {
+      const stageIds = getGameCategoryIds(game);
+      const publishedCount = resultOrList.filter((r) => hasPublishedWinner(r)).length;
+      if (publishedCount > 0) {
+        if (stageIds.length === 0 || publishedCount >= stageIds.length) {
+          return 'completed';
+        }
+        return 'in_progress';
+      }
+      if (game && game.status === 'in_progress') return 'in_progress';
+      return 'upcoming';
+    }
+    if (resultOrList && resultOrList.published === true && hasPublishedWinner(resultOrList)) {
       return 'completed';
     }
     if (game && game.status === 'in_progress') {
@@ -252,11 +280,15 @@
     let totalIndividualWinners = 0;
     let totalWinningTeams = 0;
 
-    const resultByGame = new Map((data.results || []).map((r) => [r.gameId, r]));
+    const resultsByGame = new Map();
+    (data.results || []).forEach((r) => {
+      if (!resultsByGame.has(r.gameId)) resultsByGame.set(r.gameId, []);
+      resultsByGame.get(r.gameId).push(r);
+    });
 
     enabledGames.forEach((game) => {
-      const res = resultByGame.get(game.id);
-      const eff = computeEffectiveGameStatus(game, res);
+      const list = resultsByGame.get(game.id) || [];
+      const eff = computeEffectiveGameStatus(game, list);
       if (eff === 'completed') completedGames += 1;
       else if (eff === 'in_progress') inProgressGames += 1;
       else upcomingGames += 1;
@@ -290,14 +322,27 @@
     const gameMap = new Map((data.games || []).map((g) => [g.id, g]));
     const partMap = new Map((data.participants || []).map((p) => [p.id, p]));
     const teamMap = new Map((data.teams || []).map((t) => [t.id, t]));
-    const resultMap = new Map((data.results || []).map((r) => [r.gameId, r]));
+    const resultsByGame = new Map();
+    (data.results || []).forEach((r) => {
+      if (!resultsByGame.has(r.gameId)) resultsByGame.set(r.gameId, []);
+      resultsByGame.get(r.gameId).push(r);
+    });
 
     return {
       getCategory: (id) => catMap.get(id) || null,
       getGame: (id) => gameMap.get(id) || null,
       getParticipant: (id) => partMap.get(id) || null,
       getTeam: (id) => teamMap.get(id) || null,
-      getResultByGame: (gameId) => resultMap.get(gameId) || null
+      getResultsByGame: (gameId) => resultsByGame.get(gameId) || [],
+      getResultByGame: (gameId, categoryId) => {
+        const list = resultsByGame.get(gameId) || [];
+        if (categoryId) {
+          return list.find((r) => r.categoryId === categoryId) || null;
+        }
+        return list[0] || null;
+      },
+      getGameGender: (game) => getGameGender(game, catMap),
+      getGameCategories: (game) => getGameCategoryIds(game).map((id) => catMap.get(id)).filter(Boolean)
     };
   }
 
@@ -307,6 +352,8 @@
     validateDataset,
     fetchTxtFile,
     loadAll,
+    getGameCategoryIds,
+    getGameGender,
     hasPublishedWinner,
     computeEffectiveGameStatus,
     computeStats,

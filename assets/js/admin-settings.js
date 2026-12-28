@@ -53,13 +53,15 @@
     document.getElementById('setFestNameTa').value = f.name?.ta || '';
     document.getElementById('setSubEn').value = f.subtitle?.en || '';
     document.getElementById('setSubTa').value = f.subtitle?.ta || '';
+    document.getElementById('setOrgTa').value = f.organizer?.ta || '';
     document.getElementById('setOrgEn').value = f.organizer?.en || '';
+    document.getElementById('setVenueTa').value = f.venue?.ta || '';
     document.getElementById('setVenueEn').value = f.venue?.en || '';
     document.getElementById('setYear').value = f.year || '';
     document.getElementById('setInvTa').value = f.invitation?.ta || '';
     document.getElementById('setInvEn').value = f.invitation?.en || '';
 
-    document.getElementById('setDefaultLang').value = l.defaultLanguage || 'en';
+    document.getElementById('setDefaultLang').value = l.defaultLanguage || 'ta';
     document.getElementById('setShowSecondaryTag').checked = l.showSecondaryLanguageTag !== false;
     document.getElementById('setMaxBackups').value = u.maxAutoBackups || 20;
 
@@ -98,10 +100,12 @@
             },
             organizer: {
               ...(latest.festival?.organizer || {}),
+              ta: document.getElementById('setOrgTa').value.trim(),
               en: document.getElementById('setOrgEn').value.trim()
             },
             venue: {
               ...(latest.festival?.venue || {}),
+              ta: document.getElementById('setVenueTa').value.trim(),
               en: document.getElementById('setVenueEn').value.trim()
             },
             invitation: {

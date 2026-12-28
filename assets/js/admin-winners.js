@@ -11,12 +11,13 @@
 
   const { escapeHtml, generateId, deepClone } = global.PongalPortal.config;
   const { t, pickBi } = global.PongalPortal.i18n;
-  const { computeEffectiveGameStatus } = global.PongalPortal.store;
+  const { computeEffectiveGameStatus, getGameCategoryIds } = global.PongalPortal.store;
   const { confirmDialog, renderStatusBadge, showToast } = global.PongalPortal.ui;
   const { renderAdminShell, saveWithFeedback, loadAllAdminData, translateFieldPair, autoFillMissingPair, wireTranslateButtons, requireEitherLanguage } = global.PongalPortal.admin;
 
   let stateData = { categories: [], games: [], participants: [], teams: [], results: [] };
   let selectedGameId = null;
+  let selectedStageId = '';
   let workingResult = null;
   let qpModal = null;
 
@@ -43,7 +44,9 @@
       workingResult = null;
       return;
     }
-    const existing = stateData.results.find((r) => r.gameId === game.id);
+    const existing = stateData.results.find((r) =>
+      r.gameId === game.id && (!selectedStageId || r.categoryId === selectedStageId)
+    );
     if (existing) {
       workingResult = deepClone(existing);
       workingResult.prizes = (workingResult.prizes || []).sort((a, b) => (a.displayOrder || 0) - (b.displayOrder || 0));
@@ -51,10 +54,44 @@
       workingResult = {
         id: generateId('result'),
         gameId: game.id,
+        categoryId: selectedStageId || game.categoryId || '',
         prizes: buildDefaultPrizesForGame(game),
         published: false,
         updatedAt: new Date().toISOString()
       };
+    }
+  }
+
+  function populateStageSelect() {
+    const stageSel = document.getElementById('winnerStageSelect');
+    if (!stageSel) return;
+    const game = stateData.games.find((g) => g.id === selectedGameId);
+    const catMap = new Map(stateData.categories.map((c) => [c.id, c]));
+    const stageIds = game ? getGameCategoryIds(game) : [];
+
+    if (!stageIds.length) {
+      selectedStageId = '';
+      stageSel.innerHTML = `<option value="">-- No Stages --</option>`;
+      stageSel.disabled = true;
+      return;
+    }
+
+    stageSel.disabled = false;
+    stageSel.innerHTML = stageIds
+      .map((cid) => {
+        const c = catMap.get(cid);
+        const ta = c?.name?.ta || '';
+        const en = c?.name?.en || '';
+        const label = c ? (ta && en && ta !== en ? `${ta} (${en})` : (ta || en)) : cid;
+        return `<option value="${escapeHtml(cid)}">${escapeHtml(label)}</option>`;
+      })
+      .join('');
+
+    if (selectedStageId && stageIds.includes(selectedStageId)) {
+      stageSel.value = selectedStageId;
+    } else {
+      selectedStageId = stageIds[0];
+      stageSel.value = selectedStageId;
     }
   }
 
@@ -63,9 +100,17 @@
     const catMap = new Map(stateData.categories.map((c) => [c.id, c]));
     sel.innerHTML = stateData.games
       .map((g) => {
-        const cat = catMap.get(g.categoryId);
-        const typeStr = g.gameType === 'team' ? 'Team' : 'Individual';
-        return `<option value="${escapeHtml(g.id)}">${escapeHtml(g.name?.en || '')} (${escapeHtml(g.name?.ta || '')}) — ${escapeHtml(cat ? pickBi(cat.name) : '')} [${typeStr}]</option>`;
+        const genderLabel = g.gender === 'female' ? 'பெண்கள்' : (g.gender === 'male' ? 'ஆண்கள்' : '');
+        const stageNames = getGameCategoryIds(g)
+          .map((cid) => catMap.get(cid))
+          .filter(Boolean)
+          .map((c) => pickBi(c.name))
+          .join(', ');
+        const typeStr = g.gameType === 'team' ? t('type_team') : t('type_individual');
+        const gTa = g.name?.ta || '';
+        const gEn = g.name?.en || '';
+        const gLabel = gTa && gEn && gTa !== gEn ? `${gTa} (${gEn})` : (gTa || gEn);
+        return `<option value="${escapeHtml(g.id)}">${escapeHtml(gLabel)} — ${escapeHtml(genderLabel)}${stageNames ? ': ' + escapeHtml(stageNames) : ''} [${escapeHtml(typeStr)}]</option>`;
       })
       .join('');
 
@@ -75,6 +120,7 @@
       selectedGameId = stateData.games[0].id;
       sel.value = selectedGameId;
     }
+    populateStageSelect();
   }
 
   function renderSelectedBanner() {
@@ -85,14 +131,16 @@
       document.getElementById('unpublishBtn').style.display = 'none';
       return;
     }
-    const cat = stateData.categories.find((c) => c.id === game.categoryId);
+    const stageCat = stateData.categories.find((c) => c.id === selectedStageId) || stateData.categories.find((c) => c.id === game.categoryId);
+    const genderBadge = game.gender === 'female' ? 'பெண்கள் (Female)' : (game.gender === 'male' ? 'ஆண்கள் (Male)' : '');
     const effStatus = computeEffectiveGameStatus(game, workingResult);
 
     banner.innerHTML = `
       <div class="d-flex flex-wrap align-items-center gap-2">
         <span class="fw-bold">${escapeHtml(pickBi(game.name))}</span>
-        ${cat ? `<span class="badge text-bg-light border">${escapeHtml(pickBi(cat.name))}</span>` : ''}
-        <span class="type-badge">${game.gameType === 'team' ? 'Team Game' : 'Individual Game'}</span>
+        ${genderBadge ? `<span class="badge text-bg-warning text-dark">${escapeHtml(genderBadge)}</span>` : ''}
+        ${stageCat ? `<span class="badge text-bg-light border">${escapeHtml(pickBi(stageCat.name))}</span>` : ''}
+        <span class="type-badge">${escapeHtml(game.gameType === 'team' ? t('type_team') : t('type_individual'))}</span>
       </div>
       <div class="d-flex align-items-center gap-2">
         ${workingResult.published
@@ -110,7 +158,10 @@
       const teamsOptions = stateData.teams
         .map((tm) => {
           const count = (tm.members || []).length;
-          return `<option value="${escapeHtml(tm.id)}" ${winner.teamId === tm.id ? 'selected' : ''}>${escapeHtml(tm.name?.en || '')} (${escapeHtml(tm.name?.ta || '')}) — ${count} members</option>`;
+          const tTa = tm.name?.ta || '';
+          const tEn = tm.name?.en || '';
+          const tLabel = tTa && tEn && tTa !== tEn ? `${tTa} (${tEn})` : (tTa || tEn);
+          return `<option value="${escapeHtml(tm.id)}" ${winner.teamId === tm.id ? 'selected' : ''}>${escapeHtml(tLabel)} — ${count} ${escapeHtml(t('members_count'))}</option>`;
         })
         .join('');
       const chosenTeam = stateData.teams.find((tm) => tm.id === winner.teamId);
@@ -143,7 +194,12 @@
     }
 
     const partOptions = stateData.participants
-      .map((p) => `<option value="${escapeHtml(p.id)}" ${winner.participantId === p.id ? 'selected' : ''}>${escapeHtml(p.name?.en || '')} (${escapeHtml(p.name?.ta || '')})</option>`)
+      .map((p) => {
+        const pTa = p.name?.ta || '';
+        const pEn = p.name?.en || '';
+        const pLabel = pTa && pEn && pTa !== pEn ? `${pTa} (${pEn})` : (pTa || pEn);
+        return `<option value="${escapeHtml(p.id)}" ${winner.participantId === p.id ? 'selected' : ''}>${escapeHtml(pLabel)}</option>`;
+      })
       .join('');
 
     return `
@@ -151,15 +207,15 @@
         <div class="row g-2 align-items-center">
           <div class="col-md-5">
             <select class="form-select form-select-sm" data-w-part="${prizeIdx}:${winnerIdx}">
-              <option value="">-- Select Participant --</option>
+              <option value="">-- பங்கேற்பாளரைத் தேர்ந்தெடு --</option>
               ${partOptions}
             </select>
           </div>
           <div class="col-md-3">
-            <input type="text" class="form-control form-control-sm" data-w-det-en="${prizeIdx}:${winnerIdx}" value="${escapeHtml(winner.details?.en || '')}" placeholder="Timing / Note (EN)">
+            <input type="text" class="form-control form-control-sm" data-w-det-ta="${prizeIdx}:${winnerIdx}" value="${escapeHtml(winner.details?.ta || '')}" placeholder="குறிப்பு (தமிழ்)">
           </div>
           <div class="col-md-3">
-            <input type="text" class="form-control form-control-sm" data-w-det-ta="${prizeIdx}:${winnerIdx}" value="${escapeHtml(winner.details?.ta || '')}" placeholder="குறிப்பு (TA)">
+            <input type="text" class="form-control form-control-sm" data-w-det-en="${prizeIdx}:${winnerIdx}" value="${escapeHtml(winner.details?.en || '')}" placeholder="Timing / Note (EN)">
           </div>
           <div class="col-md-1 text-end">
             <button type="button" class="btn btn-sm btn-outline-danger py-0 px-2" data-w-del="${prizeIdx}:${winnerIdx}" title="Remove Winner"><i class="bi bi-trash"></i></button>
@@ -196,10 +252,10 @@
                 <span class="badge text-bg-warning text-dark">#${pIdx + 1}</span>
               </div>
               <div class="col-sm">
-                <input type="text" class="form-control form-control-sm fw-bold" data-p-en="${pIdx}" value="${escapeHtml(prize.position?.en || '')}" placeholder="Prize Label (EN, e.g. 1st Prize / Special Prize)">
+                <input type="text" class="form-control form-control-sm fw-bold" data-p-ta="${pIdx}" value="${escapeHtml(prize.position?.ta || '')}" placeholder="பரிசு (தமிழ் / முதல் பரிசு)">
               </div>
               <div class="col-sm">
-                <input type="text" class="form-control form-control-sm" data-p-ta="${pIdx}" value="${escapeHtml(prize.position?.ta || '')}" placeholder="Prize Label (TA / முதல் பரிசு)">
+                <input type="text" class="form-control form-control-sm" data-p-en="${pIdx}" value="${escapeHtml(prize.position?.en || '')}" placeholder="Prize Label (EN, e.g. 1st Prize)">
               </div>
               <div class="col-auto">
                 <div class="form-check form-switch mb-0" title="Enable/Disable Prize">
@@ -379,6 +435,7 @@
     const updatedRecord = {
       id: workingResult.id || generateId('result'),
       gameId: game.id,
+      categoryId: selectedStageId || game.categoryId || '',
       prizes: cleanedPrizes,
       published: Boolean(publishFlag),
       updatedAt: new Date().toISOString()
@@ -389,7 +446,7 @@
         'winners',
         (latest) => {
           const list = latest.results || [];
-          const idx = list.findIndex((r) => r.gameId === game.id);
+          const idx = list.findIndex((r) => r.gameId === game.id && (!selectedStageId || r.categoryId === selectedStageId));
           if (idx !== -1) list[idx] = updatedRecord;
           else list.push(updatedRecord);
           return { results: list };
@@ -423,7 +480,7 @@
         en: document.getElementById('qpNameEn').value.trim(),
         ta: document.getElementById('qpNameTa').value.trim()
       },
-      categoryId: game ? game.categoryId : '',
+      categoryId: selectedStageId || (game ? game.categoryId : ''),
       villageOrWard: { en: document.getElementById('qpWardEn').value.trim(), ta: '' },
       notes: { en: '', ta: '' },
       enabled: true
@@ -472,11 +529,19 @@
 
     const params = new URLSearchParams(window.location.search);
     if (params.get('game')) selectedGameId = params.get('game');
+    if (params.get('stage')) selectedStageId = params.get('stage');
 
     loadData();
 
     document.getElementById('winnerGameSelect').addEventListener('change', (e) => {
       selectedGameId = e.target.value;
+      selectedStageId = '';
+      populateStageSelect();
+      loadWorkingResultForSelectedGame();
+      renderPrizesBuilder();
+    });
+    document.getElementById('winnerStageSelect')?.addEventListener('change', (e) => {
+      selectedStageId = e.target.value;
       loadWorkingResultForSelectedGame();
       renderPrizesBuilder();
     });

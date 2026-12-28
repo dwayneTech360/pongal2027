@@ -12,17 +12,26 @@
   let cachedData = null;
   const state = {
     search: '',
+    gender: '',
     categoryId: '',
     gameType: ''
   };
 
   function populateFilters() {
-    const enabledCategories = cachedData.categories.filter((c) => c.enabled !== false);
+    const enabledCategories = cachedData.categories.filter(
+      (c) => c.enabled !== false && (!state.gender || (c.group || 'male') === state.gender)
+    );
     const select = document.getElementById('winnersCategoryFilter');
     const prev = state.categoryId;
     select.innerHTML = `<option value="">${escapeHtml(t('filter_all_categories'))}</option>` +
-      enabledCategories.map((c) => `<option value="${escapeHtml(c.id)}">${escapeHtml(pickBi(c.name))}</option>`).join('');
-    select.value = prev;
+      enabledCategories
+        .map((c) => {
+          const prefix = !state.gender && c.group ? `${c.group === 'female' ? t('gender_female') : t('gender_male')} - ` : '';
+          return `<option value="${escapeHtml(c.id)}">${escapeHtml(prefix + pickBi(c.name))}</option>`;
+        })
+        .join('');
+    select.value = enabledCategories.some((c) => c.id === prev) ? prev : '';
+    state.categoryId = select.value;
   }
 
   function renderWinnersList() {
@@ -43,8 +52,11 @@
     const cardsHtml = [];
 
     publishedGames.forEach(({ res, game }) => {
-      const cat = lookups.getCategory(game.categoryId);
-      if (state.categoryId && game.categoryId !== state.categoryId) return;
+      const catId = res.categoryId || game.categoryId;
+      const cat = lookups.getCategory(catId);
+      const gender = lookups.getGameGender(game);
+      if (state.gender && gender !== state.gender) return;
+      if (state.categoryId && catId !== state.categoryId) return;
       if (state.gameType && game.gameType !== state.gameType) return;
 
       const activePrizes = (res.prizes || [])
@@ -81,6 +93,7 @@
 
       if (filteredPrizes.length === 0) return;
 
+      const genderLabel = gender === 'female' ? t('gender_female') : t('gender_male');
       const prizeRows = filteredPrizes
         .map((prize) => {
           const winnersHtml = (prize.winners || [])
@@ -132,16 +145,17 @@
             <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
               <div>
                 <h4 class="fw-bold mb-1">
-                  <a href="${resolveUrl(`game-details.html?id=${encodeURIComponent(game.id)}`)}" class="text-decoration-none text-dark">
+                  <a href="${resolveUrl(`game-details.html?id=${encodeURIComponent(game.id)}${catId ? `&stage=${encodeURIComponent(catId)}` : ''}`)}" class="text-decoration-none text-dark">
                     ${escapeHtml(pickBi(game.name))}
                   </a>
                 </h4>
                 <div class="d-flex flex-wrap gap-2 small">
+                  <span class="badge ${gender === 'female' ? 'text-bg-danger' : 'text-bg-primary'}">${escapeHtml(genderLabel)}</span>
                   ${cat ? `<span class="badge text-bg-success bg-opacity-10 text-success border border-success-subtle">${escapeHtml(pickBi(cat.name))}</span>` : ''}
                   <span class="type-badge">${escapeHtml(game.gameType === 'team' ? t('type_team') : t('type_individual'))}</span>
                 </div>
               </div>
-              <a href="${resolveUrl(`game-details.html?id=${encodeURIComponent(game.id)}`)}" class="btn btn-sm btn-pongal-outline no-print">
+              <a href="${resolveUrl(`game-details.html?id=${encodeURIComponent(game.id)}${catId ? `&stage=${encodeURIComponent(catId)}` : ''}`)}" class="btn btn-sm btn-pongal-outline no-print">
                 ${escapeHtml(t('view_details'))}
               </a>
             </div>
@@ -174,6 +188,11 @@
 
       document.getElementById('winnersSearchInput').addEventListener('input', (e) => {
         state.search = e.target.value;
+        renderWinnersList();
+      });
+      document.getElementById('winnersGenderFilter').addEventListener('change', (e) => {
+        state.gender = e.target.value;
+        populateFilters();
         renderWinnersList();
       });
       document.getElementById('winnersCategoryFilter').addEventListener('change', (e) => {

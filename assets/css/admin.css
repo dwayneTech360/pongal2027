@@ -123,6 +123,11 @@
   text-transform: uppercase;
   letter-spacing: 0.03em;
   border-bottom: 1px solid var(--pongal-border);
+  white-space: nowrap;
+}
+
+.admin-table-card td:last-child {
+  white-space: nowrap;
 }
 
 .member-row-card {
@@ -195,16 +200,35 @@
 
 @media (max-width: 767.98px) {
   .admin-topbar {
-    padding: 0.75rem 1rem;
+    padding: 0.65rem 0.9rem;
+  }
+
+  .admin-topbar h4 {
+    font-size: 1rem;
   }
 
   .admin-content {
-    padding: 1rem;
+    padding: 0.85rem;
   }
 
   .admin-content input[type="search"],
   .admin-content select.form-select-sm {
     width: 100% !important;
+    min-width: 0;
+  }
+
+  .admin-table-card .table {
+    font-size: 0.88rem;
+  }
+
+  .admin-table-card .table th,
+  .admin-table-card .table td {
+    padding: 0.6rem 0.55rem;
+  }
+
+  .admin-table-card .btn-sm {
+    min-height: 36px;
+    padding: 0.3rem 0.6rem;
   }
 
   .sync-badge {

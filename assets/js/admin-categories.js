@@ -14,14 +14,16 @@
 
   function renderTable() {
     const search = document.getElementById('catSearchInput').value.trim().toLowerCase();
+    const groupFilter = document.getElementById('catGroupFilter').value;
     const statusFilter = document.getElementById('catStatusFilter').value;
 
     const sorted = categories.slice().sort((a, b) => (a.displayOrder || 0) - (b.displayOrder || 0));
     const filtered = sorted.filter((c) => {
+      if (groupFilter && (c.group || 'male') !== groupFilter) return false;
       if (statusFilter === 'enabled' && c.enabled === false) return false;
       if (statusFilter === 'disabled' && c.enabled !== false) return false;
       if (search) {
-        const hay = `${c.name?.en || ''} ${c.name?.ta || ''} ${c.description?.en || ''} ${c.description?.ta || ''}`.toLowerCase();
+        const hay = `${c.group || ''} ${c.groupName?.en || ''} ${c.groupName?.ta || ''} ${c.name?.en || ''} ${c.name?.ta || ''} ${c.description?.en || ''} ${c.description?.ta || ''}`.toLowerCase();
         if (!hay.includes(search)) return false;
       }
       return true;
@@ -29,7 +31,7 @@
 
     const tbody = document.getElementById('categoriesTableBody');
     if (filtered.length === 0) {
-      tbody.innerHTML = `<tr><td colspan="5" class="text-center text-muted py-4">No age categories found.</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="6" class="text-center text-muted py-4">No age categories found.</td></tr>`;
       return;
     }
 
@@ -45,12 +47,17 @@
           </div>
         </td>
         <td>
-          <div class="fw-bold">${escapeHtml(cat.name?.en || '')}</div>
-          ${cat.description?.en ? `<div class="small text-muted">${escapeHtml(cat.description.en)}</div>` : ''}
+          <span class="badge ${cat.group === 'female' ? 'text-bg-danger' : 'text-bg-primary'}">
+            ${cat.group === 'female' ? 'பெண்கள் (Female)' : 'ஆண்கள் (Male)'}
+          </span>
         </td>
         <td>
-          <div class="fw-semibold">${escapeHtml(cat.name?.ta || '')}</div>
+          <div class="fw-bold">${escapeHtml(cat.name?.ta || cat.name?.en || '')}</div>
           ${cat.description?.ta ? `<div class="small text-muted">${escapeHtml(cat.description.ta)}</div>` : ''}
+        </td>
+        <td>
+          <div class="fw-semibold">${escapeHtml(cat.name?.en || '')}</div>
+          ${cat.description?.en ? `<div class="small text-muted">${escapeHtml(cat.description.en)}</div>` : ''}
         </td>
         <td>
           <span class="badge ${cat.enabled !== false ? 'text-bg-success' : 'text-bg-secondary'}">
@@ -59,10 +66,10 @@
         </td>
         <td class="text-end text-nowrap">
           <button type="button" class="btn btn-sm btn-outline-primary me-1" data-edit="${escapeHtml(cat.id)}">
-            <i class="bi bi-pencil"></i> Edit
+            <i class="bi bi-pencil"></i> ${escapeHtml(t('btn_edit'))}
           </button>
           <button type="button" class="btn btn-sm btn-outline-danger" data-delete="${escapeHtml(cat.id)}">
-            <i class="bi bi-trash"></i> Delete
+            <i class="bi bi-trash"></i> ${escapeHtml(t('btn_delete'))}
           </button>
         </td>
       </tr>`
@@ -81,8 +88,9 @@
   }
 
   function openAddModal() {
-    document.getElementById('categoryModalTitle').textContent = 'Add Age Category';
+    document.getElementById('categoryModalTitle').textContent = 'உட்பிரிவு சேர் (Add Sub-Category)';
     document.getElementById('catEditId').value = '';
+    document.getElementById('catGroup').value = 'male';
     document.getElementById('catNameEn').value = '';
     document.getElementById('catNameTa').value = '';
     document.getElementById('catDescEn').value = '';
@@ -95,8 +103,9 @@
   function openEditModal(id) {
     const cat = categories.find((c) => c.id === id);
     if (!cat) return;
-    document.getElementById('categoryModalTitle').textContent = 'Edit Age Category';
+    document.getElementById('categoryModalTitle').textContent = 'உட்பிரிவைத் திருத்து (Edit Sub-Category)';
     document.getElementById('catEditId').value = cat.id;
+    document.getElementById('catGroup').value = cat.group === 'female' ? 'female' : 'male';
     document.getElementById('catNameEn').value = cat.name?.en || '';
     document.getElementById('catNameTa').value = cat.name?.ta || '';
     document.getElementById('catDescEn').value = cat.description?.en || '';
@@ -120,8 +129,11 @@
     ]);
 
     const editId = document.getElementById('catEditId').value.trim();
+    const grp = document.getElementById('catGroup').value === 'female' ? 'female' : 'male';
     const payload = {
       id: editId || generateId('cat'),
+      group: grp,
+      groupName: grp === 'female' ? { en: 'Female', ta: 'பெண்கள்' } : { en: 'Male', ta: 'ஆண்கள்' },
       name: {
         en: enEl.value.trim(),
         ta: taEl.value.trim()
@@ -221,6 +233,7 @@
     document.getElementById('refreshCatsBtn').addEventListener('click', loadData);
     document.getElementById('categoryForm').addEventListener('submit', handleSave);
     document.getElementById('catSearchInput').addEventListener('input', renderTable);
+    document.getElementById('catGroupFilter').addEventListener('change', renderTable);
     document.getElementById('catStatusFilter').addEventListener('change', renderTable);
     window.addEventListener('pongal:langchange', () => {
       renderAdminShell('categories', t('admin_nav_categories'));

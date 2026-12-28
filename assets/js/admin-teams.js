@@ -24,12 +24,18 @@
     const modalGameSel = document.getElementById('teamGameId');
     modalGameSel.innerHTML = `<option value="">-- Any Game --</option>` +
       (teamGames.length ? teamGames : stateData.games)
-        .map((g) => `<option value="${escapeHtml(g.id)}">${escapeHtml(pickBi(g.name))}</option>`)
+        .map((g) => {
+          const gLabel = g.gender === 'female' ? ` [${t('gender_female')}]` : (g.gender === 'male' ? ` [${t('gender_male')}]` : '');
+          return `<option value="${escapeHtml(g.id)}">${escapeHtml(pickBi(g.name) + gLabel)}</option>`;
+        })
         .join('');
 
     const modalCatSel = document.getElementById('teamCategoryId');
     modalCatSel.innerHTML = `<option value="">-- Any Category --</option>` +
-      stateData.categories.map((c) => `<option value="${escapeHtml(c.id)}">${escapeHtml(pickBi(c.name))}</option>`).join('');
+      stateData.categories.map((c) => {
+        const grp = c.groupName ? `${pickBi(c.groupName)} - ` : '';
+        return `<option value="${escapeHtml(c.id)}">${escapeHtml(grp + pickBi(c.name))}</option>`;
+      }).join('');
   }
 
   function renderMembersEditor() {
@@ -47,13 +53,13 @@
         <div class="row g-2 align-items-center">
           <div class="col-auto"><span class="badge text-bg-light border">#${idx + 1}</span></div>
           <div class="col-sm">
-            <input type="text" class="form-control form-control-sm" data-mem-en="${idx}" value="${escapeHtml(m.name?.en || '')}" placeholder="Member Name (EN)">
+            <input type="text" class="form-control form-control-sm" data-mem-ta="${idx}" value="${escapeHtml(m.name?.ta || '')}" placeholder="உறுப்பினர் பெயர் (தமிழ்)">
           </div>
           <div class="col-sm">
-            <input type="text" class="form-control form-control-sm" data-mem-ta="${idx}" value="${escapeHtml(m.name?.ta || '')}" placeholder="Name (TA / தமிழ்)">
+            <input type="text" class="form-control form-control-sm" data-mem-en="${idx}" value="${escapeHtml(m.name?.en || '')}" placeholder="Member Name (EN)">
           </div>
           <div class="col-auto">
-            <button type="button" class="btn btn-sm btn-outline-secondary py-0 px-2" data-mem-tr="${idx}" title="Translate EN ⇄ தமிழ்">
+            <button type="button" class="btn btn-sm btn-outline-secondary py-0 px-2" data-mem-tr="${idx}" title="தமிழ் ⇄ EN">
               <i class="bi bi-translate"></i>
             </button>
           </div>
@@ -142,12 +148,12 @@
         return `
           <tr>
             <td>
-              <div class="fw-bold">${escapeHtml(team.name?.en || '')}</div>
-              <div class="small text-success">${escapeHtml(team.name?.ta || '')}</div>
+              <div class="fw-bold">${escapeHtml(team.name?.ta || team.name?.en || '')}</div>
+              ${team.name?.en && team.name.en !== team.name?.ta ? `<div class="small text-muted">${escapeHtml(team.name.en)}</div>` : ''}
             </td>
             <td>
               <div>${escapeHtml(game ? pickBi(game.name) : '-')}</div>
-              <div class="small text-muted">${escapeHtml(cat ? pickBi(cat.name) : '')}</div>
+              <div class="small text-muted">${escapeHtml(cat ? ((cat.groupName ? pickBi(cat.groupName) + ' - ' : '') + pickBi(cat.name)) : '')}</div>
             </td>
             <td>
               <div class="small fw-semibold mb-1">${(team.members || []).length} members</div>

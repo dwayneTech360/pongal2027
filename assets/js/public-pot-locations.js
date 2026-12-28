@@ -110,7 +110,7 @@
     const tColStart = leftCols + 2 + (templeSpan.startColAfterRight || 3);
     cellsHtml.push(`
       <div class="pot-temple-box" style="grid-row: ${tRowStart} / ${tRowEnd}; grid-column: ${tColStart} / -1;">
-        <img src="${resolveUrl('assets/images/agm_front1.png')}" alt="Mutharamman Thirukkovil" class="pot-temple-box-bg">
+        <img src="${resolveUrl('assets/images/agm_front1.jpg')}" alt="Mutharamman Thirukkovil" class="pot-temple-box-bg" decoding="async">
         <span class="pot-temple-box-label">${escapeHtml(templeText)}</span>
       </div>
     `);
@@ -182,7 +182,7 @@
           <div id="selectedPotInfoMount"></div>
 
           <div class="p-3 rounded-3 border pot-cinema-wrapper">
-            <img src="${resolveUrl('assets/images/agm_side.png')}" alt="Arulmigu Devi Mutharamman Thirukkovil Side View" class="pot-map-bg">
+            <img src="${resolveUrl('assets/images/agm_side.jpg')}" alt="Arulmigu Devi Mutharamman Thirukkovil Side View" class="pot-map-bg" decoding="async">
             <div class="pot-cinema-content">
               <div class="d-lg-none text-center small text-muted mb-2">
                 <i class="bi bi-arrows-expand-horizontal me-1"></i>${lang === 'ta' ? 'முழு அமைப்பைப் பார்க்க இடது/வலது நகர்த்தவும்' : 'Swipe left/right to view full map'}
@@ -222,6 +222,12 @@
       settingsData = settings;
       potData = pots;
       potLookup = buildPotLookup((pots.layout && pots.layout.rows) || []);
+      const params = new URLSearchParams(window.location.search);
+      const urlPot = Number(params.get('pot'));
+      const totalPots = Number(pots.layout && pots.layout.totalPots) || 237;
+      if (urlPot >= 1 && urlPot <= totalPots) {
+        selectedPotNum = urlPot;
+      }
       renderPotLocations();
       window.addEventListener('pongal:langchange', renderPotLocations);
     } catch (err) {

@@ -12,16 +12,27 @@
   let stateData = { categories: [], participants: [] };
   let modal = null;
 
+  function formatCatOption(c) {
+    const grp = c.groupName ? `${pickBi(c.groupName)} - ` : '';
+    const ta = c.name?.ta || '';
+    const en = c.name?.en || '';
+    if (ta && en && ta !== en) return `${grp}${ta} (${en})`;
+    return `${grp}${ta || en}`;
+  }
+
   function populateCategories() {
     const filterSel = document.getElementById('partCatFilter');
     const prev = filterSel.value;
     filterSel.innerHTML = `<option value="">All Categories</option>` +
-      stateData.categories.map((c) => `<option value="${escapeHtml(c.id)}">${escapeHtml(pickBi(c.name))}</option>`).join('');
+      stateData.categories.map((c) => {
+        const grp = c.groupName ? `${pickBi(c.groupName)} - ` : '';
+        return `<option value="${escapeHtml(c.id)}">${escapeHtml(grp + pickBi(c.name))}</option>`;
+      }).join('');
     filterSel.value = prev;
 
     const modalSel = document.getElementById('partCategoryId');
     modalSel.innerHTML = `<option value="">-- Unassigned --</option>` +
-      stateData.categories.map((c) => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.name?.en || '')} (${escapeHtml(c.name?.ta || '')})</option>`).join('');
+      stateData.categories.map((c) => `<option value="${escapeHtml(c.id)}">${escapeHtml(formatCatOption(c))}</option>`).join('');
   }
 
   function renderTable() {
@@ -50,10 +61,10 @@
         return `
           <tr>
             <td>
-              <div class="fw-bold">${escapeHtml(p.name?.en || '')}</div>
-              <div class="small text-success">${escapeHtml(p.name?.ta || '')}</div>
+              <div class="fw-bold">${escapeHtml(p.name?.ta || p.name?.en || '')}</div>
+              ${p.name?.en && p.name.en !== p.name?.ta ? `<div class="small text-muted">${escapeHtml(p.name.en)}</div>` : ''}
             </td>
-            <td>${escapeHtml(cat ? pickBi(cat.name) : '-')}</td>
+            <td>${escapeHtml(cat ? ((cat.groupName ? pickBi(cat.groupName) + ' - ' : '') + pickBi(cat.name)) : '-')}</td>
             <td>${escapeHtml(pickBi(p.villageOrWard) || '-')}</td>
             <td class="small text-muted">${escapeHtml(pickBi(p.notes) || '-')}</td>
             <td>

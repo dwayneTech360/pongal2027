@@ -1,38 +1,68 @@
 /**
- * Admin Dynamic Games Management Controller
+ * Admin Dynamic Games Management Controller (Male 6 Stages / Female 5 Stages)
  */
 (function (global) {
   'use strict';
 
   const { escapeHtml, generateId, deepClone } = global.PongalPortal.config;
   const { t, pickBi } = global.PongalPortal.i18n;
-  const { computeEffectiveGameStatus } = global.PongalPortal.store;
+  const { getGameCategoryIds, computeEffectiveGameStatus } = global.PongalPortal.store;
   const { confirmDialog, renderStatusBadge, showToast } = global.PongalPortal.ui;
   const { renderAdminShell, saveWithFeedback, loadAllAdminData, translateFieldPair, autoFillMissingPair, wireTranslateButtons, requireEitherLanguage } = global.PongalPortal.admin;
 
   let stateData = { categories: [], games: [], results: [] };
   let modal = null;
   let draftPrizes = [];
+  let selectedStageIds = new Set();
 
   function defaultPrizeTemplate() {
     return [
       { id: generateId('dp'), position: { en: '1st Prize', ta: 'முதல் பரிசு' }, enabled: true, displayOrder: 1 },
-      { id: generateId('dp'), position: { en: '2nd Prize', ta: 'இரண்டாம் பரிசு' }, enabled: true, displayOrder: 2 },
-      { id: generateId('dp'), position: { en: '3rd Prize', ta: 'மூன்றாம் பரிசு' }, enabled: true, displayOrder: 3 }
+      { id: generateId('dp'), position: { en: '2nd Prize', ta: 'இரண்டாம் பரிசு' }, enabled: true, displayOrder: 2 }
     ];
   }
 
   function populateCategoryDropdowns() {
+    const genderFilter = document.getElementById('gameGenderFilter').value;
     const filterSel = document.getElementById('gameCatFilter');
     const prevFilter = filterSel.value;
-    filterSel.innerHTML = `<option value="">All Categories</option>` +
-      stateData.categories.map((c) => `<option value="${escapeHtml(c.id)}">${escapeHtml(pickBi(c.name))}</option>`).join('');
-    filterSel.value = prevFilter;
+    const visibleCats = stateData.categories.filter((c) => !genderFilter || (c.group || 'male') === genderFilter);
+    filterSel.innerHTML = `<option value="">All Sub-Categories</option>` +
+      visibleCats
+        .map((c) => {
+          const prefix = c.groupName ? `${pickBi(c.groupName)} - ` : '';
+          return `<option value="${escapeHtml(c.id)}">${escapeHtml(prefix + pickBi(c.name))}</option>`;
+        })
+        .join('');
+    filterSel.value = visibleCats.some((c) => c.id === prevFilter) ? prevFilter : '';
+  }
 
-    const modalSel = document.getElementById('gameCategoryId');
-    modalSel.innerHTML = stateData.categories
-      .map((c) => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.name?.en || '')} (${escapeHtml(c.name?.ta || '')})</option>`)
+  function renderStageCheckboxes() {
+    const gender = document.getElementById('gameGender').value || 'male';
+    const stages = stateData.categories.filter((c) => (c.group || 'male') === gender);
+    const mount = document.getElementById('gameStagesCheckboxes');
+    if (stages.length === 0) {
+      mount.innerHTML = `<span class="small text-muted">No sub-categories found for ${escapeHtml(gender)}.</span>`;
+      return;
+    }
+    mount.innerHTML = stages
+      .map(
+        (st) => `
+        <label class="btn btn-sm ${selectedStageIds.has(st.id) ? 'btn-pongal' : 'btn-pongal-outline'}">
+          <input type="checkbox" class="d-none" data-stage-chk="${escapeHtml(st.id)}" ${selectedStageIds.has(st.id) ? 'checked' : ''}>
+          ${escapeHtml(pickBi(st.name))}
+        </label>`
+      )
       .join('');
+
+    mount.querySelectorAll('[data-stage-chk]').forEach((chk) => {
+      chk.addEventListener('change', () => {
+        const id = chk.getAttribute('data-stage-chk');
+        if (chk.checked) selectedStageIds.add(id);
+        else selectedStageIds.delete(id);
+        renderStageCheckboxes();
+      });
+    });
   }
 
   function renderPrizesEditor() {
@@ -47,9 +77,9 @@
         (p, idx) => `
       <div class="member-row-card d-flex flex-wrap align-items-center gap-2">
         <span class="badge text-bg-light border">#${idx + 1}</span>
-        <input type="text" class="form-control form-control-sm flex-grow-1" style="min-width:140px;" data-prize-en="${idx}" value="${escapeHtml(p.position?.en || '')}" placeholder="Prize EN (e.g. Special Prize)">
-        <input type="text" class="form-control form-control-sm flex-grow-1" style="min-width:140px;" data-prize-ta="${idx}" value="${escapeHtml(p.position?.ta || '')}" placeholder="Prize TA (எ.கா. சிறப்புப் பரிசு)">
-        <button type="button" class="btn btn-sm btn-outline-secondary py-0 px-1" data-prize-tr="${idx}" title="Translate EN ⇄ தமிழ்"><i class="bi bi-translate"></i></button>
+        <input type="text" class="form-control form-control-sm flex-grow-1" style="min-width:140px;" data-prize-ta="${idx}" value="${escapeHtml(p.position?.ta || '')}" placeholder="பரிசு (தமிழ் எ.கா. முதல் பரிசு)">
+        <input type="text" class="form-control form-control-sm flex-grow-1" style="min-width:140px;" data-prize-en="${idx}" value="${escapeHtml(p.position?.en || '')}" placeholder="Prize EN (e.g. 1st Prize)">
+        <button type="button" class="btn btn-sm btn-outline-secondary py-0 px-1" data-prize-tr="${idx}" title="தமிழ் ⇄ EN"><i class="bi bi-translate"></i></button>
         <div class="form-check form-switch mb-0">
           <input class="form-check-input" type="checkbox" data-prize-enabled="${idx}" ${p.enabled !== false ? 'checked' : ''}>
         </div>
@@ -111,15 +141,23 @@
 
   function renderTable() {
     const search = document.getElementById('gameSearchInput').value.trim().toLowerCase();
+    const genderFilter = document.getElementById('gameGenderFilter').value;
     const catFilter = document.getElementById('gameCatFilter').value;
     const typeFilter = document.getElementById('gameTypeFilter').value;
 
     const catMap = new Map(stateData.categories.map((c) => [c.id, c]));
-    const resMap = new Map(stateData.results.map((r) => [r.gameId, r]));
+    const resMap = new Map();
+    stateData.results.forEach((r) => {
+      if (!resMap.has(r.gameId)) resMap.set(r.gameId, []);
+      resMap.get(r.gameId).push(r);
+    });
 
     const sorted = stateData.games.slice().sort((a, b) => (a.displayOrder || 0) - (b.displayOrder || 0));
     const filtered = sorted.filter((g) => {
-      if (catFilter && g.categoryId !== catFilter) return false;
+      const gender = g.gender || (catMap.get(g.categoryId)?.group || 'male');
+      if (genderFilter && gender !== genderFilter) return false;
+      const stageIds = getGameCategoryIds(g);
+      if (catFilter && !stageIds.includes(catFilter)) return false;
       if (typeFilter && g.gameType !== typeFilter) return false;
       if (search) {
         const hay = `${g.name?.en || ''} ${g.name?.ta || ''} ${g.description?.en || ''} ${g.description?.ta || ''}`.toLowerCase();
@@ -136,8 +174,9 @@
 
     tbody.innerHTML = filtered
       .map((g, idx) => {
-        const cat = catMap.get(g.categoryId);
-        const effStatus = computeEffectiveGameStatus(g, resMap.get(g.id));
+        const gender = g.gender || (catMap.get(g.categoryId)?.group || 'male');
+        const stages = getGameCategoryIds(g).map((id) => catMap.get(id)).filter(Boolean);
+        const effStatus = computeEffectiveGameStatus(g, resMap.get(g.id) || []);
         const prizeCount = (g.defaultPrizes || []).filter((p) => p.enabled !== false).length;
         return `
           <tr>
@@ -149,14 +188,21 @@
               </div>
             </td>
             <td>
-              <div class="fw-bold">${escapeHtml(g.name?.en || '')}</div>
-              <div class="small text-success">${escapeHtml(g.name?.ta || '')}</div>
+              <div class="fw-bold">${escapeHtml(g.name?.ta || g.name?.en || '')}</div>
+              <div class="small text-muted">${escapeHtml(g.name?.en || '')}</div>
               ${g.enabled === false ? '<span class="badge text-bg-secondary">Hidden</span>' : ''}
             </td>
-            <td>${escapeHtml(cat ? pickBi(cat.name) : '-')}</td>
-            <td><span class="type-badge">${escapeHtml(g.gameType === 'team' ? 'Team' : 'Individual')}</span></td>
+            <td>
+              <span class="badge ${gender === 'female' ? 'text-bg-danger' : 'text-bg-primary'} mb-1">
+                ${gender === 'female' ? 'பெண்கள் (Female)' : 'ஆண்கள் (Male)'}
+              </span>
+              <div class="d-flex flex-wrap gap-1">
+                ${stages.map((st) => `<span class="badge text-bg-light text-dark border">${escapeHtml(pickBi(st.name))}</span>`).join('')}
+              </div>
+            </td>
+            <td><span class="type-badge">${escapeHtml(g.gameType === 'team' ? t('type_team') : t('type_individual'))}</span></td>
             <td>${renderStatusBadge(effStatus)}</td>
-            <td><span class="badge text-bg-light border">${prizeCount} prizes</span></td>
+            <td><span class="badge text-bg-light border">${prizeCount} ${escapeHtml(t('prizes_configured'))}</span></td>
             <td class="text-end text-nowrap">
               <a href="winners.html?game=${encodeURIComponent(g.id)}" class="btn btn-sm btn-outline-warning text-dark me-1" title="Manage Prizes & Winners">
                 <i class="bi bi-trophy"></i>
@@ -185,9 +231,9 @@
     document.getElementById('gameNameTa').value = '';
     document.getElementById('gameDescEn').value = '';
     document.getElementById('gameDescTa').value = '';
-    if (stateData.categories.length) {
-      document.getElementById('gameCategoryId').value = stateData.categories[0].id;
-    }
+    document.getElementById('gameGender').value = 'male';
+    selectedStageIds = new Set();
+    renderStageCheckboxes();
     document.getElementById('gameType').value = 'individual';
     document.getElementById('gameStatus').value = 'upcoming';
     document.getElementById('gameOrder').value = stateData.games.length + 1;
@@ -206,7 +252,9 @@
     document.getElementById('gameNameTa').value = game.name?.ta || '';
     document.getElementById('gameDescEn').value = game.description?.en || '';
     document.getElementById('gameDescTa').value = game.description?.ta || '';
-    document.getElementById('gameCategoryId').value = game.categoryId || '';
+    document.getElementById('gameGender').value = game.gender === 'female' ? 'female' : 'male';
+    selectedStageIds = new Set(getGameCategoryIds(game));
+    renderStageCheckboxes();
     document.getElementById('gameType').value = game.gameType || 'individual';
     document.getElementById('gameStatus').value = game.status === 'in_progress' ? 'in_progress' : 'upcoming';
     document.getElementById('gameOrder').value = game.displayOrder || 1;
@@ -223,6 +271,11 @@
     const descEnEl = document.getElementById('gameDescEn');
     const descTaEl = document.getElementById('gameDescTa');
     if (!requireEitherLanguage(enEl, taEl, 'Game Name')) return;
+
+    const gender = document.getElementById('gameGender').value === 'female' ? 'female' : 'male';
+    const validStageOrder = stateData.categories
+      .filter((c) => (c.group || 'male') === gender && selectedStageIds.has(c.id))
+      .map((c) => c.id);
 
     await Promise.all([
       autoFillMissingPair(enEl, taEl),
@@ -241,15 +294,17 @@
 
     const payload = {
       id: editId || generateId('game'),
+      gender,
       name: {
-        en: document.getElementById('gameNameEn').value.trim(),
-        ta: document.getElementById('gameNameTa').value.trim()
+        en: enEl.value.trim(),
+        ta: taEl.value.trim()
       },
       description: {
-        en: document.getElementById('gameDescEn').value.trim(),
-        ta: document.getElementById('gameDescTa').value.trim()
+        en: descEnEl.value.trim(),
+        ta: descTaEl.value.trim()
       },
-      categoryId: document.getElementById('gameCategoryId').value,
+      categoryId: validStageOrder[0] || '',
+      categoryIds: validStageOrder,
       gameType: document.getElementById('gameType').value,
       status: document.getElementById('gameStatus').value,
       displayOrder: Math.max(1, Number(document.getElementById('gameOrder').value) || 1),
@@ -265,13 +320,13 @@
           if (editId) {
             const idx = list.findIndex((g) => g.id === editId);
             if (idx === -1) throw new Error('Game not found in latest data.');
-            list[idx] = payload;
+            list[idx] = { ...list[idx], ...payload };
           } else {
             list.push(payload);
           }
           return { games: list };
         },
-        { buttonEl: document.getElementById('saveGameBtn'), commitMessage: `${editId ? 'Update' : 'Add'} game ${payload.name.en}` }
+        { buttonEl: document.getElementById('saveGameBtn'), commitMessage: `${editId ? 'Update' : 'Add'} game ${payload.name.en || payload.name.ta}` }
       );
 
       stateData.games = res.data.games || [];
@@ -284,7 +339,7 @@
     const game = stateData.games.find((g) => g.id === id);
     const ok = await confirmDialog({
       title: t('confirm_delete_title'),
-      message: `Delete game "${game?.name?.en || id}"?`
+      message: `Delete game "${game?.name?.en || game?.name?.ta || id}"?`
     });
     if (!ok) return;
 
@@ -336,11 +391,19 @@
     document.getElementById('addGameBtn').addEventListener('click', openAddModal);
     document.getElementById('refreshGamesBtn').addEventListener('click', loadData);
     document.getElementById('gameForm').addEventListener('submit', handleSave);
+    document.getElementById('gameGender').addEventListener('change', () => {
+      selectedStageIds = new Set();
+      renderStageCheckboxes();
+    });
     document.getElementById('addDefaultPrizeBtn').addEventListener('click', () => {
       draftPrizes.push({ id: generateId('dp'), position: { en: '', ta: '' }, enabled: true, displayOrder: draftPrizes.length + 1 });
       renderPrizesEditor();
     });
     document.getElementById('gameSearchInput').addEventListener('input', renderTable);
+    document.getElementById('gameGenderFilter').addEventListener('change', () => {
+      populateCategoryDropdowns();
+      renderTable();
+    });
     document.getElementById('gameCatFilter').addEventListener('change', renderTable);
     document.getElementById('gameTypeFilter').addEventListener('change', renderTable);
     window.addEventListener('pongal:langchange', () => {

@@ -155,6 +155,12 @@
     return `${primary}<span class="bilingual-sub">${secondary}</span>`;
   }
 
+  function buildWhatsAppUrl(message, shareUrl) {
+    const targetUrl = shareUrl || global.location.href;
+    const parts = [String(message || '').trim(), String(targetUrl || '').trim()].filter(Boolean);
+    return `https://wa.me/?text=${encodeURIComponent(parts.join('\n'))}`;
+  }
+
   function ensureToastContainer() {
     let container = document.getElementById('pongalToastContainer');
     if (!container) {
@@ -261,6 +267,7 @@
     renderPublicFooter,
     renderStatusBadge,
     renderBiHtml,
+    buildWhatsAppUrl,
     showToast,
     confirmDialog,
     applyTranslations,

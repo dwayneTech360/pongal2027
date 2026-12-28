@@ -18,8 +18,8 @@
   --pongal-border: #edd8b7;
   --pongal-shadow: 0 10px 28px rgba(93, 58, 26, 0.08);
   --pongal-radius: 16px;
-  --pongal-font-body: 'Plus Jakarta Sans', 'Noto Sans Tamil', system-ui, -apple-system, sans-serif;
-  --pongal-font-display: 'Playfair Display', 'Noto Sans Tamil', Georgia, serif;
+  --pongal-font-body: 'Noto Sans Tamil', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --pongal-font-display: 'Noto Sans Tamil', 'Playfair Display', Georgia, serif;
 }
 
 /* Color Themes */
@@ -68,20 +68,20 @@ html[data-theme="royal-marigold"] {
   --pongal-shadow: 0 10px 28px rgba(30, 58, 138, 0.08);
 }
 
-/* Font Families */
+/* Font Families (Tamil-first metrics with clean English pairing) */
 html[data-font="modern-tamil"] {
-  --pongal-font-body: 'Plus Jakarta Sans', 'Noto Sans Tamil', system-ui, -apple-system, sans-serif;
-  --pongal-font-display: 'Playfair Display', 'Noto Sans Tamil', Georgia, serif;
+  --pongal-font-body: 'Noto Sans Tamil', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --pongal-font-display: 'Noto Sans Tamil', 'Playfair Display', Georgia, serif;
 }
 
 html[data-font="classic-serif"] {
   --pongal-font-body: 'Noto Serif Tamil', 'Playfair Display', Georgia, serif;
-  --pongal-font-display: 'Playfair Display', 'Noto Serif Tamil', Georgia, serif;
+  --pongal-font-display: 'Noto Serif Tamil', 'Playfair Display', Georgia, serif;
 }
 
 html[data-font="clean-rounded"] {
-  --pongal-font-body: 'Nunito', 'Mukta Malar', 'Noto Sans Tamil', system-ui, sans-serif;
-  --pongal-font-display: 'Nunito', 'Mukta Malar', 'Noto Sans Tamil', system-ui, sans-serif;
+  --pongal-font-body: 'Mukta Malar', 'Noto Sans Tamil', 'Nunito', system-ui, sans-serif;
+  --pongal-font-display: 'Mukta Malar', 'Noto Sans Tamil', 'Nunito', system-ui, sans-serif;
 }
 
 /* Base Font Sizes */
@@ -101,9 +101,15 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  line-height: 1.6;
+  line-height: 1.65;
   overflow-x: clip;
   -webkit-tap-highlight-color: transparent;
+}
+
+h1, h2, h3, h4, h5, h6,
+.font-display {
+  font-family: var(--pongal-font-display);
+  line-height: 1.35;
 }
 
 #publicNavbarMount {
@@ -122,10 +128,6 @@ body {
 
 main {
   flex: 1 0 auto;
-}
-
-.font-display {
-  font-family: var(--pongal-font-display);
 }
 
 /* Top Kolam Accent Strip */
@@ -239,8 +241,7 @@ main {
 }
 
 .temple-invitation-card {
-  background: rgba(255, 253, 247, 0.88);
-  backdrop-filter: blur(6px);
+  background: rgba(255, 253, 247, 0.94);
   border: 1.5px solid var(--pongal-border);
   border-left: 5px solid var(--pongal-orange);
   border-radius: 14px;
@@ -273,6 +274,37 @@ main {
   font-size: 0.88rem;
   border-radius: 999px;
   padding: 0.3rem 0.8rem;
+}
+
+/* Events & Games Page Background Artwork with Opacity */
+.page-bg-shell {
+  position: relative;
+}
+
+.page-bg-image {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+  opacity: 0.22;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.page-bg-shell > main,
+.page-bg-shell > #publicFooterMount {
+  position: relative;
+  z-index: 1;
+}
+
+.page-bg-shell .festival-card {
+  background: rgba(255, 255, 255, 0.92);
+}
+
+.page-bg-shell .event-timeline-item {
+  background: rgba(255, 254, 251, 0.92);
 }
 
 /* Architectural Pongal Pot Seating Arrangement (1–237) */
@@ -603,6 +635,34 @@ main {
   color: #fff;
 }
 
+.btn-whatsapp {
+  background: #25d366;
+  color: #fff !important;
+  border: none;
+  font-weight: 600;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn-whatsapp-icon {
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border-radius: 50%;
+  font-size: 1.35rem;
+}
+
+.btn-whatsapp:hover,
+.btn-whatsapp:focus {
+  background: #128c7e;
+  color: #fff !important;
+  transform: translateY(-1px);
+  box-shadow: 0 5px 14px rgba(18, 140, 126, 0.28);
+}
+
 /* Section Heading */
 .section-kicker {
   color: var(--pongal-orange-dark);
@@ -666,9 +726,11 @@ main {
 /* Secondary Language Subtitle */
 .bilingual-sub {
   display: block;
-  font-size: 0.85em;
+  margin-top: 0.14rem;
+  font-size: 0.86em;
   color: #7c5836;
   font-weight: 500;
+  line-height: 1.4;
 }
 
 /* Template Variations */
@@ -729,34 +791,34 @@ html[data-template="modern-leaf"] .festival-card {
 /* Mobile-First Refinements & Responsive Typography */
 @media (max-width: 767.98px) {
   html,
-  html[data-font-size="medium"] { font-size: 14.5px; }
-  html[data-font-size="compact"] { font-size: 14px; }
-  html[data-font-size="large"] { font-size: 16px; }
+  html[data-font-size="medium"] { font-size: 15.5px; }
+  html[data-font-size="compact"] { font-size: 14.5px; }
+  html[data-font-size="large"] { font-size: 17px; }
 
   body {
-    font-size: 0.95rem;
-    line-height: 1.55;
+    font-size: 0.96rem;
+    line-height: 1.65;
   }
 
-  h1, .h1 { font-size: clamp(1.35rem, 5vw, 1.75rem); }
-  h2, .h2 { font-size: clamp(1.2rem, 4.2vw, 1.45rem); }
-  h3, .h3 { font-size: clamp(1.08rem, 3.6vw, 1.25rem); }
-  h4, .h4 { font-size: 1.05rem; }
+  h1, .h1 { font-size: clamp(1.3rem, 4.8vw, 1.7rem); line-height: 1.38; }
+  h2, .h2 { font-size: clamp(1.15rem, 4.1vw, 1.42rem); line-height: 1.38; }
+  h3, .h3 { font-size: clamp(1.05rem, 3.6vw, 1.25rem); line-height: 1.4; }
+  h4, .h4 { font-size: 1.04rem; }
   h5, .h5 { font-size: 0.98rem; }
 
-  .lead { font-size: 0.96rem; }
-  .fs-2 { font-size: 1.45rem !important; }
-  .fs-4 { font-size: 1.1rem !important; }
-  .fs-5 { font-size: 1rem !important; }
+  .lead { font-size: 0.95rem; line-height: 1.6; }
+  .fs-2 { font-size: 1.4rem !important; }
+  .fs-4 { font-size: 1.08rem !important; }
+  .fs-5 { font-size: 0.98rem !important; }
 
   .btn-lg {
-    font-size: 0.95rem;
-    padding: 0.55rem 1rem;
+    font-size: 0.94rem;
+    padding: 0.6rem 1.05rem;
   }
 
   .temple-invitation-ta {
-    font-size: 0.9rem;
-    line-height: 1.65;
+    font-size: 0.94rem;
+    line-height: 1.72;
   }
 
   .event-time-badge {
@@ -802,22 +864,39 @@ html[data-template="modern-leaf"] .festival-card {
     font-size: 0.9rem;
   }
 
+  .btn-whatsapp-icon {
+    width: 42px;
+    height: 42px;
+    font-size: 1.25rem;
+  }
+
   .hero-dashboard-img {
     max-width: 100%;
   }
 
   .stat-card {
-    padding: 0.85rem;
+    padding: 0.78rem;
+  }
+
+  .stat-card .d-flex {
+    gap: 0.45rem;
   }
 
   .stat-card .d-flex > div {
+    flex: 1 1 0;
     min-width: 0;
+    overflow-wrap: break-word;
+  }
+
+  .stat-card .small {
+    font-size: 0.78rem;
+    line-height: 1.35;
   }
 
   .stat-icon {
-    width: 34px;
-    height: 34px;
-    font-size: 0.95rem;
+    width: 32px;
+    height: 32px;
+    font-size: 0.9rem;
     flex-shrink: 0;
   }
 
@@ -853,7 +932,8 @@ html[data-template="modern-leaf"] .festival-card {
   .no-print,
   .pongal-navbar,
   .pongal-footer,
-  .pongal-top-strip {
+  .pongal-top-strip,
+  .page-bg-image {
     display: none !important;
   }
 

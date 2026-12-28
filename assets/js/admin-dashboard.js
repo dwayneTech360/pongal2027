@@ -20,13 +20,13 @@
     const lookups = createLookupHelpers(cached);
 
     const statCards = [
-      { label: 'Total Games', value: stats.totalGames, icon: 'bi-controller', cls: 'stat-icon-orange' },
-      { label: 'Total Age Categories', value: stats.totalCategories, icon: 'bi-tags-fill', cls: 'stat-icon-brown' },
-      { label: 'Completed Games', value: stats.completedGames, icon: 'bi-check2-circle', cls: 'stat-icon-green' },
-      { label: 'Upcoming Games', value: stats.upcomingGames, icon: 'bi-clock-fill', cls: 'stat-icon-gold' },
-      { label: 'In-Progress Games', value: stats.inProgressGames, icon: 'bi-lightning-charge-fill', cls: 'stat-icon-gold' },
-      { label: 'Individual Winners', value: stats.totalIndividualWinners, icon: 'bi-person-check-fill', cls: 'stat-icon-orange' },
-      { label: 'Winning Teams', value: stats.totalWinningTeams, icon: 'bi-people-fill', cls: 'stat-icon-green' }
+      { label: t('stat_total_games'), value: stats.totalGames, icon: 'bi-controller', cls: 'stat-icon-orange' },
+      { label: t('stat_categories'), value: stats.totalCategories, icon: 'bi-tags-fill', cls: 'stat-icon-brown' },
+      { label: t('stat_completed_games'), value: stats.completedGames, icon: 'bi-check2-circle', cls: 'stat-icon-green' },
+      { label: t('stat_upcoming_games'), value: stats.upcomingGames, icon: 'bi-clock-fill', cls: 'stat-icon-gold' },
+      { label: t('stat_in_progress'), value: stats.inProgressGames, icon: 'bi-lightning-charge-fill', cls: 'stat-icon-gold' },
+      { label: t('stat_ind_winners'), value: stats.totalIndividualWinners, icon: 'bi-person-check-fill', cls: 'stat-icon-orange' },
+      { label: t('stat_team_winners'), value: stats.totalWinningTeams, icon: 'bi-people-fill', cls: 'stat-icon-green' }
     ];
 
     document.getElementById('dashboardStatsMount').innerHTML = statCards
@@ -54,19 +54,24 @@
 
     tbody.innerHTML = cached.games
       .map((g) => {
-        const cat = lookups.getCategory(g.categoryId);
-        const res = lookups.getResultByGame(g.id);
-        const eff = computeEffectiveGameStatus(g, res);
-        const draftBadge = res && !res.published && (res.prizes || []).some((p) => (p.winners || []).length > 0)
+        const gender = lookups.getGameGender(g);
+        const genderLabel = gender === 'female' ? t('gender_female') : (gender === 'male' ? t('gender_male') : '');
+        const cats = lookups.getGameCategories(g);
+        const stageText = cats.map((c) => pickBi(c.name)).join(', ') || '-';
+        const resList = lookups.getResultsByGame(g.id);
+        const eff = computeEffectiveGameStatus(g, resList);
+        const hasDraft = resList.some((res) => !res.published && (res.prizes || []).some((p) => (p.winners || []).length > 0));
+        const draftBadge = hasDraft
           ? `<span class="badge text-bg-secondary ms-1">Draft Saved</span>`
           : '';
         return `
           <tr>
             <td>
               <div class="fw-bold">${escapeHtml(pickBi(g.name))}</div>
+              ${genderLabel ? `<span class="badge text-bg-light border me-1">${escapeHtml(genderLabel)}</span>` : ''}
               ${g.enabled === false ? '<span class="badge text-bg-secondary">Disabled</span>' : ''}
             </td>
-            <td>${escapeHtml(cat ? pickBi(cat.name) : '-')}</td>
+            <td class="small">${escapeHtml(stageText)}</td>
             <td><span class="type-badge">${escapeHtml(g.gameType === 'team' ? t('type_team') : t('type_individual'))}</span></td>
             <td>${renderStatusBadge(eff)}${draftBadge}</td>
           </tr>

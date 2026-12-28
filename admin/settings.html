@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Settings, Backups &amp; Accounts - Pongal Admin</title>
+  <title>அமைப்புகள் &amp; காப்பு - பொங்கல் நிர்வாகம்</title>
   <link rel="icon" type="image/png" href="../assets/images/PongalLogo.png">
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Mukta+Malar:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;500;600;700&family=Nunito:wght@400;600;700&family=Playfair+Display:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link href="../assets/css/theme.css" rel="stylesheet">
@@ -19,61 +19,69 @@
       <div id="adminTopbarMount" class="admin-topbar"></div>
       <div class="admin-content">
         <ul class="nav nav-tabs mb-4" id="settingsTabs" role="tablist">
-          <li class="nav-item"><button class="nav-link active fw-semibold" data-bs-toggle="tab" data-bs-target="#tabSite" type="button">Website &amp; Language</button></li>
-          <li class="nav-item"><button class="nav-link fw-semibold" data-bs-toggle="tab" data-bs-target="#tabAppearance" type="button">Template, Theme &amp; Fonts</button></li>
-          <li class="nav-item"><button class="nav-link fw-semibold" data-bs-toggle="tab" data-bs-target="#tabBackups" type="button">Backup &amp; Restore</button></li>
-          <li class="nav-item"><button class="nav-link fw-semibold" data-bs-toggle="tab" data-bs-target="#tabAccounts" type="button">Admin Accounts</button></li>
+          <li class="nav-item"><button class="nav-link active fw-semibold" data-bs-toggle="tab" data-bs-target="#tabSite" type="button">தளம் &amp; மொழி</button></li>
+          <li class="nav-item"><button class="nav-link fw-semibold" data-bs-toggle="tab" data-bs-target="#tabAppearance" type="button">வடிவமைப்பு, தீம் &amp; எழுத்துரு</button></li>
+          <li class="nav-item"><button class="nav-link fw-semibold" data-bs-toggle="tab" data-bs-target="#tabBackups" type="button">காப்பு &amp; மீட்பு</button></li>
+          <li class="nav-item"><button class="nav-link fw-semibold" data-bs-toggle="tab" data-bs-target="#tabAccounts" type="button">நிர்வாக கணக்குகள்</button></li>
         </ul>
 
         <div class="tab-content">
           <!-- Tab 1: Website & Language Settings -->
           <div class="tab-pane fade show active" id="tabSite">
-            <form class="admin-table-card p-4" id="settingsForm">
+            <form class="admin-table-card p-3 p-md-4" id="settingsForm">
               <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-                <h5 class="fw-bold mb-0">Festival Branding (Bilingual)</h5>
+                <h5 class="fw-bold mb-0">விழா விவரங்கள் (தமிழ் &amp; English)</h5>
                 <div class="d-flex flex-wrap gap-2">
                   <button type="button" class="btn btn-sm btn-outline-secondary" data-translate-pair="setFestNameEn,setFestNameTa">
-                    <i class="bi bi-translate me-1"></i>Name EN ⇄ தமிழ்
+                    <i class="bi bi-translate me-1"></i>பெயர் தமிழ் ⇄ EN
                   </button>
                   <button type="button" class="btn btn-sm btn-outline-secondary" data-translate-pair="setSubEn,setSubTa">
-                    <i class="bi bi-translate me-1"></i>Subtitle EN ⇄ தமிழ்
+                    <i class="bi bi-translate me-1"></i>துணைத் தலைப்பு தமிழ் ⇄ EN
                   </button>
                   <button type="button" class="btn btn-sm btn-outline-secondary" data-translate-pair="setInvEn,setInvTa">
-                    <i class="bi bi-translate me-1"></i>Invitation EN ⇄ தமிழ்
+                    <i class="bi bi-translate me-1"></i>அழைப்பிதழ் தமிழ் ⇄ EN
                   </button>
                 </div>
               </div>
               <div class="row g-3 mb-4">
                 <div class="col-md-6">
+                  <label class="form-label fw-semibold">விழா பெயர் (தமிழ்)</label>
+                  <input type="text" class="form-control" id="setFestNameTa">
+                </div>
+                <div class="col-md-6">
                   <label class="form-label fw-semibold">Festival Name (English)</label>
                   <input type="text" class="form-control" id="setFestNameEn">
                 </div>
                 <div class="col-md-6">
-                  <label class="form-label fw-semibold">Festival Name (Tamil / தமிழ்)</label>
-                  <input type="text" class="form-control" id="setFestNameTa">
+                  <label class="form-label fw-semibold">துணைத் தலைப்பு (தமிழ்)</label>
+                  <input type="text" class="form-control" id="setSubTa">
                 </div>
                 <div class="col-md-6">
                   <label class="form-label fw-semibold">Subtitle (English)</label>
                   <input type="text" class="form-control" id="setSubEn">
                 </div>
-                <div class="col-md-6">
-                  <label class="form-label fw-semibold">Subtitle (Tamil / தமிழ்)</label>
-                  <input type="text" class="form-control" id="setSubTa">
+                <div class="col-md-5">
+                  <label class="form-label fw-semibold">அமைப்பாளர் (தமிழ்)</label>
+                  <input type="text" class="form-control" id="setOrgTa">
                 </div>
                 <div class="col-md-5">
                   <label class="form-label fw-semibold">Organizer Name (EN)</label>
                   <input type="text" class="form-control" id="setOrgEn">
                 </div>
-                <div class="col-md-5">
-                  <label class="form-label fw-semibold">Venue (EN)</label>
-                  <input type="text" class="form-control" id="setVenueEn">
-                </div>
                 <div class="col-md-2">
-                  <label class="form-label fw-semibold">Year</label>
+                  <label class="form-label fw-semibold">ஆண்டு / Year</label>
                   <input type="text" class="form-control" id="setYear">
                 </div>
                 <div class="col-md-6">
-                  <label class="form-label fw-semibold">Temple Invitation / Announcement (Tamil / தமிழ்)</label>
+                  <label class="form-label fw-semibold">இடம் (தமிழ்)</label>
+                  <input type="text" class="form-control" id="setVenueTa">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label fw-semibold">Venue (EN)</label>
+                  <input type="text" class="form-control" id="setVenueEn">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label fw-semibold">கோயில் அழைப்பிதழ் / அறிவிப்பு (தமிழ்)</label>
                   <textarea class="form-control" id="setInvTa" rows="3"></textarea>
                 </div>
                 <div class="col-md-6">
@@ -82,13 +90,13 @@
                 </div>
               </div>
 
-              <h5 class="fw-bold mb-3">Language Settings</h5>
+              <h5 class="fw-bold mb-3">மொழி அமைப்புகள் (Language Settings)</h5>
               <div class="row g-3 mb-4">
                 <div class="col-md-4">
-                  <label class="form-label fw-semibold">Default Language</label>
+                  <label class="form-label fw-semibold">இயல்புநிலை மொழி (Default Language)</label>
                   <select class="form-select" id="setDefaultLang">
-                    <option value="en">English</option>
                     <option value="ta">தமிழ் (Tamil)</option>
+                    <option value="en">English</option>
                   </select>
                 </div>
                 <div class="col-md-4 d-flex align-items-end pb-2">
@@ -206,19 +214,19 @@
 
               <div class="row g-3 mb-4">
                 <div class="col-md-6">
-                  <label class="form-label fw-semibold" for="appFontFamily">Font Family (English &amp; தமிழ்)</label>
+                  <label class="form-label fw-semibold" for="appFontFamily">எழுத்துரு (தமிழ் &amp; English Font Family)</label>
                   <select class="form-select" id="appFontFamily">
-                    <option value="modern-tamil">Modern Clean (Plus Jakarta Sans + Noto Sans Tamil)</option>
-                    <option value="classic-serif">Traditional Editorial (Playfair Display + Noto Serif Tamil)</option>
-                    <option value="clean-rounded">Mobile Rounded (Nunito + Mukta Malar)</option>
+                    <option value="clean-rounded">மொபைல் வட்ட எழுத்துரு (Mukta Malar + Noto Sans Tamil + Nunito)</option>
+                    <option value="modern-tamil">நவீன தமிழ் எழுத்துரு (Noto Sans Tamil + Plus Jakarta Sans)</option>
+                    <option value="classic-serif">பாரம்பரிய தமிழ் செரிஃப் (Noto Serif Tamil + Playfair Display)</option>
                   </select>
                 </div>
                 <div class="col-md-6">
-                  <label class="form-label fw-semibold" for="appFontSize">Base Font Size</label>
+                  <label class="form-label fw-semibold" for="appFontSize">அடிப்படை எழுத்து அளவு (Base Font Size)</label>
                   <select class="form-select" id="appFontSize">
-                    <option value="compact">Compact (15px)</option>
-                    <option value="medium">Medium — Mobile Recommended (16px)</option>
-                    <option value="large">Large — Easy Reading (18px)</option>
+                    <option value="compact">சிறியது / Compact (14.5px Mobile / 15px Desktop)</option>
+                    <option value="medium">நடுத்தரம் / Medium — பரிந்துரைக்கப்படுவது (15.5px / 16px)</option>
+                    <option value="large">பெரியது / Large — எளிதாகப் படிக்க (17px / 18px)</option>
                   </select>
                 </div>
               </div>
