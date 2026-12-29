@@ -71,70 +71,48 @@
     document.getElementById('statUpcomingGames').textContent = stats.upcomingGames + stats.inProgressGames;
     document.getElementById('statTotalWinners').textContent = stats.totalWinners;
 
-    // Categories Grid grouped into Male (6 stages) & Female (5 stages)
+    // Categories Grid: 4 categories (சிறுவர், சிறுமியர், இளைஞர்கள், பெண்கள்)
     const enabledCategories = data.categories.filter((c) => c.enabled !== false);
     const catMount = document.getElementById('homeCategoriesGrid');
     if (enabledCategories.length === 0) {
       catMount.innerHTML = `<div class="col-12"><div class="alert alert-light border">No categories configured yet.</div></div>`;
     } else {
-      const groups = [
-        { key: 'male', label: t('gender_male'), icon: 'bi-gender-male', badgeCls: 'text-bg-primary bg-opacity-10 text-primary border-primary-subtle' },
-        { key: 'female', label: t('gender_female'), icon: 'bi-gender-female', badgeCls: 'text-bg-danger bg-opacity-10 text-danger border-danger-subtle' }
-      ];
-      catMount.innerHTML = groups
-        .map((grp) => {
-          const stages = enabledCategories.filter((c) => (c.group || 'male') === grp.key);
-          const stageButtons = stages
-            .map((cat) => {
-              const count = data.games.filter(
-                (g) => g.enabled !== false && getGameCategoryIds(g).includes(cat.id)
-              ).length;
-              return `
-                <a href="${resolveUrl(`games.html?gender=${grp.key}&category=${encodeURIComponent(cat.id)}`)}" class="category-pill-btn text-decoration-none d-inline-flex align-items-center gap-2">
-                  <span>${escapeHtml(pickBi(cat.name))}</span>
-                  <span class="badge rounded-pill text-bg-light border">${count}</span>
-                </a>`;
-            })
-            .join('');
-          const totalGroupGames = data.games.filter((g) => g.enabled !== false && lookups.getGameGender(g) === grp.key).length;
+      const iconCycle = ['stat-icon-orange', 'stat-icon-green', 'stat-icon-gold', 'stat-icon-brown'];
+      catMount.innerHTML = enabledCategories
+        .map((cat, idx) => {
+          const count = data.games.filter(
+            (g) => g.enabled !== false && getGameCategoryIds(g).includes(cat.id)
+          ).length;
+          const icon = cat.group === 'female' ? 'bi-gender-female' : 'bi-gender-male';
 
           return `
-            <div class="col-lg-6">
-              <div class="festival-card h-100 p-4">
-                <div class="d-flex justify-content-between align-items-center mb-3">
-                  <a href="${resolveUrl(`games.html?gender=${grp.key}`)}" class="text-decoration-none d-flex align-items-center gap-2 text-dark">
-                    <span class="stat-icon ${grp.key === 'male' ? 'stat-icon-orange' : 'stat-icon-green'}" style="width:42px;height:42px;font-size:1.15rem;">
-                      <i class="bi ${grp.icon}"></i>
-                    </span>
-                    <div>
-                      <h5 class="fw-bold mb-0">${escapeHtml(grp.label)}</h5>
-                      <small class="text-muted">${stages.length} ${escapeHtml(t('stages_label'))} • ${totalGroupGames} ${escapeHtml(t('nav_games'))}</small>
-                    </div>
-                  </a>
-                  <a href="${resolveUrl(`games.html?gender=${grp.key}`)}" class="btn btn-sm btn-pongal-outline">
-                    ${escapeHtml(t('view_all_games'))} <i class="bi bi-arrow-right ms-1"></i>
-                  </a>
+            <div class="col-6 col-lg-3">
+              <a href="${resolveUrl(`games.html?category=${encodeURIComponent(cat.id)}`)}" class="text-decoration-none text-dark d-block h-100">
+                <div class="festival-card h-100 p-3 p-md-4 d-flex flex-column justify-content-between">
+                  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                    <span class="stat-icon ${iconCycle[idx % iconCycle.length]}"><i class="bi ${icon}"></i></span>
+                    <span class="badge rounded-pill text-bg-light border text-wrap text-start" style="font-size:0.74rem; max-width:100%;">${count} ${escapeHtml(t('nav_games'))}</span>
+                  </div>
+                  <div style="min-width:0;">
+                    <h5 class="fw-bold mb-1">${renderBiHtml(cat.name, showSec)}</h5>
+                    <div class="small text-warning-emphasis fw-semibold">${escapeHtml(t('view_all_games'))} <i class="bi bi-arrow-right ms-1"></i></div>
+                  </div>
                 </div>
-                <div class="d-flex flex-wrap gap-2">${stageButtons}</div>
-              </div>
+              </a>
             </div>
           `;
         })
         .join('');
     }
 
-    // Featured Games (3 Male + 3 Female enabled games)
-    const maleFeat = data.games.filter((g) => g.enabled !== false && lookups.getGameGender(g) === 'male').slice(0, 3);
-    const femaleFeat = data.games.filter((g) => g.enabled !== false && lookups.getGameGender(g) === 'female').slice(0, 3);
-    const enabledGames = [...maleFeat, ...femaleFeat];
+    // Featured Games (up to 6 enabled games across categories)
+    const enabledGames = data.games.filter((g) => g.enabled !== false).slice(0, 6);
     const gamesMount = document.getElementById('homeFeaturedGamesGrid');
     if (enabledGames.length === 0) {
       gamesMount.innerHTML = `<div class="col-12"><div class="alert alert-light border">${escapeHtml(t('no_games_found'))}</div></div>`;
     } else {
       gamesMount.innerHTML = enabledGames
         .map((game) => {
-          const gender = lookups.getGameGender(game);
-          const genderLabel = gender === 'female' ? t('gender_female') : t('gender_male');
           const stages = lookups.getGameCategories(game);
           const resList = lookups.getResultsByGame(game.id);
           const effStatus = computeEffectiveGameStatus(game, resList);
@@ -148,10 +126,7 @@
                 <div class="festival-card-top-accent"></div>
                 <div class="p-4 flex-grow-1 d-flex flex-column">
                   <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
-                    <div class="d-flex flex-wrap gap-1">
-                      <span class="badge ${gender === 'female' ? 'text-bg-danger' : 'text-bg-primary'} bg-opacity-75">${escapeHtml(genderLabel)}</span>
-                      <span class="type-badge"><i class="bi ${typeIcon} me-1"></i>${escapeHtml(typeLabel)}</span>
-                    </div>
+                    <span class="type-badge"><i class="bi ${typeIcon} me-1"></i>${escapeHtml(typeLabel)}</span>
                     ${renderStatusBadge(effStatus)}
                   </div>
                   <h5 class="fw-bold mb-2">${renderBiHtml(game.name, showSec)}</h5>

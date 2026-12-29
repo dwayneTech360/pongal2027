@@ -1,0 +1,202 @@
+{
+  "categories": [
+    {
+      "id": "male_kg",
+      "group": "male",
+      "groupName": {
+        "en": "Male",
+        "ta": "ஆண்கள்"
+      },
+      "name": {
+        "en": "KG",
+        "ta": "KG"
+      },
+      "description": {
+        "en": "Male - KG",
+        "ta": "ஆண்கள் - KG"
+      },
+      "enabled": true,
+      "displayOrder": 1
+    },
+    {
+      "id": "male_1_3",
+      "group": "male",
+      "groupName": {
+        "en": "Male",
+        "ta": "ஆண்கள்"
+      },
+      "name": {
+        "en": "1 - 3",
+        "ta": "1 - 3"
+      },
+      "description": {
+        "en": "Male - 1 to 3",
+        "ta": "ஆண்கள் - 1 - 3"
+      },
+      "enabled": true,
+      "displayOrder": 2
+    },
+    {
+      "id": "male_4_6",
+      "group": "male",
+      "groupName": {
+        "en": "Male",
+        "ta": "ஆண்கள்"
+      },
+      "name": {
+        "en": "4 - 6",
+        "ta": "4 - 6"
+      },
+      "description": {
+        "en": "Male - 4 to 6",
+        "ta": "ஆண்கள் - 4 - 6"
+      },
+      "enabled": true,
+      "displayOrder": 3
+    },
+    {
+      "id": "male_7_9",
+      "group": "male",
+      "groupName": {
+        "en": "Male",
+        "ta": "ஆண்கள்"
+      },
+      "name": {
+        "en": "7 - 9",
+        "ta": "7 - 9"
+      },
+      "description": {
+        "en": "Male - 7 to 9",
+        "ta": "ஆண்கள் - 7 - 9"
+      },
+      "enabled": true,
+      "displayOrder": 4
+    },
+    {
+      "id": "male_10_12",
+      "group": "male",
+      "groupName": {
+        "en": "Male",
+        "ta": "ஆண்கள்"
+      },
+      "name": {
+        "en": "10 - 12",
+        "ta": "10 - 12"
+      },
+      "description": {
+        "en": "Male - 10 to 12",
+        "ta": "ஆண்கள் - 10 - 12"
+      },
+      "enabled": true,
+      "displayOrder": 5
+    },
+    {
+      "id": "male_youth",
+      "group": "male",
+      "groupName": {
+        "en": "Male",
+        "ta": "ஆண்கள்"
+      },
+      "name": {
+        "en": "Youth",
+        "ta": "இளைஞர்"
+      },
+      "description": {
+        "en": "Male - Youth",
+        "ta": "ஆண்கள் - இளைஞர்"
+      },
+      "enabled": true,
+      "displayOrder": 6
+    },
+    {
+      "id": "female_kg",
+      "group": "female",
+      "groupName": {
+        "en": "Female",
+        "ta": "பெண்கள்"
+      },
+      "name": {
+        "en": "KG",
+        "ta": "KG"
+      },
+      "description": {
+        "en": "Female - KG",
+        "ta": "பெண்கள் - KG"
+      },
+      "enabled": true,
+      "displayOrder": 7
+    },
+    {
+      "id": "female_1_3",
+      "group": "female",
+      "groupName": {
+        "en": "Female",
+        "ta": "பெண்கள்"
+      },
+      "name": {
+        "en": "1 - 3",
+        "ta": "1 - 3"
+      },
+      "description": {
+        "en": "Female - 1 to 3",
+        "ta": "பெண்கள் - 1 - 3"
+      },
+      "enabled": true,
+      "displayOrder": 8
+    },
+    {
+      "id": "female_4_6",
+      "group": "female",
+      "groupName": {
+        "en": "Female",
+        "ta": "பெண்கள்"
+      },
+      "name": {
+        "en": "4 - 6",
+        "ta": "4 - 6"
+      },
+      "description": {
+        "en": "Female - 4 to 6",
+        "ta": "பெண்கள் - 4 - 6"
+      },
+      "enabled": true,
+      "displayOrder": 9
+    },
+    {
+      "id": "female_7_12",
+      "group": "female",
+      "groupName": {
+        "en": "Female",
+        "ta": "பெண்கள்"
+      },
+      "name": {
+        "en": "7 - 12",
+        "ta": "7 - 12"
+      },
+      "description": {
+        "en": "Female - 7 to 12",
+        "ta": "பெண்கள் - 7 - 12"
+      },
+      "enabled": true,
+      "displayOrder": 10
+    },
+    {
+      "id": "female_all",
+      "group": "female",
+      "groupName": {
+        "en": "Female",
+        "ta": "பெண்கள்"
+      },
+      "name": {
+        "en": "All Ages",
+        "ta": "அனைத்து பருவத்தினர்"
+      },
+      "description": {
+        "en": "Female - All Ages",
+        "ta": "பெண்கள் - அனைத்து பருவத்தினர்"
+      },
+      "enabled": true,
+      "displayOrder": 11
+    }
+  ]
+}

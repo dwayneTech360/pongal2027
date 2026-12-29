@@ -57,6 +57,11 @@
           "title": { "ta": "தீபாராதனை", "en": "Noon Deeparadhana" }
         },
         {
+          "id": "ev_d1_6b",
+          "time": { "ta": "மதியம் 02.00 மணி", "en": "02:00 PM" },
+          "title": { "ta": "சிறுவர், சிறுமியர்களுக்கான விளையாட்டு போட்டிகள்", "en": "Sports & Games for Boys and Girls" }
+        },
+        {
           "id": "ev_d1_7",
           "time": { "ta": "மாலை 04.00 மணி", "en": "04:00 PM" },
           "title": { "ta": "சிறுவர்களுக்கான கபடிப் போட்டி", "en": "Juniors Kabaddi Tournament" }
@@ -93,11 +98,6 @@
           "id": "ev_d2_1",
           "time": { "ta": "காலை 06.00 மணி", "en": "06:00 AM" },
           "title": { "ta": "மாபெரும் கோலப்போட்டி", "en": "Grand Kolam Competition" }
-        },
-        {
-          "id": "ev_d2_2",
-          "time": { "ta": "காலை 08.00 மணி", "en": "08:00 AM" },
-          "title": { "ta": "சிறுவர், சிறுமியர்களுக்கான விளையாட்டு போட்டிகள்", "en": "Sports & Games for Boys and Girls" }
         },
         {
           "id": "ev_d2_3",

@@ -12,10 +12,9 @@
         "en": "50m Running (Male)",
         "ta": "50 மீ ஓட்டம் (ஆண்கள்)"
       },
-      "categoryId": "male_kg",
+      "categoryId": "cat_boys",
       "categoryIds": [
-        "male_kg",
-        "male_1_3"
+        "cat_boys"
       ],
       "gameType": "individual",
       "status": "upcoming",
@@ -54,10 +53,9 @@
         "en": "100m Running (Male)",
         "ta": "100 மீ ஓட்டம் (ஆண்கள்)"
       },
-      "categoryId": "male_4_6",
+      "categoryId": "cat_boys",
       "categoryIds": [
-        "male_4_6",
-        "male_7_9"
+        "cat_boys"
       ],
       "gameType": "individual",
       "status": "upcoming",
@@ -96,10 +94,10 @@
         "en": "200m Running (Male)",
         "ta": "200 மீ ஓட்டம் (ஆண்கள்)"
       },
-      "categoryId": "male_10_12",
+      "categoryId": "cat_boys",
       "categoryIds": [
-        "male_10_12",
-        "male_youth"
+        "cat_boys",
+        "cat_youth"
       ],
       "gameType": "individual",
       "status": "upcoming",
@@ -138,9 +136,9 @@
         "en": "1000m Running (Male)",
         "ta": "1000 மீ ஓட்டம் (ஆண்கள்)"
       },
-      "categoryId": "male_10_12",
+      "categoryId": "cat_boys",
       "categoryIds": [
-        "male_10_12"
+        "cat_boys"
       ],
       "gameType": "individual",
       "status": "upcoming",
@@ -179,9 +177,9 @@
         "en": "1500m Running (Male)",
         "ta": "1500 மீ ஓட்டம் (ஆண்கள்)"
       },
-      "categoryId": "male_youth",
+      "categoryId": "cat_youth",
       "categoryIds": [
-        "male_youth"
+        "cat_youth"
       ],
       "gameType": "individual",
       "status": "upcoming",
@@ -220,11 +218,9 @@
         "en": "Backward Running (Male)",
         "ta": "பின்னோக்கி ஓடுதல் (ஆண்கள்)"
       },
-      "categoryId": "male_kg",
+      "categoryId": "cat_boys",
       "categoryIds": [
-        "male_kg",
-        "male_1_3",
-        "male_4_6"
+        "cat_boys"
       ],
       "gameType": "individual",
       "status": "upcoming",
@@ -263,11 +259,9 @@
         "en": "Zig-Zag Running (Male)",
         "ta": "வளைந்து நெளிந்து ஓடுதல் (ஆண்கள்)"
       },
-      "categoryId": "male_kg",
+      "categoryId": "cat_boys",
       "categoryIds": [
-        "male_kg",
-        "male_1_3",
-        "male_4_6"
+        "cat_boys"
       ],
       "gameType": "individual",
       "status": "upcoming",
@@ -345,12 +339,10 @@
         "en": "Sack Race (Male)",
         "ta": "சாக்கு ஓட்டம் (ஆண்கள்)"
       },
-      "categoryId": "male_4_6",
+      "categoryId": "cat_boys",
       "categoryIds": [
-        "male_4_6",
-        "male_7_9",
-        "male_10_12",
-        "male_youth"
+        "cat_boys",
+        "cat_youth"
       ],
       "gameType": "individual",
       "status": "upcoming",
@@ -389,12 +381,10 @@
         "en": "Three-Legged Race (Male)",
         "ta": "மூன்று கால் ஓட்டம் (ஆண்கள்)"
       },
-      "categoryId": "male_4_6",
+      "categoryId": "cat_boys",
       "categoryIds": [
-        "male_4_6",
-        "male_7_9",
-        "male_10_12",
-        "male_youth"
+        "cat_boys",
+        "cat_youth"
       ],
       "gameType": "individual",
       "status": "upcoming",
@@ -433,12 +423,10 @@
         "en": "Tail Pulling (Male)",
         "ta": "வால் பிடுங்குதல் (ஆண்கள்)"
       },
-      "categoryId": "male_4_6",
+      "categoryId": "cat_boys",
       "categoryIds": [
-        "male_4_6",
-        "male_7_9",
-        "male_10_12",
-        "male_youth"
+        "cat_boys",
+        "cat_youth"
       ],
       "gameType": "individual",
       "status": "upcoming",
@@ -477,14 +465,10 @@
         "en": "Kulam Karai (Pond & Bank) (Male)",
         "ta": "குளம் கரை (ஆண்கள்)"
       },
-      "categoryId": "male_kg",
+      "categoryId": "cat_boys",
       "categoryIds": [
-        "male_kg",
-        "male_1_3",
-        "male_4_6",
-        "male_7_9",
-        "male_10_12",
-        "male_youth"
+        "cat_boys",
+        "cat_youth"
       ],
       "gameType": "individual",
       "status": "upcoming",
@@ -523,13 +507,9 @@
         "en": "Balloon Blowing & Bursting (Male)",
         "ta": "பலூன் ஊதி உடைத்தல் (ஆண்கள்)"
       },
-      "categoryId": "male_kg",
+      "categoryId": "cat_boys",
       "categoryIds": [
-        "male_kg",
-        "male_1_3",
-        "male_4_6",
-        "male_7_9",
-        "male_10_12"
+        "cat_boys"
       ],
       "gameType": "individual",
       "status": "upcoming",
@@ -568,12 +548,10 @@
         "en": "Skipping (Rope Jump) (Male)",
         "ta": "கயிற்றாட்டம் (ஆண்கள்)"
       },
-      "categoryId": "male_4_6",
+      "categoryId": "cat_boys",
       "categoryIds": [
-        "male_4_6",
-        "male_7_9",
-        "male_10_12",
-        "male_youth"
+        "cat_boys",
+        "cat_youth"
       ],
       "gameType": "individual",
       "status": "upcoming",
@@ -612,10 +590,10 @@
         "en": "Musical Ball (Male)",
         "ta": "இசை பந்து (ஆண்கள்)"
       },
-      "categoryId": "male_10_12",
+      "categoryId": "cat_boys",
       "categoryIds": [
-        "male_10_12",
-        "male_youth"
+        "cat_boys",
+        "cat_youth"
       ],
       "gameType": "individual",
       "status": "upcoming",
@@ -654,10 +632,10 @@
         "en": "Crossing the River (Male)",
         "ta": "ஆற்றைக் கடர்தல் (ஆண்கள்)"
       },
-      "categoryId": "male_10_12",
+      "categoryId": "cat_boys",
       "categoryIds": [
-        "male_10_12",
-        "male_youth"
+        "cat_boys",
+        "cat_youth"
       ],
       "gameType": "individual",
       "status": "upcoming",
@@ -696,10 +674,10 @@
         "en": "Naadu Pidithal (Male)",
         "ta": "நாடு பிடித்தல் (ஆண்கள்)"
       },
-      "categoryId": "male_10_12",
+      "categoryId": "cat_boys",
       "categoryIds": [
-        "male_10_12",
-        "male_youth"
+        "cat_boys",
+        "cat_youth"
       ],
       "gameType": "individual",
       "status": "upcoming",
@@ -738,9 +716,9 @@
         "en": "Ural / Ilavatta Kal Lifting (Male)",
         "ta": "உரல் / இளவட்ட கல் தூக்குதல் (ஆண்கள்)"
       },
-      "categoryId": "male_youth",
+      "categoryId": "cat_youth",
       "categoryIds": [
-        "male_youth"
+        "cat_youth"
       ],
       "gameType": "individual",
       "status": "upcoming",
@@ -779,10 +757,10 @@
         "en": "Shot Put (Male)",
         "ta": "குண்டு எறிதல் (ஆண்கள்)"
       },
-      "categoryId": "male_10_12",
+      "categoryId": "cat_boys",
       "categoryIds": [
-        "male_10_12",
-        "male_youth"
+        "cat_boys",
+        "cat_youth"
       ],
       "gameType": "individual",
       "status": "upcoming",
@@ -860,10 +838,10 @@
         "en": "Long Jump (Male)",
         "ta": "நீளம் தாண்டுதல் (ஆண்கள்)"
       },
-      "categoryId": "male_10_12",
+      "categoryId": "cat_boys",
       "categoryIds": [
-        "male_10_12",
-        "male_youth"
+        "cat_boys",
+        "cat_youth"
       ],
       "gameType": "individual",
       "status": "upcoming",
@@ -902,10 +880,10 @@
         "en": "Triple Jump (Male)",
         "ta": "மும்முறை தாண்டுதல் (ஆண்கள்)"
       },
-      "categoryId": "male_10_12",
+      "categoryId": "cat_boys",
       "categoryIds": [
-        "male_10_12",
-        "male_youth"
+        "cat_boys",
+        "cat_youth"
       ],
       "gameType": "individual",
       "status": "upcoming",
@@ -944,10 +922,10 @@
         "en": "Single Bar Hanging (Male)",
         "ta": "Single Barல் தொங்குதல் (ஆண்கள்)"
       },
-      "categoryId": "male_10_12",
+      "categoryId": "cat_boys",
       "categoryIds": [
-        "male_10_12",
-        "male_youth"
+        "cat_boys",
+        "cat_youth"
       ],
       "gameType": "individual",
       "status": "upcoming",
@@ -986,9 +964,9 @@
         "en": "Single Bar Pull Ups (Male)",
         "ta": "Single Bar Pull Ups (ஆண்கள்)"
       },
-      "categoryId": "male_youth",
+      "categoryId": "cat_youth",
       "categoryIds": [
-        "male_youth"
+        "cat_youth"
       ],
       "gameType": "individual",
       "status": "upcoming",
@@ -1027,9 +1005,9 @@
         "en": "Double Bar Pull Ups (Male)",
         "ta": "Double Bar Pull Ups (ஆண்கள்)"
       },
-      "categoryId": "male_youth",
+      "categoryId": "cat_youth",
       "categoryIds": [
-        "male_youth"
+        "cat_youth"
       ],
       "gameType": "individual",
       "status": "upcoming",
@@ -1068,9 +1046,9 @@
         "en": "Double Bar Marching (Male)",
         "ta": "Double Bar Marching (ஆண்கள்)"
       },
-      "categoryId": "male_youth",
+      "categoryId": "cat_youth",
       "categoryIds": [
-        "male_youth"
+        "cat_youth"
       ],
       "gameType": "individual",
       "status": "upcoming",
@@ -1109,11 +1087,10 @@
         "en": "Brick Lifting (Male)",
         "ta": "செங்கல் தூக்குதல் (ஆண்கள்)"
       },
-      "categoryId": "male_7_9",
+      "categoryId": "cat_boys",
       "categoryIds": [
-        "male_7_9",
-        "male_10_12",
-        "male_youth"
+        "cat_boys",
+        "cat_youth"
       ],
       "gameType": "individual",
       "status": "upcoming",
@@ -1152,10 +1129,9 @@
         "en": "Cycle Slow Race (Male)",
         "ta": "Cycle Slow Race (ஆண்கள்)"
       },
-      "categoryId": "male_7_9",
+      "categoryId": "cat_boys",
       "categoryIds": [
-        "male_7_9",
-        "male_10_12"
+        "cat_boys"
       ],
       "gameType": "individual",
       "status": "upcoming",
@@ -1194,9 +1170,9 @@
         "en": "Bike Slow Race (Male)",
         "ta": "Bike Slow Race (ஆண்கள்)"
       },
-      "categoryId": "male_youth",
+      "categoryId": "cat_youth",
       "categoryIds": [
-        "male_youth"
+        "cat_youth"
       ],
       "gameType": "individual",
       "status": "upcoming",
@@ -1235,10 +1211,10 @@
         "en": "Relay Race (4 Members) (Male)",
         "ta": "தொடர் ஓட்டம் (ஆண்கள்)"
       },
-      "categoryId": "male_10_12",
+      "categoryId": "cat_boys",
       "categoryIds": [
-        "male_10_12",
-        "male_youth"
+        "cat_boys",
+        "cat_youth"
       ],
       "gameType": "team",
       "status": "upcoming",
@@ -1269,11 +1245,10 @@
         "en": "Murukku Biting (Male)",
         "ta": "முறுக்கு கடித்தல் (ஆண்கள்)"
       },
-      "categoryId": "male_7_9",
+      "categoryId": "cat_boys",
       "categoryIds": [
-        "male_7_9",
-        "male_10_12",
-        "male_youth"
+        "cat_boys",
+        "cat_youth"
       ],
       "gameType": "individual",
       "status": "upcoming",
@@ -1312,11 +1287,9 @@
         "en": "Biscuit Biting (Male)",
         "ta": "பிஸ்கட் கடித்தல் (ஆண்கள்)"
       },
-      "categoryId": "male_kg",
+      "categoryId": "cat_boys",
       "categoryIds": [
-        "male_kg",
-        "male_1_3",
-        "male_4_6"
+        "cat_boys"
       ],
       "gameType": "individual",
       "status": "upcoming",
@@ -1355,9 +1328,9 @@
         "en": "Monkey Race (Male)",
         "ta": "Monkey Race (ஆண்கள்)"
       },
-      "categoryId": "male_youth",
+      "categoryId": "cat_youth",
       "categoryIds": [
-        "male_youth"
+        "cat_youth"
       ],
       "gameType": "individual",
       "status": "upcoming",
@@ -1396,9 +1369,9 @@
         "en": "Greasy Pole Climbing (Male)",
         "ta": "சருக்கு மரம் ஏறுதல் (ஆண்கள்)"
       },
-      "categoryId": "male_10_12",
+      "categoryId": "cat_boys",
       "categoryIds": [
-        "male_10_12"
+        "cat_boys"
       ],
       "gameType": "individual",
       "status": "upcoming",
@@ -1428,9 +1401,9 @@
         "en": "Treasure Hunt (Male)",
         "ta": "புதையல் தேடுதல் (ஆண்கள்)"
       },
-      "categoryId": "male_10_12",
+      "categoryId": "cat_boys",
       "categoryIds": [
-        "male_10_12"
+        "cat_boys"
       ],
       "gameType": "individual",
       "status": "upcoming",
@@ -1469,9 +1442,9 @@
         "en": "Rope Climbing (Male)",
         "ta": "வடம் ஏறுதல் (ஆண்கள்)"
       },
-      "categoryId": "male_youth",
+      "categoryId": "cat_youth",
       "categoryIds": [
-        "male_youth"
+        "cat_youth"
       ],
       "gameType": "individual",
       "status": "upcoming",
@@ -1510,10 +1483,10 @@
         "en": "Cycle Egg Breaking (Male)",
         "ta": "Cycle முட்டை உடைத்தல் (ஆண்கள்)"
       },
-      "categoryId": "male_10_12",
+      "categoryId": "cat_boys",
       "categoryIds": [
-        "male_10_12",
-        "male_youth"
+        "cat_boys",
+        "cat_youth"
       ],
       "gameType": "individual",
       "status": "upcoming",
@@ -1552,9 +1525,9 @@
         "en": "Carry Your Friend Race (Male)",
         "ta": "நண்பனை தூக்கி ஓடுதல் (ஆண்கள்)"
       },
-      "categoryId": "male_youth",
+      "categoryId": "cat_youth",
       "categoryIds": [
-        "male_youth"
+        "cat_youth"
       ],
       "gameType": "individual",
       "status": "upcoming",
@@ -1593,11 +1566,9 @@
         "en": "Ring Race (Male)",
         "ta": "Ring Race (ஆண்கள்)"
       },
-      "categoryId": "male_kg",
+      "categoryId": "cat_boys",
       "categoryIds": [
-        "male_kg",
-        "male_1_3",
-        "male_4_6"
+        "cat_boys"
       ],
       "gameType": "individual",
       "status": "upcoming",
@@ -1636,12 +1607,9 @@
         "en": "Filling Water in Bottle (Male)",
         "ta": "குப்பியில் நீர் நிறைத்தல் (ஆண்கள்)"
       },
-      "categoryId": "male_kg",
+      "categoryId": "cat_boys",
       "categoryIds": [
-        "male_kg",
-        "male_1_3",
-        "male_4_6",
-        "male_7_9"
+        "cat_boys"
       ],
       "gameType": "individual",
       "status": "upcoming",
@@ -1680,11 +1648,9 @@
         "en": "Jumping Race (Male)",
         "ta": "துள்ளி ஓடுதல் (Jumping Race) (ஆண்கள்)"
       },
-      "categoryId": "male_kg",
+      "categoryId": "cat_boys",
       "categoryIds": [
-        "male_kg",
-        "male_1_3",
-        "male_4_6"
+        "cat_boys"
       ],
       "gameType": "individual",
       "status": "upcoming",
@@ -1723,14 +1689,10 @@
         "en": "Balloon Walking (Male)",
         "ta": "Balloon Walking (ஆண்கள்)"
       },
-      "categoryId": "male_kg",
+      "categoryId": "cat_boys",
       "categoryIds": [
-        "male_kg",
-        "male_1_3",
-        "male_4_6",
-        "male_7_9",
-        "male_10_12",
-        "male_youth"
+        "cat_boys",
+        "cat_youth"
       ],
       "gameType": "individual",
       "status": "upcoming",
@@ -1769,13 +1731,9 @@
         "en": "Hopping Race (Nondi) (Male)",
         "ta": "நொண்டி ஓட்டம் (ஆண்கள்)"
       },
-      "categoryId": "male_kg",
+      "categoryId": "cat_boys",
       "categoryIds": [
-        "male_kg",
-        "male_1_3",
-        "male_4_6",
-        "male_7_9",
-        "male_10_12"
+        "cat_boys"
       ],
       "gameType": "individual",
       "status": "upcoming",
@@ -1814,10 +1772,10 @@
         "en": "Lighting the Candle (Male)",
         "ta": "மெழுவர்த்தி ஏற்றுதல் (ஆண்கள்)"
       },
-      "categoryId": "male_10_12",
+      "categoryId": "cat_boys",
       "categoryIds": [
-        "male_10_12",
-        "male_youth"
+        "cat_boys",
+        "cat_youth"
       ],
       "gameType": "individual",
       "status": "upcoming",
@@ -1856,10 +1814,10 @@
         "en": "Pencil in Bottle (Male)",
         "ta": "குப்பியில் Pencil போடுதல் (ஆண்கள்)"
       },
-      "categoryId": "male_10_12",
+      "categoryId": "cat_boys",
       "categoryIds": [
-        "male_10_12",
-        "male_youth"
+        "cat_boys",
+        "cat_youth"
       ],
       "gameType": "individual",
       "status": "upcoming",
@@ -1898,9 +1856,9 @@
         "en": "Kabaddi - Team Game (Male - Youth)",
         "ta": "கபடி - குழு போட்டி (ஆண்கள் - இளைஞர்)"
       },
-      "categoryId": "male_youth",
+      "categoryId": "cat_youth",
       "categoryIds": [
-        "male_youth"
+        "cat_youth"
       ],
       "gameType": "team",
       "status": "upcoming",
@@ -1939,9 +1897,9 @@
         "en": "Uriyadi (Pot Breaking) - Team Game (Male - Youth)",
         "ta": "உறியடி - குழு போட்டி (ஆண்கள் - இளைஞர்)"
       },
-      "categoryId": "male_youth",
+      "categoryId": "cat_youth",
       "categoryIds": [
-        "male_youth"
+        "cat_youth"
       ],
       "gameType": "team",
       "status": "upcoming",
@@ -1980,9 +1938,9 @@
         "en": "Tug of War - Team Game (Male - Youth)",
         "ta": "வடம் இழுத்தல் - குழு போட்டி (ஆண்கள் - இளைஞர்)"
       },
-      "categoryId": "male_youth",
+      "categoryId": "cat_youth",
       "categoryIds": [
-        "male_youth"
+        "cat_youth"
       ],
       "gameType": "team",
       "status": "upcoming",
@@ -2021,9 +1979,9 @@
         "en": "Kho-Kho - Team Game (Male - Youth)",
         "ta": "கோ கோ - குழு போட்டி (ஆண்கள் - இளைஞர்)"
       },
-      "categoryId": "male_youth",
+      "categoryId": "cat_youth",
       "categoryIds": [
-        "male_youth"
+        "cat_youth"
       ],
       "gameType": "team",
       "status": "upcoming",
@@ -2062,9 +2020,9 @@
         "en": "Volleyball - Team Game (Male - Youth)",
         "ta": "கை பந்து - குழு போட்டி (ஆண்கள் - இளைஞர்)"
       },
-      "categoryId": "male_youth",
+      "categoryId": "cat_youth",
       "categoryIds": [
-        "male_youth"
+        "cat_youth"
       ],
       "gameType": "team",
       "status": "upcoming",
@@ -2103,12 +2061,9 @@
         "en": "Running Race (Female)",
         "ta": "ஓட்டம் (பெண்கள்)"
       },
-      "categoryId": "female_kg",
+      "categoryId": "cat_girls",
       "categoryIds": [
-        "female_kg",
-        "female_1_3",
-        "female_4_6",
-        "female_7_12"
+        "cat_girls"
       ],
       "gameType": "individual",
       "status": "upcoming",
@@ -2147,12 +2102,9 @@
         "en": "Frog Race (Female)",
         "ta": "தவளை ஓட்டம் (பெண்கள்)"
       },
-      "categoryId": "female_kg",
+      "categoryId": "cat_girls",
       "categoryIds": [
-        "female_kg",
-        "female_1_3",
-        "female_4_6",
-        "female_7_12"
+        "cat_girls"
       ],
       "gameType": "individual",
       "status": "upcoming",
@@ -2191,13 +2143,10 @@
         "en": "Backward Running (Female)",
         "ta": "பின்னோக்கி ஓடுதல் (பெண்கள்)"
       },
-      "categoryId": "female_kg",
+      "categoryId": "cat_girls",
       "categoryIds": [
-        "female_kg",
-        "female_1_3",
-        "female_4_6",
-        "female_7_12",
-        "female_all"
+        "cat_girls",
+        "cat_women"
       ],
       "gameType": "individual",
       "status": "upcoming",
@@ -2236,13 +2185,10 @@
         "en": "Kulam Karai (Pond & Bank) (Female)",
         "ta": "குளம் கரை (பெண்கள்)"
       },
-      "categoryId": "female_kg",
+      "categoryId": "cat_girls",
       "categoryIds": [
-        "female_kg",
-        "female_1_3",
-        "female_4_6",
-        "female_7_12",
-        "female_all"
+        "cat_girls",
+        "cat_women"
       ],
       "gameType": "individual",
       "status": "upcoming",
@@ -2281,13 +2227,10 @@
         "en": "Musical Ball (Female)",
         "ta": "இசை பந்து (பெண்கள்)"
       },
-      "categoryId": "female_kg",
+      "categoryId": "cat_girls",
       "categoryIds": [
-        "female_kg",
-        "female_1_3",
-        "female_4_6",
-        "female_7_12",
-        "female_all"
+        "cat_girls",
+        "cat_women"
       ],
       "gameType": "individual",
       "status": "upcoming",
@@ -2326,13 +2269,10 @@
         "en": "Crossing the River (Female)",
         "ta": "ஆற்றைக் கடர்தல் (பெண்கள்)"
       },
-      "categoryId": "female_kg",
+      "categoryId": "cat_girls",
       "categoryIds": [
-        "female_kg",
-        "female_1_3",
-        "female_4_6",
-        "female_7_12",
-        "female_all"
+        "cat_girls",
+        "cat_women"
       ],
       "gameType": "individual",
       "status": "upcoming",
@@ -2371,10 +2311,10 @@
         "en": "Threading the Needle (Female)",
         "ta": "ஊசியில் நூல் கோர்த்தல் (பெண்கள்)"
       },
-      "categoryId": "female_7_12",
+      "categoryId": "cat_girls",
       "categoryIds": [
-        "female_7_12",
-        "female_all"
+        "cat_girls",
+        "cat_women"
       ],
       "gameType": "individual",
       "status": "upcoming",
@@ -2413,13 +2353,10 @@
         "en": "Musical Circle (Nagar Sutruthal) (Female)",
         "ta": "நகர் சுற்றுதல் (பெண்கள்)"
       },
-      "categoryId": "female_kg",
+      "categoryId": "cat_girls",
       "categoryIds": [
-        "female_kg",
-        "female_1_3",
-        "female_4_6",
-        "female_7_12",
-        "female_all"
+        "cat_girls",
+        "cat_women"
       ],
       "gameType": "individual",
       "status": "upcoming",
@@ -2458,13 +2395,10 @@
         "en": "Bar Hanging (Female)",
         "ta": "பார் தொங்குதல் (பெண்கள்)"
       },
-      "categoryId": "female_kg",
+      "categoryId": "cat_girls",
       "categoryIds": [
-        "female_kg",
-        "female_1_3",
-        "female_4_6",
-        "female_7_12",
-        "female_all"
+        "cat_girls",
+        "cat_women"
       ],
       "gameType": "individual",
       "status": "upcoming",
@@ -2503,13 +2437,10 @@
         "en": "Balloon Blowing & Bursting (Female)",
         "ta": "பலூன் ஊதி உடைத்தல் (பெண்கள்)"
       },
-      "categoryId": "female_kg",
+      "categoryId": "cat_girls",
       "categoryIds": [
-        "female_kg",
-        "female_1_3",
-        "female_4_6",
-        "female_7_12",
-        "female_all"
+        "cat_girls",
+        "cat_women"
       ],
       "gameType": "individual",
       "status": "upcoming",
@@ -2548,13 +2479,10 @@
         "en": "Lemon & Spoon (Female)",
         "ta": "லெமன் ஸ்பூன் (பெண்கள்)"
       },
-      "categoryId": "female_kg",
+      "categoryId": "cat_girls",
       "categoryIds": [
-        "female_kg",
-        "female_1_3",
-        "female_4_6",
-        "female_7_12",
-        "female_all"
+        "cat_girls",
+        "cat_women"
       ],
       "gameType": "individual",
       "status": "upcoming",
@@ -2593,10 +2521,10 @@
         "en": "Punnaikkai Picking (Female)",
         "ta": "புன்னைக்காய் பொறுக்குதல் (பெண்கள்)"
       },
-      "categoryId": "female_7_12",
+      "categoryId": "cat_girls",
       "categoryIds": [
-        "female_7_12",
-        "female_all"
+        "cat_girls",
+        "cat_women"
       ],
       "gameType": "individual",
       "status": "upcoming",
@@ -2635,9 +2563,9 @@
         "en": "Murukku Biting (Female)",
         "ta": "முறுக்கு கடித்தல் (பெண்கள்)"
       },
-      "categoryId": "female_7_12",
+      "categoryId": "cat_girls",
       "categoryIds": [
-        "female_7_12"
+        "cat_girls"
       ],
       "gameType": "individual",
       "status": "upcoming",
@@ -2676,10 +2604,10 @@
         "en": "Lighting the Candle (Female)",
         "ta": "மெழுவர்த்தி ஏற்றுதல் (பெண்கள்)"
       },
-      "categoryId": "female_7_12",
+      "categoryId": "cat_girls",
       "categoryIds": [
-        "female_7_12",
-        "female_all"
+        "cat_girls",
+        "cat_women"
       ],
       "gameType": "individual",
       "status": "upcoming",
@@ -2718,10 +2646,10 @@
         "en": "Skipping (Rope Jump) (Female)",
         "ta": "கயிற்றாட்டம் (பெண்கள்)"
       },
-      "categoryId": "female_7_12",
+      "categoryId": "cat_girls",
       "categoryIds": [
-        "female_7_12",
-        "female_all"
+        "cat_girls",
+        "cat_women"
       ],
       "gameType": "individual",
       "status": "upcoming",
@@ -2760,10 +2688,10 @@
         "en": "Shot Put (Female)",
         "ta": "குண்டு எறிதல் (பெண்கள்)"
       },
-      "categoryId": "female_7_12",
+      "categoryId": "cat_girls",
       "categoryIds": [
-        "female_7_12",
-        "female_all"
+        "cat_girls",
+        "cat_women"
       ],
       "gameType": "individual",
       "status": "upcoming",
@@ -2802,10 +2730,10 @@
         "en": "Brick Lifting (Female)",
         "ta": "செங்கல் தூக்குதல் (பெண்கள்)"
       },
-      "categoryId": "female_7_12",
+      "categoryId": "cat_girls",
       "categoryIds": [
-        "female_7_12",
-        "female_all"
+        "cat_girls",
+        "cat_women"
       ],
       "gameType": "individual",
       "status": "upcoming",
@@ -2844,9 +2772,9 @@
         "en": "Ural / Ilavatta Kal Lifting (Female)",
         "ta": "உரல் / இளவட்ட கல் தூக்குதல் (பெண்கள்)"
       },
-      "categoryId": "female_all",
+      "categoryId": "cat_women",
       "categoryIds": [
-        "female_all"
+        "cat_women"
       ],
       "gameType": "individual",
       "status": "upcoming",
@@ -2885,11 +2813,9 @@
         "en": "Biscuit Biting (Female)",
         "ta": "பிஸ்கட் கடித்தல் (பெண்கள்)"
       },
-      "categoryId": "female_kg",
+      "categoryId": "cat_girls",
       "categoryIds": [
-        "female_kg",
-        "female_1_3",
-        "female_4_6"
+        "cat_girls"
       ],
       "gameType": "individual",
       "status": "upcoming",
@@ -2928,13 +2854,10 @@
         "en": "Filling Water in Bottle (Female)",
         "ta": "குப்பியில் நீர் நிரைத்தல் (பெண்கள்)"
       },
-      "categoryId": "female_kg",
+      "categoryId": "cat_girls",
       "categoryIds": [
-        "female_kg",
-        "female_1_3",
-        "female_4_6",
-        "female_7_12",
-        "female_all"
+        "cat_girls",
+        "cat_women"
       ],
       "gameType": "individual",
       "status": "upcoming",
@@ -2973,11 +2896,9 @@
         "en": "Zig-Zag Running (Female)",
         "ta": "வளைந்து நெளிந்து ஓடுதல் (பெண்கள்)"
       },
-      "categoryId": "female_kg",
+      "categoryId": "cat_girls",
       "categoryIds": [
-        "female_kg",
-        "female_1_3",
-        "female_4_6"
+        "cat_girls"
       ],
       "gameType": "individual",
       "status": "upcoming",
@@ -3016,9 +2937,9 @@
         "en": "Tug of War - Team Game (Female - All Ages)",
         "ta": "வடம் இழுத்தல் - குழு போட்டி (பெண்கள் - அனைத்து பருவத்தினர்)"
       },
-      "categoryId": "female_all",
+      "categoryId": "cat_women",
       "categoryIds": [
-        "female_all"
+        "cat_women"
       ],
       "gameType": "team",
       "status": "upcoming",
@@ -3057,9 +2978,9 @@
         "en": "Kho-Kho - Team Game (Female - All Ages)",
         "ta": "கோ கோ - குழு போட்டி (பெண்கள் - அனைத்து பருவத்தினர்)"
       },
-      "categoryId": "female_all",
+      "categoryId": "cat_women",
       "categoryIds": [
-        "female_all"
+        "cat_women"
       ],
       "gameType": "team",
       "status": "upcoming",

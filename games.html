@@ -24,29 +24,24 @@
 
     <!-- Search & Filters -->
     <div class="festival-card p-3 p-md-4 mb-4">
-      <!-- Top Category Tabs: All / Male / Female -->
-      <div class="d-flex flex-wrap gap-2 mb-3" id="gamesGenderPills"></div>
+      <!-- Category Pill Tabs: All / சிறுவர் / சிறுமியர் / இளைஞர்கள் / பெண்கள் -->
+      <div class="d-flex flex-wrap gap-2 mb-3" id="gamesCategoryPills"></div>
 
       <div class="row g-3 align-items-center">
-        <div class="col-md-4">
+        <div class="col-md-6">
           <div class="input-group">
             <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
-            <input type="search" class="form-control" id="gamesSearchInput" data-i18n-placeholder="search_games_placeholder" placeholder="தமிழ் அல்லது ஆங்கிலத்தில் தேடவும்...">
+            <input type="search" class="form-control" id="gamesSearchInput" data-i18n-placeholder="search_games_placeholder" placeholder="விளையாட்டைத் தேடு...">
           </div>
         </div>
-        <div class="col-sm-4 col-md-3">
-          <select class="form-select" id="gamesCategorySelect">
-            <option value="" data-i18n="filter_all_categories">அனைத்து உட்பிரிவுகள்</option>
-          </select>
-        </div>
-        <div class="col-sm-4 col-md-2">
+        <div class="col-6 col-md-3">
           <select class="form-select" id="gamesTypeFilter">
             <option value="" data-i18n="filter_all_types">அனைத்து வகைகள்</option>
             <option value="individual" data-i18n="type_individual">தனிநபர்</option>
             <option value="team" data-i18n="type_team">குழு</option>
           </select>
         </div>
-        <div class="col-sm-4 col-md-3">
+        <div class="col-6 col-md-3">
           <select class="form-select" id="gamesStatusFilter">
             <option value="" data-i18n="filter_all_statuses">அனைத்து நிலைகள்</option>
             <option value="upcoming" data-i18n="status_upcoming">விரைவில்</option>
@@ -55,9 +50,6 @@
           </select>
         </div>
       </div>
-
-      <!-- Dynamic Sub-Category Stage Pill Tabs -->
-      <div class="d-flex flex-wrap gap-2 mt-3" id="gamesCategoryPills"></div>
     </div>
 
     <!-- Games Organized by Category -->

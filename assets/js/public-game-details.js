@@ -172,8 +172,9 @@
         <div class="p-4 p-md-5">
           <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
             <div class="d-flex flex-wrap gap-2 align-items-center">
-              <span class="badge ${gender === 'female' ? 'text-bg-danger' : 'text-bg-primary'} px-3 py-2">${escapeHtml(genderLabel)}</span>
-              ${activeStage ? `<span class="badge text-bg-success bg-opacity-10 text-success border border-success-subtle px-3 py-2">${escapeHtml(pickBi(activeStage.name))}</span>` : ''}
+              ${activeStage
+                ? `<span class="badge text-bg-success px-3 py-2">${escapeHtml(pickBi(activeStage.name))}</span>`
+                : `<span class="badge ${gender === 'female' ? 'text-bg-danger' : 'text-bg-primary'} px-3 py-2">${escapeHtml(genderLabel)}</span>`}
               <span class="type-badge px-3 py-2"><i class="bi ${typeIcon} me-1"></i>${escapeHtml(typeLabel)}</span>
             </div>
             ${renderStatusBadge(effStatus)}

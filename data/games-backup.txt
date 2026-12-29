@@ -1,0 +1,3090 @@
+{
+  "games": [
+    {
+      "id": "m_01",
+      "serialNo": 1,
+      "gender": "male",
+      "name": {
+        "en": "50m Running",
+        "ta": "50 மீ ஓட்டம்"
+      },
+      "description": {
+        "en": "50m Running (Male)",
+        "ta": "50 மீ ஓட்டம் (ஆண்கள்)"
+      },
+      "categoryId": "male_kg",
+      "categoryIds": [
+        "male_kg",
+        "male_1_3"
+      ],
+      "gameType": "individual",
+      "status": "upcoming",
+      "displayOrder": 1,
+      "defaultPrizes": [
+        {
+          "id": "dp_1",
+          "position": {
+            "en": "1st Prize",
+            "ta": "முதல் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 1
+        },
+        {
+          "id": "dp_2",
+          "position": {
+            "en": "2nd Prize",
+            "ta": "இரண்டாம் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 2
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "id": "m_02",
+      "serialNo": 2,
+      "gender": "male",
+      "name": {
+        "en": "100m Running",
+        "ta": "100 மீ ஓட்டம்"
+      },
+      "description": {
+        "en": "100m Running (Male)",
+        "ta": "100 மீ ஓட்டம் (ஆண்கள்)"
+      },
+      "categoryId": "male_4_6",
+      "categoryIds": [
+        "male_4_6",
+        "male_7_9"
+      ],
+      "gameType": "individual",
+      "status": "upcoming",
+      "displayOrder": 2,
+      "defaultPrizes": [
+        {
+          "id": "dp_1",
+          "position": {
+            "en": "1st Prize",
+            "ta": "முதல் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 1
+        },
+        {
+          "id": "dp_2",
+          "position": {
+            "en": "2nd Prize",
+            "ta": "இரண்டாம் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 2
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "id": "m_03",
+      "serialNo": 3,
+      "gender": "male",
+      "name": {
+        "en": "200m Running",
+        "ta": "200 மீ ஓட்டம்"
+      },
+      "description": {
+        "en": "200m Running (Male)",
+        "ta": "200 மீ ஓட்டம் (ஆண்கள்)"
+      },
+      "categoryId": "male_10_12",
+      "categoryIds": [
+        "male_10_12",
+        "male_youth"
+      ],
+      "gameType": "individual",
+      "status": "upcoming",
+      "displayOrder": 3,
+      "defaultPrizes": [
+        {
+          "id": "dp_1",
+          "position": {
+            "en": "1st Prize",
+            "ta": "முதல் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 1
+        },
+        {
+          "id": "dp_2",
+          "position": {
+            "en": "2nd Prize",
+            "ta": "இரண்டாம் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 2
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "id": "m_04",
+      "serialNo": 4,
+      "gender": "male",
+      "name": {
+        "en": "1000m Running",
+        "ta": "1000 மீ ஓட்டம்"
+      },
+      "description": {
+        "en": "1000m Running (Male)",
+        "ta": "1000 மீ ஓட்டம் (ஆண்கள்)"
+      },
+      "categoryId": "male_10_12",
+      "categoryIds": [
+        "male_10_12"
+      ],
+      "gameType": "individual",
+      "status": "upcoming",
+      "displayOrder": 4,
+      "defaultPrizes": [
+        {
+          "id": "dp_1",
+          "position": {
+            "en": "1st Prize",
+            "ta": "முதல் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 1
+        },
+        {
+          "id": "dp_2",
+          "position": {
+            "en": "2nd Prize",
+            "ta": "இரண்டாம் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 2
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "id": "m_05",
+      "serialNo": 5,
+      "gender": "male",
+      "name": {
+        "en": "1500m Running",
+        "ta": "1500 மீ ஓட்டம்"
+      },
+      "description": {
+        "en": "1500m Running (Male)",
+        "ta": "1500 மீ ஓட்டம் (ஆண்கள்)"
+      },
+      "categoryId": "male_youth",
+      "categoryIds": [
+        "male_youth"
+      ],
+      "gameType": "individual",
+      "status": "upcoming",
+      "displayOrder": 5,
+      "defaultPrizes": [
+        {
+          "id": "dp_1",
+          "position": {
+            "en": "1st Prize",
+            "ta": "முதல் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 1
+        },
+        {
+          "id": "dp_2",
+          "position": {
+            "en": "2nd Prize",
+            "ta": "இரண்டாம் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 2
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "id": "m_06",
+      "serialNo": 6,
+      "gender": "male",
+      "name": {
+        "en": "Backward Running",
+        "ta": "பின்னோக்கி ஓடுதல்"
+      },
+      "description": {
+        "en": "Backward Running (Male)",
+        "ta": "பின்னோக்கி ஓடுதல் (ஆண்கள்)"
+      },
+      "categoryId": "male_kg",
+      "categoryIds": [
+        "male_kg",
+        "male_1_3",
+        "male_4_6"
+      ],
+      "gameType": "individual",
+      "status": "upcoming",
+      "displayOrder": 6,
+      "defaultPrizes": [
+        {
+          "id": "dp_1",
+          "position": {
+            "en": "1st Prize",
+            "ta": "முதல் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 1
+        },
+        {
+          "id": "dp_2",
+          "position": {
+            "en": "2nd Prize",
+            "ta": "இரண்டாம் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 2
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "id": "m_07",
+      "serialNo": 7,
+      "gender": "male",
+      "name": {
+        "en": "Zig-Zag Running",
+        "ta": "வளைந்து நெளிந்து ஓடுதல்"
+      },
+      "description": {
+        "en": "Zig-Zag Running (Male)",
+        "ta": "வளைந்து நெளிந்து ஓடுதல் (ஆண்கள்)"
+      },
+      "categoryId": "male_kg",
+      "categoryIds": [
+        "male_kg",
+        "male_1_3",
+        "male_4_6"
+      ],
+      "gameType": "individual",
+      "status": "upcoming",
+      "displayOrder": 7,
+      "defaultPrizes": [
+        {
+          "id": "dp_1",
+          "position": {
+            "en": "1st Prize",
+            "ta": "முதல் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 1
+        },
+        {
+          "id": "dp_2",
+          "position": {
+            "en": "2nd Prize",
+            "ta": "இரண்டாம் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 2
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "id": "m_08",
+      "serialNo": 8,
+      "gender": "male",
+      "name": {
+        "en": "Frog Race",
+        "ta": "தவளை ஓட்டம்"
+      },
+      "description": {
+        "en": "Frog Race (Male)",
+        "ta": "தவளை ஓட்டம் (ஆண்கள்)"
+      },
+      "categoryId": "",
+      "categoryIds": [],
+      "gameType": "individual",
+      "status": "upcoming",
+      "displayOrder": 8,
+      "defaultPrizes": [
+        {
+          "id": "dp_1",
+          "position": {
+            "en": "1st Prize",
+            "ta": "முதல் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 1
+        },
+        {
+          "id": "dp_2",
+          "position": {
+            "en": "2nd Prize",
+            "ta": "இரண்டாம் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 2
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "m_09",
+      "serialNo": 9,
+      "gender": "male",
+      "name": {
+        "en": "Sack Race",
+        "ta": "சாக்கு ஓட்டம்"
+      },
+      "description": {
+        "en": "Sack Race (Male)",
+        "ta": "சாக்கு ஓட்டம் (ஆண்கள்)"
+      },
+      "categoryId": "male_4_6",
+      "categoryIds": [
+        "male_4_6",
+        "male_7_9",
+        "male_10_12",
+        "male_youth"
+      ],
+      "gameType": "individual",
+      "status": "upcoming",
+      "displayOrder": 9,
+      "defaultPrizes": [
+        {
+          "id": "dp_1",
+          "position": {
+            "en": "1st Prize",
+            "ta": "முதல் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 1
+        },
+        {
+          "id": "dp_2",
+          "position": {
+            "en": "2nd Prize",
+            "ta": "இரண்டாம் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 2
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "id": "m_10",
+      "serialNo": 10,
+      "gender": "male",
+      "name": {
+        "en": "Three-Legged Race",
+        "ta": "மூன்று கால் ஓட்டம்"
+      },
+      "description": {
+        "en": "Three-Legged Race (Male)",
+        "ta": "மூன்று கால் ஓட்டம் (ஆண்கள்)"
+      },
+      "categoryId": "male_4_6",
+      "categoryIds": [
+        "male_4_6",
+        "male_7_9",
+        "male_10_12",
+        "male_youth"
+      ],
+      "gameType": "individual",
+      "status": "upcoming",
+      "displayOrder": 10,
+      "defaultPrizes": [
+        {
+          "id": "dp_1",
+          "position": {
+            "en": "1st Prize",
+            "ta": "முதல் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 1
+        },
+        {
+          "id": "dp_2",
+          "position": {
+            "en": "2nd Prize",
+            "ta": "இரண்டாம் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 2
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "id": "m_11",
+      "serialNo": 11,
+      "gender": "male",
+      "name": {
+        "en": "Tail Pulling",
+        "ta": "வால் பிடுங்குதல்"
+      },
+      "description": {
+        "en": "Tail Pulling (Male)",
+        "ta": "வால் பிடுங்குதல் (ஆண்கள்)"
+      },
+      "categoryId": "male_4_6",
+      "categoryIds": [
+        "male_4_6",
+        "male_7_9",
+        "male_10_12",
+        "male_youth"
+      ],
+      "gameType": "individual",
+      "status": "upcoming",
+      "displayOrder": 11,
+      "defaultPrizes": [
+        {
+          "id": "dp_1",
+          "position": {
+            "en": "1st Prize",
+            "ta": "முதல் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 1
+        },
+        {
+          "id": "dp_2",
+          "position": {
+            "en": "2nd Prize",
+            "ta": "இரண்டாம் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 2
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "id": "m_12",
+      "serialNo": 12,
+      "gender": "male",
+      "name": {
+        "en": "Kulam Karai (Pond & Bank)",
+        "ta": "குளம் கரை"
+      },
+      "description": {
+        "en": "Kulam Karai (Pond & Bank) (Male)",
+        "ta": "குளம் கரை (ஆண்கள்)"
+      },
+      "categoryId": "male_kg",
+      "categoryIds": [
+        "male_kg",
+        "male_1_3",
+        "male_4_6",
+        "male_7_9",
+        "male_10_12",
+        "male_youth"
+      ],
+      "gameType": "individual",
+      "status": "upcoming",
+      "displayOrder": 12,
+      "defaultPrizes": [
+        {
+          "id": "dp_1",
+          "position": {
+            "en": "1st Prize",
+            "ta": "முதல் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 1
+        },
+        {
+          "id": "dp_2",
+          "position": {
+            "en": "2nd Prize",
+            "ta": "இரண்டாம் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 2
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "id": "m_13",
+      "serialNo": 13,
+      "gender": "male",
+      "name": {
+        "en": "Balloon Blowing & Bursting",
+        "ta": "பலூன் ஊதி உடைத்தல்"
+      },
+      "description": {
+        "en": "Balloon Blowing & Bursting (Male)",
+        "ta": "பலூன் ஊதி உடைத்தல் (ஆண்கள்)"
+      },
+      "categoryId": "male_kg",
+      "categoryIds": [
+        "male_kg",
+        "male_1_3",
+        "male_4_6",
+        "male_7_9",
+        "male_10_12"
+      ],
+      "gameType": "individual",
+      "status": "upcoming",
+      "displayOrder": 13,
+      "defaultPrizes": [
+        {
+          "id": "dp_1",
+          "position": {
+            "en": "1st Prize",
+            "ta": "முதல் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 1
+        },
+        {
+          "id": "dp_2",
+          "position": {
+            "en": "2nd Prize",
+            "ta": "இரண்டாம் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 2
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "id": "m_14",
+      "serialNo": 14,
+      "gender": "male",
+      "name": {
+        "en": "Skipping (Rope Jump)",
+        "ta": "கயிற்றாட்டம்"
+      },
+      "description": {
+        "en": "Skipping (Rope Jump) (Male)",
+        "ta": "கயிற்றாட்டம் (ஆண்கள்)"
+      },
+      "categoryId": "male_4_6",
+      "categoryIds": [
+        "male_4_6",
+        "male_7_9",
+        "male_10_12",
+        "male_youth"
+      ],
+      "gameType": "individual",
+      "status": "upcoming",
+      "displayOrder": 14,
+      "defaultPrizes": [
+        {
+          "id": "dp_1",
+          "position": {
+            "en": "1st Prize",
+            "ta": "முதல் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 1
+        },
+        {
+          "id": "dp_2",
+          "position": {
+            "en": "2nd Prize",
+            "ta": "இரண்டாம் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 2
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "id": "m_15",
+      "serialNo": 15,
+      "gender": "male",
+      "name": {
+        "en": "Musical Ball",
+        "ta": "இசை பந்து"
+      },
+      "description": {
+        "en": "Musical Ball (Male)",
+        "ta": "இசை பந்து (ஆண்கள்)"
+      },
+      "categoryId": "male_10_12",
+      "categoryIds": [
+        "male_10_12",
+        "male_youth"
+      ],
+      "gameType": "individual",
+      "status": "upcoming",
+      "displayOrder": 15,
+      "defaultPrizes": [
+        {
+          "id": "dp_1",
+          "position": {
+            "en": "1st Prize",
+            "ta": "முதல் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 1
+        },
+        {
+          "id": "dp_2",
+          "position": {
+            "en": "2nd Prize",
+            "ta": "இரண்டாம் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 2
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "id": "m_16",
+      "serialNo": 16,
+      "gender": "male",
+      "name": {
+        "en": "Crossing the River",
+        "ta": "ஆற்றைக் கடர்தல்"
+      },
+      "description": {
+        "en": "Crossing the River (Male)",
+        "ta": "ஆற்றைக் கடர்தல் (ஆண்கள்)"
+      },
+      "categoryId": "male_10_12",
+      "categoryIds": [
+        "male_10_12",
+        "male_youth"
+      ],
+      "gameType": "individual",
+      "status": "upcoming",
+      "displayOrder": 16,
+      "defaultPrizes": [
+        {
+          "id": "dp_1",
+          "position": {
+            "en": "1st Prize",
+            "ta": "முதல் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 1
+        },
+        {
+          "id": "dp_2",
+          "position": {
+            "en": "2nd Prize",
+            "ta": "இரண்டாம் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 2
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "id": "m_17",
+      "serialNo": 17,
+      "gender": "male",
+      "name": {
+        "en": "Naadu Pidithal",
+        "ta": "நாடு பிடித்தல்"
+      },
+      "description": {
+        "en": "Naadu Pidithal (Male)",
+        "ta": "நாடு பிடித்தல் (ஆண்கள்)"
+      },
+      "categoryId": "male_10_12",
+      "categoryIds": [
+        "male_10_12",
+        "male_youth"
+      ],
+      "gameType": "individual",
+      "status": "upcoming",
+      "displayOrder": 17,
+      "defaultPrizes": [
+        {
+          "id": "dp_1",
+          "position": {
+            "en": "1st Prize",
+            "ta": "முதல் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 1
+        },
+        {
+          "id": "dp_2",
+          "position": {
+            "en": "2nd Prize",
+            "ta": "இரண்டாம் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 2
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "id": "m_18",
+      "serialNo": 18,
+      "gender": "male",
+      "name": {
+        "en": "Ural / Ilavatta Kal Lifting",
+        "ta": "உரல் / இளவட்ட கல் தூக்குதல்"
+      },
+      "description": {
+        "en": "Ural / Ilavatta Kal Lifting (Male)",
+        "ta": "உரல் / இளவட்ட கல் தூக்குதல் (ஆண்கள்)"
+      },
+      "categoryId": "male_youth",
+      "categoryIds": [
+        "male_youth"
+      ],
+      "gameType": "individual",
+      "status": "upcoming",
+      "displayOrder": 18,
+      "defaultPrizes": [
+        {
+          "id": "dp_1",
+          "position": {
+            "en": "1st Prize",
+            "ta": "முதல் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 1
+        },
+        {
+          "id": "dp_2",
+          "position": {
+            "en": "2nd Prize",
+            "ta": "இரண்டாம் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 2
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "id": "m_19",
+      "serialNo": 19,
+      "gender": "male",
+      "name": {
+        "en": "Shot Put",
+        "ta": "குண்டு எறிதல்"
+      },
+      "description": {
+        "en": "Shot Put (Male)",
+        "ta": "குண்டு எறிதல் (ஆண்கள்)"
+      },
+      "categoryId": "male_10_12",
+      "categoryIds": [
+        "male_10_12",
+        "male_youth"
+      ],
+      "gameType": "individual",
+      "status": "upcoming",
+      "displayOrder": 19,
+      "defaultPrizes": [
+        {
+          "id": "dp_1",
+          "position": {
+            "en": "1st Prize",
+            "ta": "முதல் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 1
+        },
+        {
+          "id": "dp_2",
+          "position": {
+            "en": "2nd Prize",
+            "ta": "இரண்டாம் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 2
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "id": "m_20",
+      "serialNo": 20,
+      "gender": "male",
+      "name": {
+        "en": "Discus Throw",
+        "ta": "வட்டு எறிதல்"
+      },
+      "description": {
+        "en": "Discus Throw (Male)",
+        "ta": "வட்டு எறிதல் (ஆண்கள்)"
+      },
+      "categoryId": "",
+      "categoryIds": [],
+      "gameType": "individual",
+      "status": "upcoming",
+      "displayOrder": 20,
+      "defaultPrizes": [
+        {
+          "id": "dp_1",
+          "position": {
+            "en": "1st Prize",
+            "ta": "முதல் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 1
+        },
+        {
+          "id": "dp_2",
+          "position": {
+            "en": "2nd Prize",
+            "ta": "இரண்டாம் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 2
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "m_21",
+      "serialNo": 21,
+      "gender": "male",
+      "name": {
+        "en": "Long Jump",
+        "ta": "நீளம் தாண்டுதல்"
+      },
+      "description": {
+        "en": "Long Jump (Male)",
+        "ta": "நீளம் தாண்டுதல் (ஆண்கள்)"
+      },
+      "categoryId": "male_10_12",
+      "categoryIds": [
+        "male_10_12",
+        "male_youth"
+      ],
+      "gameType": "individual",
+      "status": "upcoming",
+      "displayOrder": 21,
+      "defaultPrizes": [
+        {
+          "id": "dp_1",
+          "position": {
+            "en": "1st Prize",
+            "ta": "முதல் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 1
+        },
+        {
+          "id": "dp_2",
+          "position": {
+            "en": "2nd Prize",
+            "ta": "இரண்டாம் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 2
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "id": "m_22",
+      "serialNo": 22,
+      "gender": "male",
+      "name": {
+        "en": "Triple Jump",
+        "ta": "மும்முறை தாண்டுதல்"
+      },
+      "description": {
+        "en": "Triple Jump (Male)",
+        "ta": "மும்முறை தாண்டுதல் (ஆண்கள்)"
+      },
+      "categoryId": "male_10_12",
+      "categoryIds": [
+        "male_10_12",
+        "male_youth"
+      ],
+      "gameType": "individual",
+      "status": "upcoming",
+      "displayOrder": 22,
+      "defaultPrizes": [
+        {
+          "id": "dp_1",
+          "position": {
+            "en": "1st Prize",
+            "ta": "முதல் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 1
+        },
+        {
+          "id": "dp_2",
+          "position": {
+            "en": "2nd Prize",
+            "ta": "இரண்டாம் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 2
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "id": "m_23",
+      "serialNo": 23,
+      "gender": "male",
+      "name": {
+        "en": "Single Bar Hanging",
+        "ta": "Single Barல் தொங்குதல்"
+      },
+      "description": {
+        "en": "Single Bar Hanging (Male)",
+        "ta": "Single Barல் தொங்குதல் (ஆண்கள்)"
+      },
+      "categoryId": "male_10_12",
+      "categoryIds": [
+        "male_10_12",
+        "male_youth"
+      ],
+      "gameType": "individual",
+      "status": "upcoming",
+      "displayOrder": 23,
+      "defaultPrizes": [
+        {
+          "id": "dp_1",
+          "position": {
+            "en": "1st Prize",
+            "ta": "முதல் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 1
+        },
+        {
+          "id": "dp_2",
+          "position": {
+            "en": "2nd Prize",
+            "ta": "இரண்டாம் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 2
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "id": "m_24",
+      "serialNo": 24,
+      "gender": "male",
+      "name": {
+        "en": "Single Bar Pull Ups",
+        "ta": "Single Bar Pull Ups"
+      },
+      "description": {
+        "en": "Single Bar Pull Ups (Male)",
+        "ta": "Single Bar Pull Ups (ஆண்கள்)"
+      },
+      "categoryId": "male_youth",
+      "categoryIds": [
+        "male_youth"
+      ],
+      "gameType": "individual",
+      "status": "upcoming",
+      "displayOrder": 24,
+      "defaultPrizes": [
+        {
+          "id": "dp_1",
+          "position": {
+            "en": "1st Prize",
+            "ta": "முதல் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 1
+        },
+        {
+          "id": "dp_2",
+          "position": {
+            "en": "2nd Prize",
+            "ta": "இரண்டாம் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 2
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "id": "m_25",
+      "serialNo": 25,
+      "gender": "male",
+      "name": {
+        "en": "Double Bar Pull Ups",
+        "ta": "Double Bar Pull Ups"
+      },
+      "description": {
+        "en": "Double Bar Pull Ups (Male)",
+        "ta": "Double Bar Pull Ups (ஆண்கள்)"
+      },
+      "categoryId": "male_youth",
+      "categoryIds": [
+        "male_youth"
+      ],
+      "gameType": "individual",
+      "status": "upcoming",
+      "displayOrder": 25,
+      "defaultPrizes": [
+        {
+          "id": "dp_1",
+          "position": {
+            "en": "1st Prize",
+            "ta": "முதல் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 1
+        },
+        {
+          "id": "dp_2",
+          "position": {
+            "en": "2nd Prize",
+            "ta": "இரண்டாம் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 2
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "id": "m_26",
+      "serialNo": 26,
+      "gender": "male",
+      "name": {
+        "en": "Double Bar Marching",
+        "ta": "Double Bar Marching"
+      },
+      "description": {
+        "en": "Double Bar Marching (Male)",
+        "ta": "Double Bar Marching (ஆண்கள்)"
+      },
+      "categoryId": "male_youth",
+      "categoryIds": [
+        "male_youth"
+      ],
+      "gameType": "individual",
+      "status": "upcoming",
+      "displayOrder": 26,
+      "defaultPrizes": [
+        {
+          "id": "dp_1",
+          "position": {
+            "en": "1st Prize",
+            "ta": "முதல் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 1
+        },
+        {
+          "id": "dp_2",
+          "position": {
+            "en": "2nd Prize",
+            "ta": "இரண்டாம் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 2
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "id": "m_27",
+      "serialNo": 27,
+      "gender": "male",
+      "name": {
+        "en": "Brick Lifting",
+        "ta": "செங்கல் தூக்குதல்"
+      },
+      "description": {
+        "en": "Brick Lifting (Male)",
+        "ta": "செங்கல் தூக்குதல் (ஆண்கள்)"
+      },
+      "categoryId": "male_7_9",
+      "categoryIds": [
+        "male_7_9",
+        "male_10_12",
+        "male_youth"
+      ],
+      "gameType": "individual",
+      "status": "upcoming",
+      "displayOrder": 27,
+      "defaultPrizes": [
+        {
+          "id": "dp_1",
+          "position": {
+            "en": "1st Prize",
+            "ta": "முதல் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 1
+        },
+        {
+          "id": "dp_2",
+          "position": {
+            "en": "2nd Prize",
+            "ta": "இரண்டாம் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 2
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "id": "m_28",
+      "serialNo": 28,
+      "gender": "male",
+      "name": {
+        "en": "Cycle Slow Race",
+        "ta": "Cycle Slow Race"
+      },
+      "description": {
+        "en": "Cycle Slow Race (Male)",
+        "ta": "Cycle Slow Race (ஆண்கள்)"
+      },
+      "categoryId": "male_7_9",
+      "categoryIds": [
+        "male_7_9",
+        "male_10_12"
+      ],
+      "gameType": "individual",
+      "status": "upcoming",
+      "displayOrder": 28,
+      "defaultPrizes": [
+        {
+          "id": "dp_1",
+          "position": {
+            "en": "1st Prize",
+            "ta": "முதல் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 1
+        },
+        {
+          "id": "dp_2",
+          "position": {
+            "en": "2nd Prize",
+            "ta": "இரண்டாம் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 2
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "id": "m_29",
+      "serialNo": 29,
+      "gender": "male",
+      "name": {
+        "en": "Bike Slow Race",
+        "ta": "Bike Slow Race"
+      },
+      "description": {
+        "en": "Bike Slow Race (Male)",
+        "ta": "Bike Slow Race (ஆண்கள்)"
+      },
+      "categoryId": "male_youth",
+      "categoryIds": [
+        "male_youth"
+      ],
+      "gameType": "individual",
+      "status": "upcoming",
+      "displayOrder": 29,
+      "defaultPrizes": [
+        {
+          "id": "dp_1",
+          "position": {
+            "en": "1st Prize",
+            "ta": "முதல் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 1
+        },
+        {
+          "id": "dp_2",
+          "position": {
+            "en": "2nd Prize",
+            "ta": "இரண்டாம் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 2
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "id": "m_30",
+      "serialNo": 30,
+      "gender": "male",
+      "name": {
+        "en": "Relay Race (4 Members)",
+        "ta": "தொடர் ஓட்டம்"
+      },
+      "description": {
+        "en": "Relay Race (4 Members) (Male)",
+        "ta": "தொடர் ஓட்டம் (ஆண்கள்)"
+      },
+      "categoryId": "male_10_12",
+      "categoryIds": [
+        "male_10_12",
+        "male_youth"
+      ],
+      "gameType": "team",
+      "status": "upcoming",
+      "displayOrder": 30,
+      "defaultPrizes": [
+        {
+          "id": "dp_1",
+          "position": {
+            "en": "1st Prize",
+            "ta": "முதல் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 1,
+          "teamSize": 4
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "id": "m_31",
+      "serialNo": 31,
+      "gender": "male",
+      "name": {
+        "en": "Murukku Biting",
+        "ta": "முறுக்கு கடித்தல்"
+      },
+      "description": {
+        "en": "Murukku Biting (Male)",
+        "ta": "முறுக்கு கடித்தல் (ஆண்கள்)"
+      },
+      "categoryId": "male_7_9",
+      "categoryIds": [
+        "male_7_9",
+        "male_10_12",
+        "male_youth"
+      ],
+      "gameType": "individual",
+      "status": "upcoming",
+      "displayOrder": 31,
+      "defaultPrizes": [
+        {
+          "id": "dp_1",
+          "position": {
+            "en": "1st Prize",
+            "ta": "முதல் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 1
+        },
+        {
+          "id": "dp_2",
+          "position": {
+            "en": "2nd Prize",
+            "ta": "இரண்டாம் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 2
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "id": "m_32",
+      "serialNo": 32,
+      "gender": "male",
+      "name": {
+        "en": "Biscuit Biting",
+        "ta": "பிஸ்கட் கடித்தல்"
+      },
+      "description": {
+        "en": "Biscuit Biting (Male)",
+        "ta": "பிஸ்கட் கடித்தல் (ஆண்கள்)"
+      },
+      "categoryId": "male_kg",
+      "categoryIds": [
+        "male_kg",
+        "male_1_3",
+        "male_4_6"
+      ],
+      "gameType": "individual",
+      "status": "upcoming",
+      "displayOrder": 32,
+      "defaultPrizes": [
+        {
+          "id": "dp_1",
+          "position": {
+            "en": "1st Prize",
+            "ta": "முதல் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 1
+        },
+        {
+          "id": "dp_2",
+          "position": {
+            "en": "2nd Prize",
+            "ta": "இரண்டாம் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 2
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "id": "m_33",
+      "serialNo": 33,
+      "gender": "male",
+      "name": {
+        "en": "Monkey Race",
+        "ta": "Monkey Race"
+      },
+      "description": {
+        "en": "Monkey Race (Male)",
+        "ta": "Monkey Race (ஆண்கள்)"
+      },
+      "categoryId": "male_youth",
+      "categoryIds": [
+        "male_youth"
+      ],
+      "gameType": "individual",
+      "status": "upcoming",
+      "displayOrder": 33,
+      "defaultPrizes": [
+        {
+          "id": "dp_1",
+          "position": {
+            "en": "1st Prize",
+            "ta": "முதல் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 1
+        },
+        {
+          "id": "dp_2",
+          "position": {
+            "en": "2nd Prize",
+            "ta": "இரண்டாம் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 2
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "id": "m_34",
+      "serialNo": 34,
+      "gender": "male",
+      "name": {
+        "en": "Greasy Pole Climbing",
+        "ta": "சருக்கு மரம் ஏறுதல்"
+      },
+      "description": {
+        "en": "Greasy Pole Climbing (Male)",
+        "ta": "சருக்கு மரம் ஏறுதல் (ஆண்கள்)"
+      },
+      "categoryId": "male_10_12",
+      "categoryIds": [
+        "male_10_12"
+      ],
+      "gameType": "individual",
+      "status": "upcoming",
+      "displayOrder": 34,
+      "defaultPrizes": [
+        {
+          "id": "dp_1",
+          "position": {
+            "en": "1st Prize",
+            "ta": "முதல் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 1
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "id": "m_35",
+      "serialNo": 35,
+      "gender": "male",
+      "name": {
+        "en": "Treasure Hunt",
+        "ta": "புதையல் தேடுதல்"
+      },
+      "description": {
+        "en": "Treasure Hunt (Male)",
+        "ta": "புதையல் தேடுதல் (ஆண்கள்)"
+      },
+      "categoryId": "male_10_12",
+      "categoryIds": [
+        "male_10_12"
+      ],
+      "gameType": "individual",
+      "status": "upcoming",
+      "displayOrder": 35,
+      "defaultPrizes": [
+        {
+          "id": "dp_1",
+          "position": {
+            "en": "1st Prize",
+            "ta": "முதல் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 1
+        },
+        {
+          "id": "dp_2",
+          "position": {
+            "en": "2nd Prize",
+            "ta": "இரண்டாம் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 2
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "id": "m_36",
+      "serialNo": 36,
+      "gender": "male",
+      "name": {
+        "en": "Rope Climbing",
+        "ta": "வடம் ஏறுதல்"
+      },
+      "description": {
+        "en": "Rope Climbing (Male)",
+        "ta": "வடம் ஏறுதல் (ஆண்கள்)"
+      },
+      "categoryId": "male_youth",
+      "categoryIds": [
+        "male_youth"
+      ],
+      "gameType": "individual",
+      "status": "upcoming",
+      "displayOrder": 36,
+      "defaultPrizes": [
+        {
+          "id": "dp_1",
+          "position": {
+            "en": "1st Prize",
+            "ta": "முதல் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 1
+        },
+        {
+          "id": "dp_2",
+          "position": {
+            "en": "2nd Prize",
+            "ta": "இரண்டாம் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 2
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "id": "m_37",
+      "serialNo": 37,
+      "gender": "male",
+      "name": {
+        "en": "Cycle Egg Breaking",
+        "ta": "Cycle முட்டை உடைத்தல்"
+      },
+      "description": {
+        "en": "Cycle Egg Breaking (Male)",
+        "ta": "Cycle முட்டை உடைத்தல் (ஆண்கள்)"
+      },
+      "categoryId": "male_10_12",
+      "categoryIds": [
+        "male_10_12",
+        "male_youth"
+      ],
+      "gameType": "individual",
+      "status": "upcoming",
+      "displayOrder": 37,
+      "defaultPrizes": [
+        {
+          "id": "dp_1",
+          "position": {
+            "en": "1st Prize",
+            "ta": "முதல் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 1
+        },
+        {
+          "id": "dp_2",
+          "position": {
+            "en": "2nd Prize",
+            "ta": "இரண்டாம் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 2
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "id": "m_38",
+      "serialNo": 38,
+      "gender": "male",
+      "name": {
+        "en": "Carry Your Friend Race",
+        "ta": "நண்பனை தூக்கி ஓடுதல்"
+      },
+      "description": {
+        "en": "Carry Your Friend Race (Male)",
+        "ta": "நண்பனை தூக்கி ஓடுதல் (ஆண்கள்)"
+      },
+      "categoryId": "male_youth",
+      "categoryIds": [
+        "male_youth"
+      ],
+      "gameType": "individual",
+      "status": "upcoming",
+      "displayOrder": 38,
+      "defaultPrizes": [
+        {
+          "id": "dp_1",
+          "position": {
+            "en": "1st Prize",
+            "ta": "முதல் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 1
+        },
+        {
+          "id": "dp_2",
+          "position": {
+            "en": "2nd Prize",
+            "ta": "இரண்டாம் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 2
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "id": "m_39",
+      "serialNo": 39,
+      "gender": "male",
+      "name": {
+        "en": "Ring Race",
+        "ta": "Ring Race"
+      },
+      "description": {
+        "en": "Ring Race (Male)",
+        "ta": "Ring Race (ஆண்கள்)"
+      },
+      "categoryId": "male_kg",
+      "categoryIds": [
+        "male_kg",
+        "male_1_3",
+        "male_4_6"
+      ],
+      "gameType": "individual",
+      "status": "upcoming",
+      "displayOrder": 39,
+      "defaultPrizes": [
+        {
+          "id": "dp_1",
+          "position": {
+            "en": "1st Prize",
+            "ta": "முதல் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 1
+        },
+        {
+          "id": "dp_2",
+          "position": {
+            "en": "2nd Prize",
+            "ta": "இரண்டாம் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 2
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "id": "m_40",
+      "serialNo": 40,
+      "gender": "male",
+      "name": {
+        "en": "Filling Water in Bottle",
+        "ta": "குப்பியில் நீர் நிறைத்தல்"
+      },
+      "description": {
+        "en": "Filling Water in Bottle (Male)",
+        "ta": "குப்பியில் நீர் நிறைத்தல் (ஆண்கள்)"
+      },
+      "categoryId": "male_kg",
+      "categoryIds": [
+        "male_kg",
+        "male_1_3",
+        "male_4_6",
+        "male_7_9"
+      ],
+      "gameType": "individual",
+      "status": "upcoming",
+      "displayOrder": 40,
+      "defaultPrizes": [
+        {
+          "id": "dp_1",
+          "position": {
+            "en": "1st Prize",
+            "ta": "முதல் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 1
+        },
+        {
+          "id": "dp_2",
+          "position": {
+            "en": "2nd Prize",
+            "ta": "இரண்டாம் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 2
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "id": "m_41",
+      "serialNo": 41,
+      "gender": "male",
+      "name": {
+        "en": "Jumping Race",
+        "ta": "துள்ளி ஓடுதல் (Jumping Race)"
+      },
+      "description": {
+        "en": "Jumping Race (Male)",
+        "ta": "துள்ளி ஓடுதல் (Jumping Race) (ஆண்கள்)"
+      },
+      "categoryId": "male_kg",
+      "categoryIds": [
+        "male_kg",
+        "male_1_3",
+        "male_4_6"
+      ],
+      "gameType": "individual",
+      "status": "upcoming",
+      "displayOrder": 41,
+      "defaultPrizes": [
+        {
+          "id": "dp_1",
+          "position": {
+            "en": "1st Prize",
+            "ta": "முதல் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 1
+        },
+        {
+          "id": "dp_2",
+          "position": {
+            "en": "2nd Prize",
+            "ta": "இரண்டாம் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 2
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "id": "m_42",
+      "serialNo": 42,
+      "gender": "male",
+      "name": {
+        "en": "Balloon Walking",
+        "ta": "Balloon Walking"
+      },
+      "description": {
+        "en": "Balloon Walking (Male)",
+        "ta": "Balloon Walking (ஆண்கள்)"
+      },
+      "categoryId": "male_kg",
+      "categoryIds": [
+        "male_kg",
+        "male_1_3",
+        "male_4_6",
+        "male_7_9",
+        "male_10_12",
+        "male_youth"
+      ],
+      "gameType": "individual",
+      "status": "upcoming",
+      "displayOrder": 42,
+      "defaultPrizes": [
+        {
+          "id": "dp_1",
+          "position": {
+            "en": "1st Prize",
+            "ta": "முதல் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 1
+        },
+        {
+          "id": "dp_2",
+          "position": {
+            "en": "2nd Prize",
+            "ta": "இரண்டாம் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 2
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "id": "m_43",
+      "serialNo": 43,
+      "gender": "male",
+      "name": {
+        "en": "Hopping Race (Nondi)",
+        "ta": "நொண்டி ஓட்டம்"
+      },
+      "description": {
+        "en": "Hopping Race (Nondi) (Male)",
+        "ta": "நொண்டி ஓட்டம் (ஆண்கள்)"
+      },
+      "categoryId": "male_kg",
+      "categoryIds": [
+        "male_kg",
+        "male_1_3",
+        "male_4_6",
+        "male_7_9",
+        "male_10_12"
+      ],
+      "gameType": "individual",
+      "status": "upcoming",
+      "displayOrder": 43,
+      "defaultPrizes": [
+        {
+          "id": "dp_1",
+          "position": {
+            "en": "1st Prize",
+            "ta": "முதல் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 1
+        },
+        {
+          "id": "dp_2",
+          "position": {
+            "en": "2nd Prize",
+            "ta": "இரண்டாம் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 2
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "id": "m_44",
+      "serialNo": 44,
+      "gender": "male",
+      "name": {
+        "en": "Lighting the Candle",
+        "ta": "மெழுவர்த்தி ஏற்றுதல்"
+      },
+      "description": {
+        "en": "Lighting the Candle (Male)",
+        "ta": "மெழுவர்த்தி ஏற்றுதல் (ஆண்கள்)"
+      },
+      "categoryId": "male_10_12",
+      "categoryIds": [
+        "male_10_12",
+        "male_youth"
+      ],
+      "gameType": "individual",
+      "status": "upcoming",
+      "displayOrder": 44,
+      "defaultPrizes": [
+        {
+          "id": "dp_1",
+          "position": {
+            "en": "1st Prize",
+            "ta": "முதல் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 1
+        },
+        {
+          "id": "dp_2",
+          "position": {
+            "en": "2nd Prize",
+            "ta": "இரண்டாம் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 2
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "id": "m_45",
+      "serialNo": 45,
+      "gender": "male",
+      "name": {
+        "en": "Pencil in Bottle",
+        "ta": "குப்பியில் Pencil போடுதல்"
+      },
+      "description": {
+        "en": "Pencil in Bottle (Male)",
+        "ta": "குப்பியில் Pencil போடுதல் (ஆண்கள்)"
+      },
+      "categoryId": "male_10_12",
+      "categoryIds": [
+        "male_10_12",
+        "male_youth"
+      ],
+      "gameType": "individual",
+      "status": "upcoming",
+      "displayOrder": 45,
+      "defaultPrizes": [
+        {
+          "id": "dp_1",
+          "position": {
+            "en": "1st Prize",
+            "ta": "முதல் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 1
+        },
+        {
+          "id": "dp_2",
+          "position": {
+            "en": "2nd Prize",
+            "ta": "இரண்டாம் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 2
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "id": "m_46",
+      "serialNo": 46,
+      "gender": "male",
+      "name": {
+        "en": "Kabaddi",
+        "ta": "கபடி"
+      },
+      "description": {
+        "en": "Kabaddi - Team Game (Male - Youth)",
+        "ta": "கபடி - குழு போட்டி (ஆண்கள் - இளைஞர்)"
+      },
+      "categoryId": "male_youth",
+      "categoryIds": [
+        "male_youth"
+      ],
+      "gameType": "team",
+      "status": "upcoming",
+      "displayOrder": 46,
+      "defaultPrizes": [
+        {
+          "id": "dp_1",
+          "position": {
+            "en": "1st Prize",
+            "ta": "முதல் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 1
+        },
+        {
+          "id": "dp_2",
+          "position": {
+            "en": "2nd Prize",
+            "ta": "இரண்டாம் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 2
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "id": "m_47",
+      "serialNo": 47,
+      "gender": "male",
+      "name": {
+        "en": "Uriyadi (Pot Breaking)",
+        "ta": "உறியடி"
+      },
+      "description": {
+        "en": "Uriyadi (Pot Breaking) - Team Game (Male - Youth)",
+        "ta": "உறியடி - குழு போட்டி (ஆண்கள் - இளைஞர்)"
+      },
+      "categoryId": "male_youth",
+      "categoryIds": [
+        "male_youth"
+      ],
+      "gameType": "team",
+      "status": "upcoming",
+      "displayOrder": 47,
+      "defaultPrizes": [
+        {
+          "id": "dp_1",
+          "position": {
+            "en": "1st Prize",
+            "ta": "முதல் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 1
+        },
+        {
+          "id": "dp_2",
+          "position": {
+            "en": "2nd Prize",
+            "ta": "இரண்டாம் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 2
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "id": "m_48",
+      "serialNo": 48,
+      "gender": "male",
+      "name": {
+        "en": "Tug of War",
+        "ta": "வடம் இழுத்தல்"
+      },
+      "description": {
+        "en": "Tug of War - Team Game (Male - Youth)",
+        "ta": "வடம் இழுத்தல் - குழு போட்டி (ஆண்கள் - இளைஞர்)"
+      },
+      "categoryId": "male_youth",
+      "categoryIds": [
+        "male_youth"
+      ],
+      "gameType": "team",
+      "status": "upcoming",
+      "displayOrder": 48,
+      "defaultPrizes": [
+        {
+          "id": "dp_1",
+          "position": {
+            "en": "1st Prize",
+            "ta": "முதல் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 1
+        },
+        {
+          "id": "dp_2",
+          "position": {
+            "en": "2nd Prize",
+            "ta": "இரண்டாம் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 2
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "id": "m_49",
+      "serialNo": 49,
+      "gender": "male",
+      "name": {
+        "en": "Kho-Kho",
+        "ta": "கோ கோ"
+      },
+      "description": {
+        "en": "Kho-Kho - Team Game (Male - Youth)",
+        "ta": "கோ கோ - குழு போட்டி (ஆண்கள் - இளைஞர்)"
+      },
+      "categoryId": "male_youth",
+      "categoryIds": [
+        "male_youth"
+      ],
+      "gameType": "team",
+      "status": "upcoming",
+      "displayOrder": 49,
+      "defaultPrizes": [
+        {
+          "id": "dp_1",
+          "position": {
+            "en": "1st Prize",
+            "ta": "முதல் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 1
+        },
+        {
+          "id": "dp_2",
+          "position": {
+            "en": "2nd Prize",
+            "ta": "இரண்டாம் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 2
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "id": "m_50",
+      "serialNo": 50,
+      "gender": "male",
+      "name": {
+        "en": "Volleyball",
+        "ta": "கை பந்து"
+      },
+      "description": {
+        "en": "Volleyball - Team Game (Male - Youth)",
+        "ta": "கை பந்து - குழு போட்டி (ஆண்கள் - இளைஞர்)"
+      },
+      "categoryId": "male_youth",
+      "categoryIds": [
+        "male_youth"
+      ],
+      "gameType": "team",
+      "status": "upcoming",
+      "displayOrder": 50,
+      "defaultPrizes": [
+        {
+          "id": "dp_1",
+          "position": {
+            "en": "1st Prize",
+            "ta": "முதல் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 1
+        },
+        {
+          "id": "dp_2",
+          "position": {
+            "en": "2nd Prize",
+            "ta": "இரண்டாம் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 2
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "id": "f_01",
+      "serialNo": 1,
+      "gender": "female",
+      "name": {
+        "en": "Running Race",
+        "ta": "ஓட்டம்"
+      },
+      "description": {
+        "en": "Running Race (Female)",
+        "ta": "ஓட்டம் (பெண்கள்)"
+      },
+      "categoryId": "female_kg",
+      "categoryIds": [
+        "female_kg",
+        "female_1_3",
+        "female_4_6",
+        "female_7_12"
+      ],
+      "gameType": "individual",
+      "status": "upcoming",
+      "displayOrder": 101,
+      "defaultPrizes": [
+        {
+          "id": "dp_1",
+          "position": {
+            "en": "1st Prize",
+            "ta": "முதல் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 1
+        },
+        {
+          "id": "dp_2",
+          "position": {
+            "en": "2nd Prize",
+            "ta": "இரண்டாம் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 2
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "id": "f_02",
+      "serialNo": 2,
+      "gender": "female",
+      "name": {
+        "en": "Frog Race",
+        "ta": "தவளை ஓட்டம்"
+      },
+      "description": {
+        "en": "Frog Race (Female)",
+        "ta": "தவளை ஓட்டம் (பெண்கள்)"
+      },
+      "categoryId": "female_kg",
+      "categoryIds": [
+        "female_kg",
+        "female_1_3",
+        "female_4_6",
+        "female_7_12"
+      ],
+      "gameType": "individual",
+      "status": "upcoming",
+      "displayOrder": 102,
+      "defaultPrizes": [
+        {
+          "id": "dp_1",
+          "position": {
+            "en": "1st Prize",
+            "ta": "முதல் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 1
+        },
+        {
+          "id": "dp_2",
+          "position": {
+            "en": "2nd Prize",
+            "ta": "இரண்டாம் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 2
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "id": "f_03",
+      "serialNo": 3,
+      "gender": "female",
+      "name": {
+        "en": "Backward Running",
+        "ta": "பின்னோக்கி ஓடுதல்"
+      },
+      "description": {
+        "en": "Backward Running (Female)",
+        "ta": "பின்னோக்கி ஓடுதல் (பெண்கள்)"
+      },
+      "categoryId": "female_kg",
+      "categoryIds": [
+        "female_kg",
+        "female_1_3",
+        "female_4_6",
+        "female_7_12",
+        "female_all"
+      ],
+      "gameType": "individual",
+      "status": "upcoming",
+      "displayOrder": 103,
+      "defaultPrizes": [
+        {
+          "id": "dp_1",
+          "position": {
+            "en": "1st Prize",
+            "ta": "முதல் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 1
+        },
+        {
+          "id": "dp_2",
+          "position": {
+            "en": "2nd Prize",
+            "ta": "இரண்டாம் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 2
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "id": "f_04",
+      "serialNo": 4,
+      "gender": "female",
+      "name": {
+        "en": "Kulam Karai (Pond & Bank)",
+        "ta": "குளம் கரை"
+      },
+      "description": {
+        "en": "Kulam Karai (Pond & Bank) (Female)",
+        "ta": "குளம் கரை (பெண்கள்)"
+      },
+      "categoryId": "female_kg",
+      "categoryIds": [
+        "female_kg",
+        "female_1_3",
+        "female_4_6",
+        "female_7_12",
+        "female_all"
+      ],
+      "gameType": "individual",
+      "status": "upcoming",
+      "displayOrder": 104,
+      "defaultPrizes": [
+        {
+          "id": "dp_1",
+          "position": {
+            "en": "1st Prize",
+            "ta": "முதல் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 1
+        },
+        {
+          "id": "dp_2",
+          "position": {
+            "en": "2nd Prize",
+            "ta": "இரண்டாம் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 2
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "id": "f_05",
+      "serialNo": 5,
+      "gender": "female",
+      "name": {
+        "en": "Musical Ball",
+        "ta": "இசை பந்து"
+      },
+      "description": {
+        "en": "Musical Ball (Female)",
+        "ta": "இசை பந்து (பெண்கள்)"
+      },
+      "categoryId": "female_kg",
+      "categoryIds": [
+        "female_kg",
+        "female_1_3",
+        "female_4_6",
+        "female_7_12",
+        "female_all"
+      ],
+      "gameType": "individual",
+      "status": "upcoming",
+      "displayOrder": 105,
+      "defaultPrizes": [
+        {
+          "id": "dp_1",
+          "position": {
+            "en": "1st Prize",
+            "ta": "முதல் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 1
+        },
+        {
+          "id": "dp_2",
+          "position": {
+            "en": "2nd Prize",
+            "ta": "இரண்டாம் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 2
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "id": "f_06",
+      "serialNo": 6,
+      "gender": "female",
+      "name": {
+        "en": "Crossing the River",
+        "ta": "ஆற்றைக் கடர்தல்"
+      },
+      "description": {
+        "en": "Crossing the River (Female)",
+        "ta": "ஆற்றைக் கடர்தல் (பெண்கள்)"
+      },
+      "categoryId": "female_kg",
+      "categoryIds": [
+        "female_kg",
+        "female_1_3",
+        "female_4_6",
+        "female_7_12",
+        "female_all"
+      ],
+      "gameType": "individual",
+      "status": "upcoming",
+      "displayOrder": 106,
+      "defaultPrizes": [
+        {
+          "id": "dp_1",
+          "position": {
+            "en": "1st Prize",
+            "ta": "முதல் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 1
+        },
+        {
+          "id": "dp_2",
+          "position": {
+            "en": "2nd Prize",
+            "ta": "இரண்டாம் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 2
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "id": "f_07",
+      "serialNo": 7,
+      "gender": "female",
+      "name": {
+        "en": "Threading the Needle",
+        "ta": "ஊசியில் நூல் கோர்த்தல்"
+      },
+      "description": {
+        "en": "Threading the Needle (Female)",
+        "ta": "ஊசியில் நூல் கோர்த்தல் (பெண்கள்)"
+      },
+      "categoryId": "female_7_12",
+      "categoryIds": [
+        "female_7_12",
+        "female_all"
+      ],
+      "gameType": "individual",
+      "status": "upcoming",
+      "displayOrder": 107,
+      "defaultPrizes": [
+        {
+          "id": "dp_1",
+          "position": {
+            "en": "1st Prize",
+            "ta": "முதல் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 1
+        },
+        {
+          "id": "dp_2",
+          "position": {
+            "en": "2nd Prize",
+            "ta": "இரண்டாம் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 2
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "id": "f_08",
+      "serialNo": 8,
+      "gender": "female",
+      "name": {
+        "en": "Musical Circle (Nagar Sutruthal)",
+        "ta": "நகர் சுற்றுதல்"
+      },
+      "description": {
+        "en": "Musical Circle (Nagar Sutruthal) (Female)",
+        "ta": "நகர் சுற்றுதல் (பெண்கள்)"
+      },
+      "categoryId": "female_kg",
+      "categoryIds": [
+        "female_kg",
+        "female_1_3",
+        "female_4_6",
+        "female_7_12",
+        "female_all"
+      ],
+      "gameType": "individual",
+      "status": "upcoming",
+      "displayOrder": 108,
+      "defaultPrizes": [
+        {
+          "id": "dp_1",
+          "position": {
+            "en": "1st Prize",
+            "ta": "முதல் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 1
+        },
+        {
+          "id": "dp_2",
+          "position": {
+            "en": "2nd Prize",
+            "ta": "இரண்டாம் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 2
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "id": "f_09",
+      "serialNo": 9,
+      "gender": "female",
+      "name": {
+        "en": "Bar Hanging",
+        "ta": "பார் தொங்குதல்"
+      },
+      "description": {
+        "en": "Bar Hanging (Female)",
+        "ta": "பார் தொங்குதல் (பெண்கள்)"
+      },
+      "categoryId": "female_kg",
+      "categoryIds": [
+        "female_kg",
+        "female_1_3",
+        "female_4_6",
+        "female_7_12",
+        "female_all"
+      ],
+      "gameType": "individual",
+      "status": "upcoming",
+      "displayOrder": 109,
+      "defaultPrizes": [
+        {
+          "id": "dp_1",
+          "position": {
+            "en": "1st Prize",
+            "ta": "முதல் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 1
+        },
+        {
+          "id": "dp_2",
+          "position": {
+            "en": "2nd Prize",
+            "ta": "இரண்டாம் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 2
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "id": "f_10",
+      "serialNo": 10,
+      "gender": "female",
+      "name": {
+        "en": "Balloon Blowing & Bursting",
+        "ta": "பலூன் ஊதி உடைத்தல்"
+      },
+      "description": {
+        "en": "Balloon Blowing & Bursting (Female)",
+        "ta": "பலூன் ஊதி உடைத்தல் (பெண்கள்)"
+      },
+      "categoryId": "female_kg",
+      "categoryIds": [
+        "female_kg",
+        "female_1_3",
+        "female_4_6",
+        "female_7_12",
+        "female_all"
+      ],
+      "gameType": "individual",
+      "status": "upcoming",
+      "displayOrder": 110,
+      "defaultPrizes": [
+        {
+          "id": "dp_1",
+          "position": {
+            "en": "1st Prize",
+            "ta": "முதல் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 1
+        },
+        {
+          "id": "dp_2",
+          "position": {
+            "en": "2nd Prize",
+            "ta": "இரண்டாம் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 2
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "id": "f_11",
+      "serialNo": 11,
+      "gender": "female",
+      "name": {
+        "en": "Lemon & Spoon",
+        "ta": "லெமன் ஸ்பூன்"
+      },
+      "description": {
+        "en": "Lemon & Spoon (Female)",
+        "ta": "லெமன் ஸ்பூன் (பெண்கள்)"
+      },
+      "categoryId": "female_kg",
+      "categoryIds": [
+        "female_kg",
+        "female_1_3",
+        "female_4_6",
+        "female_7_12",
+        "female_all"
+      ],
+      "gameType": "individual",
+      "status": "upcoming",
+      "displayOrder": 111,
+      "defaultPrizes": [
+        {
+          "id": "dp_1",
+          "position": {
+            "en": "1st Prize",
+            "ta": "முதல் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 1
+        },
+        {
+          "id": "dp_2",
+          "position": {
+            "en": "2nd Prize",
+            "ta": "இரண்டாம் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 2
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "id": "f_12",
+      "serialNo": 12,
+      "gender": "female",
+      "name": {
+        "en": "Punnaikkai Picking",
+        "ta": "புன்னைக்காய் பொறுக்குதல்"
+      },
+      "description": {
+        "en": "Punnaikkai Picking (Female)",
+        "ta": "புன்னைக்காய் பொறுக்குதல் (பெண்கள்)"
+      },
+      "categoryId": "female_7_12",
+      "categoryIds": [
+        "female_7_12",
+        "female_all"
+      ],
+      "gameType": "individual",
+      "status": "upcoming",
+      "displayOrder": 112,
+      "defaultPrizes": [
+        {
+          "id": "dp_1",
+          "position": {
+            "en": "1st Prize",
+            "ta": "முதல் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 1
+        },
+        {
+          "id": "dp_2",
+          "position": {
+            "en": "2nd Prize",
+            "ta": "இரண்டாம் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 2
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "id": "f_13",
+      "serialNo": 13,
+      "gender": "female",
+      "name": {
+        "en": "Murukku Biting",
+        "ta": "முறுக்கு கடித்தல்"
+      },
+      "description": {
+        "en": "Murukku Biting (Female)",
+        "ta": "முறுக்கு கடித்தல் (பெண்கள்)"
+      },
+      "categoryId": "female_7_12",
+      "categoryIds": [
+        "female_7_12"
+      ],
+      "gameType": "individual",
+      "status": "upcoming",
+      "displayOrder": 113,
+      "defaultPrizes": [
+        {
+          "id": "dp_1",
+          "position": {
+            "en": "1st Prize",
+            "ta": "முதல் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 1
+        },
+        {
+          "id": "dp_2",
+          "position": {
+            "en": "2nd Prize",
+            "ta": "இரண்டாம் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 2
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "id": "f_14",
+      "serialNo": 14,
+      "gender": "female",
+      "name": {
+        "en": "Lighting the Candle",
+        "ta": "மெழுவர்த்தி ஏற்றுதல்"
+      },
+      "description": {
+        "en": "Lighting the Candle (Female)",
+        "ta": "மெழுவர்த்தி ஏற்றுதல் (பெண்கள்)"
+      },
+      "categoryId": "female_7_12",
+      "categoryIds": [
+        "female_7_12",
+        "female_all"
+      ],
+      "gameType": "individual",
+      "status": "upcoming",
+      "displayOrder": 114,
+      "defaultPrizes": [
+        {
+          "id": "dp_1",
+          "position": {
+            "en": "1st Prize",
+            "ta": "முதல் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 1
+        },
+        {
+          "id": "dp_2",
+          "position": {
+            "en": "2nd Prize",
+            "ta": "இரண்டாம் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 2
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "id": "f_15",
+      "serialNo": 15,
+      "gender": "female",
+      "name": {
+        "en": "Skipping (Rope Jump)",
+        "ta": "கயிற்றாட்டம்"
+      },
+      "description": {
+        "en": "Skipping (Rope Jump) (Female)",
+        "ta": "கயிற்றாட்டம் (பெண்கள்)"
+      },
+      "categoryId": "female_7_12",
+      "categoryIds": [
+        "female_7_12",
+        "female_all"
+      ],
+      "gameType": "individual",
+      "status": "upcoming",
+      "displayOrder": 115,
+      "defaultPrizes": [
+        {
+          "id": "dp_1",
+          "position": {
+            "en": "1st Prize",
+            "ta": "முதல் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 1
+        },
+        {
+          "id": "dp_2",
+          "position": {
+            "en": "2nd Prize",
+            "ta": "இரண்டாம் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 2
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "id": "f_16",
+      "serialNo": 16,
+      "gender": "female",
+      "name": {
+        "en": "Shot Put",
+        "ta": "குண்டு எறிதல்"
+      },
+      "description": {
+        "en": "Shot Put (Female)",
+        "ta": "குண்டு எறிதல் (பெண்கள்)"
+      },
+      "categoryId": "female_7_12",
+      "categoryIds": [
+        "female_7_12",
+        "female_all"
+      ],
+      "gameType": "individual",
+      "status": "upcoming",
+      "displayOrder": 116,
+      "defaultPrizes": [
+        {
+          "id": "dp_1",
+          "position": {
+            "en": "1st Prize",
+            "ta": "முதல் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 1
+        },
+        {
+          "id": "dp_2",
+          "position": {
+            "en": "2nd Prize",
+            "ta": "இரண்டாம் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 2
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "id": "f_17",
+      "serialNo": 17,
+      "gender": "female",
+      "name": {
+        "en": "Brick Lifting",
+        "ta": "செங்கல் தூக்குதல்"
+      },
+      "description": {
+        "en": "Brick Lifting (Female)",
+        "ta": "செங்கல் தூக்குதல் (பெண்கள்)"
+      },
+      "categoryId": "female_7_12",
+      "categoryIds": [
+        "female_7_12",
+        "female_all"
+      ],
+      "gameType": "individual",
+      "status": "upcoming",
+      "displayOrder": 117,
+      "defaultPrizes": [
+        {
+          "id": "dp_1",
+          "position": {
+            "en": "1st Prize",
+            "ta": "முதல் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 1
+        },
+        {
+          "id": "dp_2",
+          "position": {
+            "en": "2nd Prize",
+            "ta": "இரண்டாம் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 2
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "id": "f_18",
+      "serialNo": 18,
+      "gender": "female",
+      "name": {
+        "en": "Ural / Ilavatta Kal Lifting",
+        "ta": "உரல் / இளவட்ட கல் தூக்குதல்"
+      },
+      "description": {
+        "en": "Ural / Ilavatta Kal Lifting (Female)",
+        "ta": "உரல் / இளவட்ட கல் தூக்குதல் (பெண்கள்)"
+      },
+      "categoryId": "female_all",
+      "categoryIds": [
+        "female_all"
+      ],
+      "gameType": "individual",
+      "status": "upcoming",
+      "displayOrder": 118,
+      "defaultPrizes": [
+        {
+          "id": "dp_1",
+          "position": {
+            "en": "1st Prize",
+            "ta": "முதல் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 1
+        },
+        {
+          "id": "dp_2",
+          "position": {
+            "en": "2nd Prize",
+            "ta": "இரண்டாம் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 2
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "id": "f_19",
+      "serialNo": 19,
+      "gender": "female",
+      "name": {
+        "en": "Biscuit Biting",
+        "ta": "பிஸ்கட் கடித்தல்"
+      },
+      "description": {
+        "en": "Biscuit Biting (Female)",
+        "ta": "பிஸ்கட் கடித்தல் (பெண்கள்)"
+      },
+      "categoryId": "female_kg",
+      "categoryIds": [
+        "female_kg",
+        "female_1_3",
+        "female_4_6"
+      ],
+      "gameType": "individual",
+      "status": "upcoming",
+      "displayOrder": 119,
+      "defaultPrizes": [
+        {
+          "id": "dp_1",
+          "position": {
+            "en": "1st Prize",
+            "ta": "முதல் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 1
+        },
+        {
+          "id": "dp_2",
+          "position": {
+            "en": "2nd Prize",
+            "ta": "இரண்டாம் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 2
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "id": "f_20",
+      "serialNo": 20,
+      "gender": "female",
+      "name": {
+        "en": "Filling Water in Bottle",
+        "ta": "குப்பியில் நீர் நிரைத்தல்"
+      },
+      "description": {
+        "en": "Filling Water in Bottle (Female)",
+        "ta": "குப்பியில் நீர் நிரைத்தல் (பெண்கள்)"
+      },
+      "categoryId": "female_kg",
+      "categoryIds": [
+        "female_kg",
+        "female_1_3",
+        "female_4_6",
+        "female_7_12",
+        "female_all"
+      ],
+      "gameType": "individual",
+      "status": "upcoming",
+      "displayOrder": 120,
+      "defaultPrizes": [
+        {
+          "id": "dp_1",
+          "position": {
+            "en": "1st Prize",
+            "ta": "முதல் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 1
+        },
+        {
+          "id": "dp_2",
+          "position": {
+            "en": "2nd Prize",
+            "ta": "இரண்டாம் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 2
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "id": "f_21",
+      "serialNo": 21,
+      "gender": "female",
+      "name": {
+        "en": "Zig-Zag Running",
+        "ta": "வளைந்து நெளிந்து ஓடுதல்"
+      },
+      "description": {
+        "en": "Zig-Zag Running (Female)",
+        "ta": "வளைந்து நெளிந்து ஓடுதல் (பெண்கள்)"
+      },
+      "categoryId": "female_kg",
+      "categoryIds": [
+        "female_kg",
+        "female_1_3",
+        "female_4_6"
+      ],
+      "gameType": "individual",
+      "status": "upcoming",
+      "displayOrder": 121,
+      "defaultPrizes": [
+        {
+          "id": "dp_1",
+          "position": {
+            "en": "1st Prize",
+            "ta": "முதல் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 1
+        },
+        {
+          "id": "dp_2",
+          "position": {
+            "en": "2nd Prize",
+            "ta": "இரண்டாம் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 2
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "id": "f_22",
+      "serialNo": 22,
+      "gender": "female",
+      "name": {
+        "en": "Tug of War",
+        "ta": "வடம் இழுத்தல்"
+      },
+      "description": {
+        "en": "Tug of War - Team Game (Female - All Ages)",
+        "ta": "வடம் இழுத்தல் - குழு போட்டி (பெண்கள் - அனைத்து பருவத்தினர்)"
+      },
+      "categoryId": "female_all",
+      "categoryIds": [
+        "female_all"
+      ],
+      "gameType": "team",
+      "status": "upcoming",
+      "displayOrder": 122,
+      "defaultPrizes": [
+        {
+          "id": "dp_1",
+          "position": {
+            "en": "1st Prize",
+            "ta": "முதல் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 1
+        },
+        {
+          "id": "dp_2",
+          "position": {
+            "en": "2nd Prize",
+            "ta": "இரண்டாம் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 2
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "id": "f_23",
+      "serialNo": 23,
+      "gender": "female",
+      "name": {
+        "en": "Kho-Kho",
+        "ta": "கோ கோ"
+      },
+      "description": {
+        "en": "Kho-Kho - Team Game (Female - All Ages)",
+        "ta": "கோ கோ - குழு போட்டி (பெண்கள் - அனைத்து பருவத்தினர்)"
+      },
+      "categoryId": "female_all",
+      "categoryIds": [
+        "female_all"
+      ],
+      "gameType": "team",
+      "status": "upcoming",
+      "displayOrder": 123,
+      "defaultPrizes": [
+        {
+          "id": "dp_1",
+          "position": {
+            "en": "1st Prize",
+            "ta": "முதல் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 1
+        },
+        {
+          "id": "dp_2",
+          "position": {
+            "en": "2nd Prize",
+            "ta": "இரண்டாம் பரிசு"
+          },
+          "enabled": true,
+          "displayOrder": 2
+        }
+      ],
+      "enabled": true
+    }
+  ]
+}

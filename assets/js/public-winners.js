@@ -12,23 +12,17 @@
   let cachedData = null;
   const state = {
     search: '',
-    gender: '',
     categoryId: '',
     gameType: ''
   };
 
   function populateFilters() {
-    const enabledCategories = cachedData.categories.filter(
-      (c) => c.enabled !== false && (!state.gender || (c.group || 'male') === state.gender)
-    );
+    const enabledCategories = cachedData.categories.filter((c) => c.enabled !== false);
     const select = document.getElementById('winnersCategoryFilter');
     const prev = state.categoryId;
-    select.innerHTML = `<option value="">${escapeHtml(t('filter_all_categories'))}</option>` +
+    select.innerHTML = `<option value="">${escapeHtml(t('gender_all'))}</option>` +
       enabledCategories
-        .map((c) => {
-          const prefix = !state.gender && c.group ? `${c.group === 'female' ? t('gender_female') : t('gender_male')} - ` : '';
-          return `<option value="${escapeHtml(c.id)}">${escapeHtml(prefix + pickBi(c.name))}</option>`;
-        })
+        .map((c) => `<option value="${escapeHtml(c.id)}">${escapeHtml(pickBi(c.name))}</option>`)
         .join('');
     select.value = enabledCategories.some((c) => c.id === prev) ? prev : '';
     state.categoryId = select.value;
@@ -54,8 +48,6 @@
     publishedGames.forEach(({ res, game }) => {
       const catId = res.categoryId || game.categoryId;
       const cat = lookups.getCategory(catId);
-      const gender = lookups.getGameGender(game);
-      if (state.gender && gender !== state.gender) return;
       if (state.categoryId && catId !== state.categoryId) return;
       if (state.gameType && game.gameType !== state.gameType) return;
 
@@ -93,7 +85,6 @@
 
       if (filteredPrizes.length === 0) return;
 
-      const genderLabel = gender === 'female' ? t('gender_female') : t('gender_male');
       const prizeRows = filteredPrizes
         .map((prize) => {
           const winnersHtml = (prize.winners || [])
@@ -150,7 +141,6 @@
                   </a>
                 </h4>
                 <div class="d-flex flex-wrap gap-2 small">
-                  <span class="badge ${gender === 'female' ? 'text-bg-danger' : 'text-bg-primary'}">${escapeHtml(genderLabel)}</span>
                   ${cat ? `<span class="badge text-bg-success bg-opacity-10 text-success border border-success-subtle">${escapeHtml(pickBi(cat.name))}</span>` : ''}
                   <span class="type-badge">${escapeHtml(game.gameType === 'team' ? t('type_team') : t('type_individual'))}</span>
                 </div>
@@ -188,11 +178,6 @@
 
       document.getElementById('winnersSearchInput').addEventListener('input', (e) => {
         state.search = e.target.value;
-        renderWinnersList();
-      });
-      document.getElementById('winnersGenderFilter').addEventListener('change', (e) => {
-        state.gender = e.target.value;
-        populateFilters();
         renderWinnersList();
       });
       document.getElementById('winnersCategoryFilter').addEventListener('change', (e) => {
